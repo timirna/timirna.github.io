@@ -71,7 +71,7 @@ export const projects: Project[] = [
     coverAlt: "A silver tabby cat that looks at your cursor",
     riveFile: "/animations/rive/cat.riv",
     riveStateMachine: "Cat_SM",
-    externalDemo: "/cat-preview/",
+    externalDemo: "/rive-preview/#cat",
     challenge:
       "The cat had to sit above a sign-in card and feel attentive — watching the user wherever they move — while running in the same web runtime the app will use.",
     approach: [
@@ -94,7 +94,7 @@ export const projects: Project[] = [
       },
       {
         title: "Result",
-        text: "A single .riv file that follows the cursor or finger in the same web runtime the product will ship — try it live on this page or the /cat-preview/ demo.",
+        text: "A single .riv file that follows the cursor or finger in the same web runtime the product will ship — try it live on this page or the /rive-preview/#cat demo.",
       },
     ],
   },
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     riveFile: "/animations/rive/bird.riv",
     riveStateMachine: "BirdSM",
     riveArtboard: "ZEIZIQ_Bird",
-    externalDemo: "/zeiziq-bird/",
+    externalDemo: "/rive-preview/#bird",
     challenge:
       "The bird needed to live on a website and move around it — so the animation had to stay fixed inside its artboard and leave position, flight path, scale and timing to the site's code.",
     approach: [
@@ -136,7 +136,7 @@ export const projects: Project[] = [
       },
       {
         title: "Result",
-        text: "One .riv file the website drives for perch → takeoff → flap → glide → land. Live on this page and at /zeiziq-bird/.",
+        text: "One .riv file the website drives for perch → takeoff → flap → glide → land. Live on this page and at /rive-preview/#bird.",
       },
     ],
   },
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     riveFile: "/animations/rive/countly.riv",
     riveStateMachine: "State Machine 1",
     riveArtboard: "Artboard 1",
-    externalDemo: "/countly-preview/",
+    externalDemo: "/rive-preview/#countly",
     challenge:
       "Countly is the face of the app: alive while idle, reacting on cue, standing in for loading screens and celebrating daily habits — without the app juggling separate files.",
     approach: [
@@ -183,7 +183,7 @@ export const projects: Project[] = [
       },
       {
         title: "Result",
-        text: "A single .riv the app drives through data binding — no juggling separate files. Live here and at /countly-preview/.",
+        text: "A single .riv the app drives through data binding — no juggling separate files. Live here and at /rive-preview/#countly.",
       },
     ],
   },
@@ -196,7 +196,7 @@ export const projects: Project[] = [
     coverAlt: "Aria, an animated teacher character",
     riveFile: "/animations/rive/aria.riv",
     riveStateMachine: "Aria",
-    externalDemo: "/aria-preview/",
+    externalDemo: "/rive-preview/#aria",
     process: [
       {
         title: "Sketch & shapes",
@@ -212,7 +212,7 @@ export const projects: Project[] = [
       },
       {
         title: "Result",
-        text: "A single .riv for the live teacher demo — try it on this page or at /aria-preview/.",
+        text: "A single .riv for the live teacher demo — try it on this page or at /rive-preview/#aria.",
       },
     ],
   },

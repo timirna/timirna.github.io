@@ -22,7 +22,7 @@ export const demos: Demo[] = [
     blurb: "Head and eyes snap between drawn poses as the look target moves.",
     src: "/animations/rive/cat.riv",
     stateMachine: "Cat_SM",
-    demo: "/cat-preview/",
+    demo: "/rive-preview/#cat",
     hints: catHints,
   },
   {
@@ -33,7 +33,7 @@ export const demos: Demo[] = [
     src: "/animations/rive/bird.riv",
     stateMachine: "BirdSM",
     artboard: "ZEIZIQ_Bird",
-    demo: "/zeiziq-bird/",
+    demo: "/rive-preview/#bird",
   },
   {
     id: "countly",
@@ -43,7 +43,7 @@ export const demos: Demo[] = [
     src: "/animations/rive/countly.riv",
     stateMachine: "State Machine 1",
     artboard: "Artboard 1",
-    demo: "/countly-preview/",
+    demo: "/rive-preview/#countly",
   },
   {
     id: "aria",
@@ -52,7 +52,7 @@ export const demos: Demo[] = [
     blurb: "Seven expressions and a speaking toggle for a teaching assistant.",
     src: "/animations/rive/aria.riv",
     stateMachine: "Aria",
-    demo: "/aria-preview/",
+    demo: "/rive-preview/#aria",
     hints: ariaHints,
   },
   {
