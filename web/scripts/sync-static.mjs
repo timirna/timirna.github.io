@@ -1,6 +1,7 @@
 // Copies the legacy static site (videos, posters, standalone demos and tools)
-// from the repo root into web/public so they keep their existing URLs, e.g.
-// /assets/trace.mp4, /rive-preview/, /inovetix-reel/. The copies are gitignored;
+// from the repo root into web/public (Rive previews live in their own repo,
+// timirna/rive-preview, served at /rive-preview/) so they keep their existing URLs, e.g.
+// /assets/trace.mp4, /inovetix-reel/. The copies are gitignored;
 // the repo root stays the single source of truth for these files.
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -12,8 +13,6 @@ const pub = join(web, "public");
 
 const ENTRIES = [
   ["assets", "assets"],
-  // All Rive previews live on one page: /rive-preview/#cat, #koala, #aria, #countly, #bird, #rose
-  ["rive-preview", "rive-preview"],
   ["inovetix-reel", "inovetix-reel"],
   ["inovetix-demo", "inovetix-demo"],
   ["tavana-lottie-testbench", "tavana-lottie-testbench"],
