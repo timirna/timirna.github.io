@@ -1,5 +1,0 @@
-User-Agent: *
-Allow: /
-Disallow: /admin.html
-
-Sitemap: https://timirna.github.io/sitemap.xml
