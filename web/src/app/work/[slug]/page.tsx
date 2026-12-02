@@ -14,6 +14,8 @@ import { TitleCard } from "@/components/netflix/TitleCard";
 import { JoinCTA } from "@/components/netflix/JoinCTA";
 import { riveHintsFor } from "@/data/rive-hints";
 import { site } from "@/data/site";
+import { caseStudyFor } from "@/data/work";
+import { CaseStudyView } from "@/components/work/CaseStudyView";
 
 export const dynamicParams = false;
 
@@ -48,6 +50,26 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) notFound();
+  if (caseStudyFor(p.slug)) {
+    return (
+      <>
+        <CaseStudyView project={p} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "CreativeWork",
+              name: p.title,
+              description: p.summary,
+              creator: { "@type": "Person", name: site.name },
+              url: `${site.url}/work/${p.slug}/`,
+            }),
+          }}
+        />
+      </>
+    );
+  }
 
   const backdrop = p.backdrop ?? p.cover;
   const live = !!p.riveFile || !!p.lottieFiles?.length;
