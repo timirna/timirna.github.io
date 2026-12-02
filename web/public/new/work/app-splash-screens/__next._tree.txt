@@ -1,0 +1,9 @@
+:HL["/new/_next/static/chunks/0icnvnk2brdek.css","style"]
+:HL["/new/_next/static/media/GeistMono_Variable.p.3wg2gzp0j70gu.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/new/_next/static/media/Geist_Variable-s.p.2py-ke1f706a6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/new/_next/static/media/bebas_neue_latin_400_normal-s.p.2cmc76j2knfd_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["https://cdn.dribbble.com/userupload/21729440/file/still-c9b3be6312d16226f7f0cec9528f1c73.png","image"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"app-splash-screens","s":[]},"h":65632,"c":"$Q3"}]]
+1:[["children",{"s":"work","h":131136,"c":"$Q2"}]]
+0:{"b":"YNkEhP6klsgfAn4LXAKTE","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}

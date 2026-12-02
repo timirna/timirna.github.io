@@ -1,0 +1,37 @@
+1:"$Sreact.fragment"
+2:"/new/_next/static/chunks/37m1jh3-2zhtg.js"
+3:"/new/_next/static/chunks/2i5a-8btzy02n.js"
+4:"/new/_next/static/chunks/1kdrjli4wgv_x.js"
+5:"/new/_next/static/chunks/1g-8yjkyssuw4.js"
+6:I[21131,["$2","$3","$4","$5"],"SmoothScroll"]
+7:I[74020,["$2","$3","$4","$5"],"SeriesProvider"]
+8:I[3374,["$2","$3","$4","$5"],"Header"]
+9:I[39756,["$2","$3","$4","$5"],"default"]
+a:"/new/_next/static/chunks/1io-i3wxo3c6l.js"
+b:I[16868,["$2","$3","$4","$5","$a"],"default"]
+c:I[37457,["$2","$3","$4","$5"],"default"]
+d:"/new/_next/static/chunks/16vjmxgdz6hbj.js"
+e:"/new/_next/static/chunks/1w3o95m8rr4bd.js"
+f:"/new/_next/static/chunks/3towy8jms68hq.js"
+10:I[22016,["$2","$3","$4","$5","$d","$e","$f"],""]
+:HL["/new/_next/static/chunks/0icnvnk2brdek.css","style"]
+1d:X
+0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/new/_next/static/chunks/0icnvnk2brdek.css","precedence":"next"}],["$","script","script-0",{"src":"/new/_next/static/chunks/37m1jh3-2zhtg.js","async":true}],["$","script","script-1",{"src":"/new/_next/static/chunks/2i5a-8btzy02n.js","async":true}],["$","script","script-2",{"src":"/new/_next/static/chunks/1kdrjli4wgv_x.js","async":true}],["$","script","script-3",{"src":"/new/_next/static/chunks/1g-8yjkyssuw4.js","async":true}]],["$","html",null,{"lang":"en","className":"Ur3q_a_variable iaM1Ya_variable GoQ34G_variable","children":["$","body",null,{"className":"min-h-dvh flex flex-col","children":[["$","a",null,{"href":"#main","className":"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-black","children":"Skip to content"}],["$","$L6",null,{"children":["$","$L7",null,{"children":[["$","$L8",null,{}],["$","main",null,{"id":"main","className":"flex-1","children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{"children":["$","$Lc",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/new/_next/static/chunks/1io-i3wxo3c6l.js","async":true}]],"notFound":[["$","div",null,{"className":"container-page flex min-h-[70vh] flex-col justify-center pb-24 pt-32","children":[["$","p",null,{"className":"eyebrow mb-6","children":"404"}],["$","h1",null,{"className":"display max-w-4xl text-[clamp(3rem,9vw,8rem)]","children":["This frame ",["$","span",null,{"className":"text-violet","children":"dropped."}]]}],["$","p",null,{"className":"mt-6 max-w-lg text-lg text-muted","children":"The page you're looking for doesn't exist or has moved."}],["$","div",null,{"className":"mt-10 flex flex-wrap gap-3","children":[["$","$L10",null,{"href":"/","className":"group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-[background-color,border-color,color,transform] duration-200 hover:-translate-y-0.5 bg-ink text-bg hover:bg-violet","children":["Back home",["$","span",null,{"aria-hidden":true,"className":"transition-transform duration-200 group-hover:translate-x-0.5","children":"→"}]]}],["$","$L10",null,{"href":"/work/","className":"group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-[background-color,border-color,color,transform] duration-200 hover:-translate-y-0.5 border border-ink/20 text-ink hover:border-ink","children":["See the work",["$","span",null,{"aria-hidden":true,"className":"transition-transform duration-200 group-hover:translate-x-0.5","children":"→"}]]}]]}]]}],[]]}]}],["$","footer",null,{"className":"mx-auto w-full max-w-[1000px] px-4 pb-16 pt-24 text-[13px] text-[#808080] md:px-12","children":[["$","ul",null,{"className":"mb-6 flex gap-6 text-sm text-white","children":[["$","li","https://www.linkedin.com/in/timir69/",{"children":["$","a",null,{"href":"https://www.linkedin.com/in/timir69/","target":"_blank","rel":"noopener noreferrer","className":"hover:underline","children":["LinkedIn",["$","span",null,{"className":"sr-only","children":" (opens in a new tab)"}]]}]}],["$","li","https://dribbble.com/timir69",{"children":["$","a",null,{"href":"https://dribbble.com/timir69","target":"_blank","rel":"noopener noreferrer","className":"hover:underline","children":["Dribbble",["$","span",null,{"className":"sr-only","children":" (opens in a new tab)"}]]}]}],["$","li","https://www.behance.net/timirna",{"children":["$","a",null,{"href":"https://www.behance.net/timirna","target":"_blank","rel":"noopener noreferrer","className":"hover:underline","children":["Behance",["$","span",null,{"className":"sr-only","children":" (opens in a new tab)"}]]}]}]]}],["$","ul",null,{"className":"grid grid-cols-2 gap-y-3 sm:grid-cols-4","children":[[["$","li","Work",{"children":["$","$L10",null,{"href":"/work/","className":"hover:underline","children":"Work"}]}],["$","li","Journey",{"children":["$","$L10",null,{"href":"/journey/","className":"hover:underline","children":"Journey"}]}],["$","li","Playground",{"children":["$","$L10",null,{"href":"/playground/","className":"hover:underline","children":"Playground"}]}],"$L11","$L12","$L13","$L14","$L15","$L16"],"$L17"]}],"$L18"]}],"$L19","$L1a"]}]}],"$L1b"]}]}]]}],"p":"$@1c","v":null,"s":"$1d"}}},"a":"$@1e","u":"$@1f","b":"YNkEhP6klsgfAn4LXAKTE"}
+20:I[42253,["$2","$3","$4","$5"],"WatchProgress"]
+21:I[40242,["$2","$3","$4","$5"],"CustomCursor"]
+11:["$","li","About",{"children":["$","$L10",null,{"href":"/about/","className":"hover:underline","children":"About"}]}]
+12:["$","li","Contact",{"children":["$","$L10",null,{"href":"/contact/","className":"hover:underline","children":"Contact"}]}]
+13:["$","li","Rive characters",{"children":["$","$L10",null,{"href":"/work/","className":"hover:underline","children":"Rive characters"}]}]
+14:["$","li","Lottie animation",{"children":["$","$L10",null,{"href":"/work/","className":"hover:underline","children":"Lottie animation"}]}]
+15:["$","li","SohoPay films",{"children":["$","$L10",null,{"href":"/work/sohopay-launch-films/","className":"hover:underline","children":"SohoPay films"}]}]
+16:["$","li","Process",{"children":["$","$L10",null,{"href":"/about/#process","className":"hover:underline","children":"Process"}]}]
+17:["$","li",null,{"className":"col-span-2","children":["$","a",null,{"href":"mailto:timir690@gmail.com","className":"hover:underline","children":"timir690@gmail.com"}]}]
+18:["$","p",null,{"className":"mt-8 text-[11px]","children":["© ",2026," ","Timir Deb Nath",". Motion design for products, brands and the web."]}]
+19:["$","$L20",null,{}]
+1a:["$","$L21",null,{}]
+1b:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Timir Deb Nath\",\"jobTitle\":\"Motion Designer\",\"email\":\"mailto:timir690@gmail.com\",\"url\":\"https://timirna.github.io\",\"sameAs\":[\"https://www.linkedin.com/in/timir69/\",\"https://dribbble.com/timir69\",\"https://www.behance.net/timirna\"]}"}}]
+1d:300
+1f:true
+1d:C
+1e:0
+1c:"$undefined"

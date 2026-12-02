@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,16868,i=>{"use strict";var t=i.i(43476),e=i.i(32181),a=i.i(72328);i.s(["default",0,function({children:i}){let n=(0,a.f)();return(0,t.jsx)(e.f.div,{initial:!n&&{opacity:0,y:14},animate:{opacity:1,y:0},transition:{duration:.6,ease:[.22,1,.36,1]},children:i})}])}]);
