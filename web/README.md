@@ -20,6 +20,17 @@ files from the repo root (`/assets`, the `*-preview` demos, `inovetix-reel`, `ta
 Earlier versions stay available: the original site at `/classic.html` and the dark redesign at `/dark.html`. Those copies are gitignored — edit the
 originals at the repo root. The script also self-hosts the Rive runtime (`/rive/rive.wasm`).
 
+## How the site is assembled
+
+`npm run build` = `next build` + `scripts/promote-tank.mjs`:
+
+- **Main site (Tank template)** lives in `web/public/new/` as static HTML and is served from the root
+  (`/`, `/work/…`, `/films/`, `/live/`, `/about/`, `/contact/`). The script rewrites its `/new/` links.
+  Edit Tank pages in `web/public/new/`; `/new/` itself becomes a redirect to `/`.
+- **Netflix-style version** (the Next.js app) moves to `/series/`; its other pages (`/journey/`,
+  `/resume/`, `/playground/`) stay where they are.
+- **Media** for projects lives in `assets/` (`assets/ext/` holds files copied from Dribbble and Fiverr's CDN).
+
 ## Deploying
 
 `.github/workflows/deploy.yml` lints, typechecks, builds and publishes `web/out` on every push to `main`.
