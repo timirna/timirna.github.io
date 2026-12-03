@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProject, projects, sohopayFilms } from "@/data/projects";
+import { cuelizeFilms, getProject, projects, sohopayFilms } from "@/data/projects";
 import type { Project } from "@/types/project";
 import { RivePlayer } from "@/components/media/RivePlayer";
 import { LottiePlayer } from "@/components/media/LottiePlayer";
@@ -14,6 +14,8 @@ import { TitleCard } from "@/components/netflix/TitleCard";
 import { JoinCTA } from "@/components/netflix/JoinCTA";
 import { riveHintsFor } from "@/data/rive-hints";
 import { site } from "@/data/site";
+import { caseStudyFor } from "@/data/work";
+import { CaseStudyView } from "@/components/work/CaseStudyView";
 
 export const dynamicParams = false;
 
@@ -48,10 +50,31 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) notFound();
+  if (caseStudyFor(p.slug)) {
+    return (
+      <>
+        <CaseStudyView project={p} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "CreativeWork",
+              name: p.title,
+              description: p.summary,
+              creator: { "@type": "Person", name: site.name },
+              url: `${site.url}/work/${p.slug}/`,
+            }),
+          }}
+        />
+      </>
+    );
+  }
 
   const backdrop = p.backdrop ?? p.cover;
   const live = !!p.riveFile || !!p.lottieFiles?.length;
-  const isSoho = p.slug === "sohopay-launch-films";
+  const filmList = p.slug === "sohopay-launch-films" ? sohopayFilms : p.slug === "cuelize-app-launch" ? cuelizeFilms : null;
+  const isSoho = !!filmList;
   const similar = moreLikeThis(p);
 
   const facts = [
@@ -220,9 +243,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <h2 id="episodes" className="text-2xl font-semibold">
               Films
             </h2>
-            <span className="text-lg text-[#d2d2d2]">{sohopayFilms.length} films</span>
+            <span className="text-lg text-[#d2d2d2]">{filmList?.length} films</span>
           </div>
-          <EpisodeList films={sohopayFilms} />
+          <EpisodeList films={filmList ?? []} />
         </section>
       )}
 

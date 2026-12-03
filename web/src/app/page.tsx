@@ -3,7 +3,9 @@ import { Row } from "@/components/netflix/Row";
 import { TitleCard } from "@/components/netflix/TitleCard";
 import { TopTenRow } from "@/components/netflix/TopTenRow";
 import { FilmRow } from "@/components/netflix/FilmRow";
-import { SeriesBillboard } from "@/components/series/SeriesBillboard";
+import { ShowreelHero } from "@/components/series/ShowreelHero";
+import { WorkGrid } from "@/components/work/WorkGrid";
+import { Reveal } from "@/components/ui/Reveal";
 import { ContinueExploring } from "@/components/series/ContinueExploring";
 import { HomeRows } from "@/components/series/HomeRows";
 import { FinalCTA } from "@/components/series/FinalCTA";
@@ -28,10 +30,23 @@ export default function Home() {
 
   return (
     <>
-      <SeriesBillboard />
-      <div className="relative z-10 -mt-24">
+      <ShowreelHero />
+      <div className="relative z-10 mt-4">
         <HomeRows rows={rows} />
       </div>
+      <section aria-labelledby="work-title" className="px-4 pb-24 pt-16 md:px-12 md:pt-24">
+        <Reveal>
+          <p className="kicker">
+            <span className="dot" /> Selected work
+          </p>
+          <h2 id="work-title" className="mt-4 max-w-[16ch] text-[clamp(2rem,4.5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
+            Hover to preview. Open for the story.
+          </h2>
+        </Reveal>
+        <div className="mt-10">
+          <WorkGrid limit={9} />
+        </div>
+      </section>
       <FinalCTA />
     </>
   );

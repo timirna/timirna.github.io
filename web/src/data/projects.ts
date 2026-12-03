@@ -71,7 +71,7 @@ export const projects: Project[] = [
     coverAlt: "A silver tabby cat that looks at your cursor",
     riveFile: "/animations/rive/cat.riv",
     riveStateMachine: "Cat_SM",
-    externalDemo: "/cat-preview/",
+    externalDemo: "/rive-preview/#cat",
     challenge:
       "The cat had to sit above a sign-in card and feel attentive — watching the user wherever they move — while running in the same web runtime the app will use.",
     approach: [
@@ -94,7 +94,7 @@ export const projects: Project[] = [
       },
       {
         title: "Result",
-        text: "A single .riv file that follows the cursor or finger in the same web runtime the product will ship — try it live on this page or the /cat-preview/ demo.",
+        text: "A single .riv file that follows the cursor or finger in the same web runtime the product will ship — try it live on this page or the /rive-preview/#cat demo.",
       },
     ],
   },
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     riveFile: "/animations/rive/bird.riv",
     riveStateMachine: "BirdSM",
     riveArtboard: "ZEIZIQ_Bird",
-    externalDemo: "/zeiziq-bird/",
+    externalDemo: "/rive-preview/#bird",
     challenge:
       "The bird needed to live on a website and move around it — so the animation had to stay fixed inside its artboard and leave position, flight path, scale and timing to the site's code.",
     approach: [
@@ -136,7 +136,7 @@ export const projects: Project[] = [
       },
       {
         title: "Result",
-        text: "One .riv file the website drives for perch → takeoff → flap → glide → land. Live on this page and at /zeiziq-bird/.",
+        text: "One .riv file the website drives for perch → takeoff → flap → glide → land. Live on this page and at /rive-preview/#bird.",
       },
     ],
   },
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     riveFile: "/animations/rive/countly.riv",
     riveStateMachine: "State Machine 1",
     riveArtboard: "Artboard 1",
-    externalDemo: "/countly-preview/",
+    externalDemo: "/rive-preview/#countly",
     challenge:
       "Countly is the face of the app: alive while idle, reacting on cue, standing in for loading screens and celebrating daily habits — without the app juggling separate files.",
     approach: [
@@ -183,7 +183,7 @@ export const projects: Project[] = [
       },
       {
         title: "Result",
-        text: "A single .riv the app drives through data binding — no juggling separate files. Live here and at /countly-preview/.",
+        text: "A single .riv the app drives through data binding — no juggling separate files. Live here and at /rive-preview/#countly.",
       },
     ],
   },
@@ -196,7 +196,7 @@ export const projects: Project[] = [
     coverAlt: "Aria, an animated teacher character",
     riveFile: "/animations/rive/aria.riv",
     riveStateMachine: "Aria",
-    externalDemo: "/aria-preview/",
+    externalDemo: "/rive-preview/#aria",
     process: [
       {
         title: "Sketch & shapes",
@@ -212,7 +212,7 @@ export const projects: Project[] = [
       },
       {
         title: "Result",
-        text: "A single .riv for the live teacher demo — try it on this page or at /aria-preview/.",
+        text: "A single .riv for the live teacher demo — try it on this page or at /rive-preview/#aria.",
       },
     ],
   },
@@ -232,6 +232,23 @@ export const projects: Project[] = [
     backdrop: "/assets/sohopay-link-film.jpg",
     previewVideo: "/assets/sohopay-launch.mp4",
     heroVideo: "/assets/sohopay-launch.mp4",
+  },
+  {
+    slug: "cuelize-app-launch",
+    title: "Cuelize",
+    client: "Cuelize (Inovetix)",
+    year: 2026,
+    categories: ["2D Motion", "UI Motion", "Video"],
+    summary:
+      "Your words, in front of you. Five videos for Cuelize, a teleprompter app — a promo film and two App Store launch spots, each in landscape and portrait.",
+    services: ["App promo", "Launch reel", "UI motion"],
+    tools: ["After Effects", "Remotion"],
+    deliverables: ["5 videos", "1920×1080 and 1080×1920"],
+    cover: "/assets/cuelize-every-tool-16x9.jpg",
+    coverAlt: "Cuelize launch spot: Forgetting your lines? on red",
+    backdrop: "/assets/cuelize-promo.jpg",
+    previewVideo: "/assets/cuelize-every-tool-16x9.mp4",
+    heroVideo: "/assets/cuelize-promo.mp4",
   },
   {
     slug: "aura-saas-explainer",
@@ -593,6 +610,20 @@ export const sohopayFilms: Film[] = [
     blurb: "A slower, typographic piece with ambient green light that sets the tone for the brand." },
 ];
 
+/** The five Cuelize videos, shown on the Cuelize page. */
+export const cuelizeFilms: Film[] = [
+  { title: "Promo Film", kind: "Promo", duration: "0:36", src: "/assets/cuelize-promo.mp4", poster: "/assets/cuelize-promo.jpg",
+    blurb: "The full story: writing the script, the teleprompter settings, recording on camera, and sharing to YouTube, Reels and TikTok." },
+  { title: "Every Tool, Live", kind: "Launch · 16:9", duration: "0:25", src: "/assets/cuelize-every-tool-16x9.mp4", poster: "/assets/cuelize-every-tool-16x9.jpg",
+    blurb: "“Forgetting your lines? Just read.” Real app screens on 3D phones show each tool working live." },
+  { title: "Every Tool, Live — Portrait", kind: "Launch · 9:16", duration: "0:25", src: "/assets/cuelize-every-tool-9x16.mp4", poster: "/assets/cuelize-every-tool-9x16.jpg",
+    blurb: "The same red launch spot, recomposed for Reels, Shorts and TikTok." },
+  { title: "Write. Read. Record.", kind: "Launch · 16:9", duration: "0:21", src: "/assets/cuelize-write-read-record-16x9.mp4", poster: "/assets/cuelize-write-read-record-16x9.jpg",
+    blurb: "A soft lavender spot with floating phones and a creator on camera — the whole app in three words." },
+  { title: "Write. Read. Record. — Portrait", kind: "Launch · 9:16", duration: "0:21", src: "/assets/cuelize-write-read-record-9x16.mp4", poster: "/assets/cuelize-write-read-record-9x16.jpg",
+    blurb: "The lavender spot in portrait, ending on the App Store badge." },
+];
+
 export const categories: Category[] = ["Rive", "Lottie", "UI Motion", "2D Motion", "Character", "Video"];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
@@ -600,11 +631,11 @@ export const getProject = (slug: string) => projects.find((p) => p.slug === slug
 /** Homepage rows (Netflix-style). */
 export const homeRows: { title: string; note?: string; slugs: string[] }[] = [
   { title: "Live characters", note: "Interactive Rive — they react", slugs: ["silver-tabby-cat", "countly-character", "zeiziq-bird", "aria-teacher-rig", "koala-sleep-tracker"] },
-  { title: "Explainers & product films", slugs: ["sohopay-launch-films", "aura-saas-explainer", "gora-blockchain-explainer", "trace-saas-explainer", "ask-rosie-hero"] },
+  { title: "Explainers & product films", slugs: ["sohopay-launch-films", "cuelize-app-launch", "aura-saas-explainer", "gora-blockchain-explainer", "trace-saas-explainer", "ask-rosie-hero"] },
   { title: "Lottie & UI motion", slugs: ["intraface-globe-hero", "interactive-lottie-character", "interactive-micro-animations", "app-splash-screens", "jamin-k-hero", "spoon-micro-animation", "ux-interactive-motion", "sports-app-characters", "lottie-character-design"] },
   { title: "Logo animation", slugs: ["unicorn-logo-wink", "logo-lottie-app-web", "logos-to-life-lottie", "blender-3d-roll-lottie"] },
 ];
 
-export const topPicks = ["sohopay-launch-films", "silver-tabby-cat", "countly-character", "koala-sleep-tracker", "aura-saas-explainer", "zeiziq-bird", "gora-blockchain-explainer", "interactive-micro-animations", "aria-teacher-rig", "interactive-lottie-character"];
+export const topPicks = ["sohopay-launch-films", "cuelize-app-launch", "silver-tabby-cat", "countly-character", "koala-sleep-tracker", "aura-saas-explainer", "zeiziq-bird", "gora-blockchain-explainer", "interactive-micro-animations", "aria-teacher-rig"];
 
 export const projectsBySlugs = (slugs: string[]) => slugs.map((s) => getProject(s)).filter((p): p is Project => !!p);
