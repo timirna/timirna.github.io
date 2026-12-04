@@ -22,6 +22,8 @@ const ENTRIES = [
   // Earlier versions of the site stay reachable
   ["classic.html", "classic.html"],
   ["index.html", "dark.html"],
+  // Orbis.Nft landing page (Vite app in /orbis-nft, built before this runs)
+  ["orbis-nft/dist", "orbis-nft"],
 ];
 
 mkdirSync(pub, { recursive: true });
