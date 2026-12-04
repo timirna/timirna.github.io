@@ -8,7 +8,7 @@
 body.tt-transition .ptr-prel-content { color: var(--tm-red); }
 
 .ph-categories .ph-category, .pgi-category, .tt-heading-subtitle.text-gray, .ps-num, .exp-line > span { color: var(--tm-red) !important; }
-.ph-caption-title em, .tt-heading-title em { color: var(--tm-red); font-style: normal; }
+.ph-caption-title em, .tt-heading-title em { color: var(--tm-muted, #9b9b9b); font-style: normal; }
 .tt-ol-menu-list > li > a:hover, .tt-ol-menu-list > li.active > a { color: var(--tm-red); }
 .tt-pn-hover-title { color: var(--tm-red) !important; -webkit-text-stroke-color: var(--tm-red) !important; }
 .ttgr-cat-list > li > a.active, .ttgr-cat-list > li > a:hover { color: var(--tm-red); }
@@ -27,7 +27,7 @@ body.tt-transition .ptr-prel-content { color: var(--tm-red); }
 
 /* stats */
 .stats-row .stat { border-top: 1px solid rgba(255,255,255,.12); padding: 26px 0 10px; margin-bottom: 20px; }
-.stats-row .stat b { display: block; font-family: "Bebas Neue", Poppins, sans-serif; font-weight: 400; font-size: clamp(44px, 5vw, 76px); line-height: 1; color: #fff; }
+.stats-row .stat b { display: block; font-family: "Inter Tight", Inter, sans-serif; font-weight: 600; font-size: clamp(40px, 4.4vw, 64px); line-height: 1; letter-spacing: -.03em; color: #fff; }
 .stats-row .stat span { display: block; margin-top: 8px; color: #999; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; }
 
 /* live stages (Rive / Lottie) */
@@ -92,7 +92,7 @@ body.tt-transition .ptr-prel-content { color: var(--tm-red); }
 /* polish v1 */
 /* hero: keep the headline readable over bright reel frames */
 .home-reel .ph-image-inner::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(90deg, rgba(10,10,10,.88) 0%, rgba(10,10,10,.62) 48%, rgba(10,10,10,.3) 100%), linear-gradient(0deg, rgba(10,10,10,.92) 0%, rgba(10,10,10,0) 45%); }
+  background: linear-gradient(90deg, rgba(10,10,10,.94) 0%, rgba(10,10,10,.8) 50%, rgba(10,10,10,.45) 100%), linear-gradient(0deg, rgba(10,10,10,.92) 0%, rgba(10,10,10,0) 45%); }
 .home-reel .ph-caption-title { text-shadow: 0 2px 24px rgba(0,0,0,.45); }
 /* header: a soft dark band so the logo and menu never sit on top of content */
 #tt-header { isolation: isolate; }
@@ -108,14 +108,43 @@ body.tt-transition .ptr-prel-content { color: var(--tm-red); }
 .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
 .review { border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 28px; background: rgba(255,255,255,.02); }
 .review .stars { color: var(--tm-red); letter-spacing: .2em; font-size: 14px; }
-.review blockquote { border: 0; padding: 0; margin: 14px 0 18px; font-size: 18px; line-height: 1.6; color: #e5e5e5; font-family: "Noto Serif JP", serif; }
+.review blockquote { border: 0; padding: 0; margin: 14px 0 18px; font-size: 18px; line-height: 1.6; color: #e5e5e5; font-family: Inter, sans-serif; }
 .review cite { font-style: normal; color: #888; font-size: 13px; letter-spacing: .04em; }
 .reviews-total { margin-top: 30px; color: #999; }
 .reviews-total a { color: var(--tm-red); }
 /* client strip */
 .clients { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 46px; padding: 0; margin: 0; list-style: none; }
-.clients li { font-family: "Bebas Neue", Poppins, sans-serif; font-size: clamp(26px, 3vw, 40px); letter-spacing: .04em; color: rgba(255,255,255,.38); transition: color .3s; }
+.clients li { font-family: "Inter Tight", Inter, sans-serif; font-weight: 600; font-size: clamp(20px, 2.2vw, 30px); letter-spacing: -.01em; color: rgba(255,255,255,.38); transition: color .3s; }
 .clients li:hover { color: #fff; }
 .ph-dim .ph-image-inner::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(90deg, rgba(10,10,10,.9) 0%, rgba(10,10,10,.7) 50%, rgba(10,10,10,.45) 100%); }
 @media (max-width: 768px) { #tt-header::before { height: 128px; } }
+
+/* type system v2 — one family (Inter / Inter Tight), white + grey text, red only as an accent */
+:root { --tm-text: #f2f2f2; --tm-muted: #9b9b9b; }
+body { font-family: Inter, system-ui, sans-serif; color: var(--tm-text); }
+.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6,
+#ball, .tt-main-menu, .ph-caption-title-ghost, .ph-caption-subtitle, .scroll-down-circle,
+.tt-ol-menu-toggle-btn-text, .tt-m-menu-toggle-btn-text, .tt-ol-menu-list, .tt-heading, .tt-btn,
+.social-buttons, .footer-social, .ttgr-cat-trigger-wrap, .ttgr-cat-list, .tt-copyright,
+.project-info-list, .tt-pn-link, .tt-pn-subtitle, .tt-pagination, .tt-scrolling-text, .font-alter {
+  font-family: "Inter Tight", Inter, system-ui, sans-serif !important;
+}
+h1, h2, h3, .tt-heading-title, .ph-caption-title, .pgi-title, .tt-ac-head-title, .tt-pn-title, .tt-pn-hover-title { font-weight: 600; letter-spacing: -.025em; }
+.ph-caption-title { line-height: 1.08; }
+.ph-caption-title-ghost { font-weight: 700; letter-spacing: -.04em; }
+.tt-ol-menu-list > li > a { font-weight: 600; letter-spacing: -.03em; }
+p, li, .pgi-category, .film-caption p, .svc-tiers li { font-family: Inter, system-ui, sans-serif; }
+
+/* hero: greeting in grey, the promise in white, no extra colour */
+.home-reel .ph-caption-title { color: var(--tm-text); font-size: clamp(30px, 4.2vw, 64px); }
+.home-reel .ph-caption-title em { color: var(--tm-muted); font-style: normal; }
+.ph-categories .ph-category { font-family: Inter, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+
+/* buttons: same font as everything else, readable labels */
+.reel-cta a.lg-trigger.tt-btn, .reel-cta a.lg-trigger.tt-btn > * { color: #fff !important; font-family: Inter, sans-serif !important; font-weight: 500; }
+.reel-cta .tt-btn-light-outline a { font-family: Inter, sans-serif !important; font-weight: 500; color: #fff; }
+.tt-btn > *, .tt-btn > *::after { font-family: Inter, sans-serif !important; }
+.tt-ol-menu-toggle-btn-text { font-family: Inter, sans-serif !important; font-weight: 500; }
+/* grid labels: muted grey reads on any cover; red stays for accents only */
+.pgi-category, .film-caption span { color: var(--tm-muted) !important; }
