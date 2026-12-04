@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useState } from "react";
-import { profile } from "@/data/series";
+import { profile, seasons } from "@/data/series";
 import { site } from "@/data/site";
 import { Portrait } from "./Portrait";
 import { PlayIntro } from "./PlayIntro";
@@ -63,7 +63,7 @@ export function SeriesBillboard() {
         </h1>
         <p className="mt-1 text-sm font-bold tracking-[0.55em] text-red">{profile.tagline}</p>
         <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-[#ddd]">
-          <span className="font-semibold text-green">3 seasons</span>
+          <span className="font-semibold text-green">{seasons.length} seasons</span>
           {profile.meta.map((m) => (
             <span key={m}>{m}</span>
           ))}
@@ -106,7 +106,7 @@ export function SeriesBillboard() {
             href={site.dribbbleServices}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-11 items-center gap-2 rounded border border-white/40 bg-transparent px-6 text-lg font-bold text-white transition-colors hover:border-white hover:bg-white/10"
+            className="flex min-h-10 items-center gap-1.5 self-center rounded-full border border-white/30 bg-black/20 px-4 text-sm font-semibold text-[#e5e5e5] transition-colors hover:border-white hover:text-white"
           >
             Hire me for a Rive mascot — from $300 ↗
             <span className="sr-only"> (opens in a new tab)</span>

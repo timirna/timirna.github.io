@@ -1,9 +1,5 @@
 import type { Category, Project } from "@/types/project";
 
-const FIVERR = "https://fiverr-res.cloudinary.com";
-const img = (path: string) => `${FIVERR}/image/upload/f_auto,q_auto/v1/attachments/project_item/attachment/${path}`;
-const vid = (path: string) => `${FIVERR}/video/upload/t_fiverr_hd/v1/video-attachments/${path}.mp4`;
-const vidPoster = (path: string) => `${FIVERR}/video/upload/so_0,w_960,f_auto,q_auto/v1/video-attachments/${path}.jpg`;
 
 /**
  * All portfolio content lives here. Add a project by appending an object;
@@ -20,7 +16,7 @@ export const projects: Project[] = [
     role: "Character design, rigging, interactive animation",
     tools: ["Adobe Illustrator", "Rive"],
     deliverables: ["Single .riv file", "Unified state machine with nine states"],
-    cover: img("f24c69f0e2a4aad6ecb437249b862a28-1783890456236/Rive%20app%20animation.gif"),
+    cover: "/assets/ext/fv-f24c69f0-rive-app-animation.webp",
     coverAlt: "The koala mascot animating inside the sleep tracker app",
     challenge:
       "The developer came with a single reference image and a vision: the koala shouldn't be decoration — it should be the app experience. That meant a wide emotional range, smooth transitions between moods, and a file light enough to run in real time on mobile. Pre-rendered video was never an option; every state had to be interactive and instant.",
@@ -37,24 +33,24 @@ export const projects: Project[] = [
       {
         title: "Rig",
         text: "Rigged the koala with bones and constraints in Rive. Shadows and colour depth were added in Rive so shading moves with the character while staying fully vector.",
-        image: "https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto/v1/attachments/project_item/attachment/f24c69f0e2a4aad6ecb437249b862a28-1783890870631/SH-03_1.gif",
+        image: "/assets/ext/fv-f24c69f0-sh-03-1.webp",
       },
       {
         title: "State machine",
         text: "Nine states (Idle, Talking, Sleepy, Tired, Sleeping, Wake Up, Celebration, Crying, Pride) consolidated into one unified state machine on a single artboard for the iOS app.",
-        image: "https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto/v1/attachments/project_item/attachment/40116cbaee57e19ca856bc511eb71d96-1783889560566/Celebration_Victory.gif",
+        image: "/assets/ext/fv-40116cba-celebration-victory.webp",
       },
       {
         title: "Result",
         text: "One production-ready .riv file — a living mascot that is the app experience, not decoration.",
-        image: "https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto/v1/attachments/project_item/attachment/f24c69f0e2a4aad6ecb437249b862a28-1783890456236/Rive%20app%20animation.gif",
+        image: "/assets/ext/fv-f24c69f0-rive-app-animation.webp",
       },
     ],
     gallery: [
-      { src: img("f24c69f0e2a4aad6ecb437249b862a28-1783890870631/SH-03_1.gif"), alt: "Koala rig shown in the Rive editor" },
-      { src: img("40116cbaee57e19ca856bc511eb71d96-1783889560566/Celebration_Victory.gif"), alt: "Celebration state" },
-      { src: img("40116cbaee57e19ca856bc511eb71d96-1783889565987/Koala_Tired.gif"), alt: "Tired state" },
-      { src: img("40116cbaee57e19ca856bc511eb71d96-1783889584583/Koala_crying.gif"), alt: "Crying state" },
+      { src: "/assets/ext/fv-f24c69f0-sh-03-1.webp", alt: "Koala rig shown in the Rive editor" },
+      { src: "/assets/ext/fv-40116cba-celebration-victory.webp", alt: "Celebration state" },
+      { src: "/assets/ext/fv-40116cba-koala-tired.webp", alt: "Tired state" },
+      { src: "/assets/ext/fv-40116cba-koala-crying.webp", alt: "Crying state" },
     ],
   },
   {
@@ -223,10 +219,10 @@ export const projects: Project[] = [
     year: 2026,
     categories: ["2D Motion", "Video"],
     summary:
-      "Agents can do the work, but they can't pay for it. Eight films for SohoPay, the payments layer built for AI agents — explainers, launch films, a product film, brand films and a story cut.",
+      "Agents can do the work, but they can't pay for it. Ten films for SohoPay, the payments layer built for AI agents — explainers, launch films, a product film, brand films and a story cut.",
     services: ["Explainer", "Launch film", "Product film", "Brand film"],
     tools: ["After Effects", "Premiere Pro"],
-    deliverables: ["8 films", "1920×1080"],
+    deliverables: ["10 films", "1920×1080"],
     cover: "/assets/sohopay-launch.jpg",
     coverAlt: "SohoPay launch film frame",
     backdrop: "/assets/sohopay-link-film.jpg",
@@ -276,8 +272,22 @@ export const projects: Project[] = [
     previewVideo: "/assets/gora-explainer.mp4",
     heroVideo: "/assets/gora-explainer.mp4",
     gallery: [
-      { src: "https://cdn.dribbble.com/userupload/11339073/file/original-0ec9f9b979f0fffe31f9756bab030b65.gif", alt: "Gora brand animation" },
+      { src: "/assets/ext/dr-11339073-original-0ec9f9b979f0fffe31f9756bab030b65.gif", alt: "Gora brand animation" },
     ],
+  },
+  {
+    slug: "intraface-globe-hero",
+    title: "Intraface Studio — Globe Hero",
+    client: "Intraface Studio",
+    year: 2026,
+    categories: ["Lottie", "UI Motion"],
+    summary:
+      "A wireframe globe that turns slowly behind the “Architecture in Motion” hero of Intraface Studio's website — a lightweight Lottie loop, shown here in the live page layout.",
+    services: ["Lottie animation", "Website hero motion"],
+    cover: "/assets/intraface-globe-hero.jpg",
+    coverAlt: "Intraface Studio website hero with a white wireframe globe on black",
+    previewVideo: "/assets/intraface-globe-hero.mp4",
+    heroVideo: "/assets/intraface-globe-hero.mp4",
   },
   {
     slug: "interactive-micro-animations",
@@ -324,10 +334,10 @@ export const projects: Project[] = [
     client: "Ask Rosie",
     categories: ["UI Motion", "2D Motion"],
     summary: "Hero section animation for Ask Rosie Visual — smooth, attention-grabbing motion for the website's opening view.",
-    cover: "https://cdn.dribbble.com/userupload/21729180/file/still-1f816328dc30cd7ea2389d173f23e999.png",
+    cover: "/assets/ext/dr-21729180-still-1f816328dc30cd7ea2389d173f23e999.png",
     coverAlt: "Ask Rosie website hero",
-    previewVideo: "https://cdn.dribbble.com/userupload/21729180/file/large-a4feaaf401ae32b3789d09194bba6050.mp4",
-    heroVideo: "https://cdn.dribbble.com/userupload/21729180/file/large-a4feaaf401ae32b3789d09194bba6050.mp4",
+    previewVideo: "/assets/ext/dr-21729180-large-a4feaaf401ae32b3789d09194bba6050.mp4",
+    heroVideo: "/assets/ext/dr-21729180-large-a4feaaf401ae32b3789d09194bba6050.mp4",
   },
   {
     slug: "trace-saas-explainer",
@@ -355,14 +365,14 @@ export const projects: Project[] = [
     title: "Logo Lottie for App & Web",
     categories: ["Lottie"],
     summary: "Logo animations delivered as Lottie for app and web — crisp motion at any size.",
-    cover: "https://cdn.dribbble.com/userupload/21761532/file/original-854c42236bb6d18807cdc64dbc4c9024.jpg",
+    cover: "/assets/ext/dr-21761532-original-854c42236bb6d18807cdc64dbc4c9024.jpg",
     coverAlt: "Logo animation still",
-    previewVideo: "https://cdn.dribbble.com/userupload/21761533/file/large-5b47d3d97681e04f3ee060d9e1708d35.mp4",
-    heroVideo: "https://cdn.dribbble.com/userupload/21761533/file/large-5b47d3d97681e04f3ee060d9e1708d35.mp4",
+    previewVideo: "/assets/ext/dr-21761533-large-5b47d3d97681e04f3ee060d9e1708d35.mp4",
+    heroVideo: "/assets/ext/dr-21761533-large-5b47d3d97681e04f3ee060d9e1708d35.mp4",
     gallery: [
       {
         type: "video",
-        src: "https://cdn.dribbble.com/userupload/21761534/file/large-3dc93779373a7e5a84282ee0091b2186.mp4",
+        src: "/assets/ext/dr-21761534-large-3dc93779373a7e5a84282ee0091b2186.mp4",
         alt: "Second logo animation",
       },
     ],
@@ -372,36 +382,36 @@ export const projects: Project[] = [
     title: "Bringing Logos to Life",
     categories: ["Lottie"],
     summary: "Logo animations built in Lottie — lightweight, crisp motion that brings brand marks to life on web and app.",
-    cover: "https://cdn.dribbble.com/userupload/21697050/file/still-a14249c1a6e3f17dc2994888637ce3f0.png",
+    cover: "/assets/ext/dr-21697050-still-a14249c1a6e3f17dc2994888637ce3f0.png",
     coverAlt: "Logo animation collection still",
-    previewVideo: "https://cdn.dribbble.com/userupload/21697050/file/original-a7986f4449f322c59e3ba93bc79a3043.mp4",
-    heroVideo: "https://cdn.dribbble.com/userupload/21697050/file/original-a7986f4449f322c59e3ba93bc79a3043.mp4",
+    previewVideo: "/assets/ext/dr-21697050-original-a7986f4449f322c59e3ba93bc79a3043.mp4",
+    heroVideo: "/assets/ext/dr-21697050-original-a7986f4449f322c59e3ba93bc79a3043.mp4",
   },
   {
     slug: "app-splash-screens",
     title: "App Splash Screens",
     categories: ["Lottie", "UI Motion"],
     summary: "Lottie splash screen animations for mobile apps — fast, branded first impressions.",
-    cover: "https://cdn.dribbble.com/userupload/21729440/file/still-c9b3be6312d16226f7f0cec9528f1c73.png",
+    cover: "/assets/ext/dr-21729440-still-c9b3be6312d16226f7f0cec9528f1c73.png",
     coverAlt: "App splash screen still",
-    previewVideo: "https://cdn.dribbble.com/userupload/21729462/file/large-ea28925a506dd149dfa98a0362bddf6d.mp4",
-    heroVideo: "https://cdn.dribbble.com/userupload/21729462/file/large-ea28925a506dd149dfa98a0362bddf6d.mp4",
+    previewVideo: "/assets/ext/dr-21729462-large-ea28925a506dd149dfa98a0362bddf6d.mp4",
+    heroVideo: "/assets/ext/dr-21729462-large-ea28925a506dd149dfa98a0362bddf6d.mp4",
     gallery: [
       {
         type: "video",
-        src: "https://cdn.dribbble.com/userupload/21729463/file/large-642ab8cbad2fe3be17cddbba8a177040.mp4",
+        src: "/assets/ext/dr-21729463-large-642ab8cbad2fe3be17cddbba8a177040.mp4",
         alt: "Second splash screen",
       },
       {
         type: "video",
-        src: vid("delivery/asset/9fc666d402eb6e85983bdf59b9cab6bc-1726325863/final%20splash%20screen%202_3"),
-        poster: vidPoster("delivery/asset/9fc666d402eb6e85983bdf59b9cab6bc-1726325863/final%20splash%20screen%202_3"),
+        src: "/assets/ext/fv-9fc666d4-final-splash-screen-2-3.mp4",
+        poster: "/assets/ext/fv-9fc666d4-final-splash-screen-2-3-poster.jpg",
         alt: "Client splash screen",
       },
       {
         type: "video",
-        src: vid("project_item/attachment/6fe2640061aa67f7e3e0918d6490ec3d-1740123198377/original-b00c3683fca9990752dd3ae2ac10548f"),
-        poster: vidPoster("project_item/attachment/6fe2640061aa67f7e3e0918d6490ec3d-1740123198377/original-b00c3683fca9990752dd3ae2ac10548f"),
+        src: "/assets/ext/fv-6fe26400-original-b00c3683fca9990752dd3ae2ac10548f.mp4",
+        poster: "/assets/ext/fv-6fe26400-original-b00c3683fca9990752dd3ae2ac10548f-poster.jpg",
         alt: "Geological hazard platform splash screen",
       },
     ],
@@ -412,31 +422,31 @@ export const projects: Project[] = [
     categories: ["Lottie"],
     summary: "A Blender-made 3D roll exported to Lottie — real 3D depth with Lottie's lightweight delivery for web and app.",
     tools: ["Blender", "After Effects", "Lottie"],
-    cover: "https://cdn.dribbble.com/userupload/21761569/file/original-79dc1930ffb141f55ab181a1847596f5.jpg",
+    cover: "/assets/ext/dr-21761569-original-79dc1930ffb141f55ab181a1847596f5.jpg",
     coverAlt: "3D rolling object still",
-    previewVideo: "https://cdn.dribbble.com/userupload/21761570/file/large-df5f955563b3427e3bdf7ffd557bd0a2.mp4",
-    heroVideo: "https://cdn.dribbble.com/userupload/21761570/file/large-df5f955563b3427e3bdf7ffd557bd0a2.mp4",
+    previewVideo: "/assets/ext/dr-21761570-large-df5f955563b3427e3bdf7ffd557bd0a2.mp4",
+    heroVideo: "/assets/ext/dr-21761570-large-df5f955563b3427e3bdf7ffd557bd0a2.mp4",
   },
   {
     slug: "ux-interactive-motion",
     title: "UX Interactive Motion",
     categories: ["UI Motion"],
     summary: "Interface responses that guide and delight users.",
-    cover: "https://cdn.dribbble.com/userupload/21761572/file/original-5835d00e0c12adda76e35568ec62abb4.gif",
+    cover: "/assets/ext/dr-21761572-original-5835d00e0c12adda76e35568ec62abb4.webp",
     coverAlt: "Interactive UI motion",
-    gallery: [{ src: "https://cdn.dribbble.com/userupload/21761571/file/original-2f89e8afd40fbe4d850d28cf5dbf3c5e.jpg", alt: "UI motion still" }],
+    gallery: [{ src: "/assets/ext/dr-21761571-original-2f89e8afd40fbe4d850d28cf5dbf3c5e.jpg", alt: "UI motion still" }],
   },
   {
     slug: "sports-app-characters",
     title: "Sports App Characters",
     categories: ["Lottie", "Character"],
     summary: "Lottie character animation for a sports and fitness app splash screen — each character designed, then animated.",
-    cover: img("29eb9d5e0e7dc1ac66be8f2e5f937642-1728495382163/Comp_54.gif"),
+    cover: "/assets/ext/fv-29eb9d5e-comp-54.webp",
     coverAlt: "Sports characters animation",
     gallery: [
-      { src: img("29eb9d5e0e7dc1ac66be8f2e5f937642-1728495143022/football_3.gif"), alt: "Football character" },
-      { src: img("29eb9d5e0e7dc1ac66be8f2e5f937642-1728495365225/busket_ball.gif"), alt: "Basketball character" },
-      { src: img("29eb9d5e0e7dc1ac66be8f2e5f937642-1728495354754/tennis.gif"), alt: "Tennis character" },
+      { src: "/assets/ext/fv-29eb9d5e-football-3.gif", alt: "Football character" },
+      { src: "/assets/ext/fv-29eb9d5e-busket-ball.gif", alt: "Basketball character" },
+      { src: "/assets/ext/fv-29eb9d5e-tennis.gif", alt: "Tennis character" },
     ],
   },
   {
@@ -445,17 +455,17 @@ export const projects: Project[] = [
     categories: ["Lottie", "Character"],
     summary:
       "A custom character designed and animated for Lottie — clean vector assets, rigging and multiple smooth animations while keeping the file light.",
-    cover: img("c8d4a3787be1b03b90abec289dfb5baf-1783890916873/3D_Camera_Square_Animation_HD_6.gif"),
+    cover: "/assets/ext/fv-c8d4a378-3d-camera-square-animation-hd-6.webp",
     coverAlt: "Character animation preview",
-    heroVideo: vid("project_item/attachment/050a03f416e229270a08d400255902bc-1783885659869/3D_Camera_Square_Animation_HD_6"),
+    heroVideo: "/assets/ext/fv-050a03f4-3d-camera-square-animation-hd-6.mp4",
     gallery: [
       {
         type: "video",
-        src: vid("project_item/attachment/c8d4a3787be1b03b90abec289dfb5baf-1783890940452/character%20animation%20in%20after%20effect%20preview_1"),
-        poster: vidPoster("project_item/attachment/c8d4a3787be1b03b90abec289dfb5baf-1783890940452/character%20animation%20in%20after%20effect%20preview_1"),
+        src: "/assets/ext/fv-c8d4a378-character-animation-in-after-effect-preview-1.mp4",
+        poster: "/assets/ext/fv-c8d4a378-character-animation-in-after-effect-preview-1-poster.jpg",
         alt: "Character animation in After Effects",
       },
-      { src: img("c8d4a3787be1b03b90abec289dfb5baf-1783890962314/flyaway_rig.gif"), alt: "Character rig" },
+      { src: "/assets/ext/fv-c8d4a378-flyaway-rig.webp", alt: "Character rig" },
     ],
   },
   {
@@ -463,20 +473,20 @@ export const projects: Project[] = [
     title: "Spoon Micro-Animation",
     categories: ["Lottie", "UI Motion"],
     summary: "A Lottie & web micro-animation for a client product, delivered through Fiverr.",
-    cover: vidPoster("delivery/asset/8e1166ae6ae7a423236ff08517c63f9a-1727457907/Only%20spoon%20move"),
+    cover: "/assets/ext/fv-8e1166ae-only-spoon-move-poster.jpg",
     coverAlt: "Spoon animation",
-    previewVideo: vid("delivery/asset/8e1166ae6ae7a423236ff08517c63f9a-1727457907/Only%20spoon%20move"),
-    heroVideo: vid("delivery/asset/8e1166ae6ae7a423236ff08517c63f9a-1727457907/Only%20spoon%20move"),
+    previewVideo: "/assets/ext/fv-8e1166ae-only-spoon-move.mp4",
+    heroVideo: "/assets/ext/fv-8e1166ae-only-spoon-move.mp4",
   },
   {
     slug: "jamin-k-hero",
     title: "Jamin K. Website Hero",
     categories: ["Lottie", "UI Motion"],
     summary: "Lottie animation for a website hero section, designed to capture attention with smooth, lightweight motion.",
-    cover: vidPoster("project_item/attachment/1b0b50fdf3cd92618e081b2f4cdf4fd8-1742492409096/lil%20bit%20faster"),
+    cover: "/assets/ext/fv-1b0b50fd-lil-bit-faster-poster.png",
     coverAlt: "Website hero animation",
-    previewVideo: vid("project_item/attachment/1b0b50fdf3cd92618e081b2f4cdf4fd8-1742492409096/lil%20bit%20faster"),
-    heroVideo: vid("project_item/attachment/1b0b50fdf3cd92618e081b2f4cdf4fd8-1742492409096/lil%20bit%20faster"),
+    previewVideo: "/assets/ext/fv-1b0b50fd-lil-bit-faster.mp4",
+    heroVideo: "/assets/ext/fv-1b0b50fd-lil-bit-faster.mp4",
   },
   {
     slug: "bfour-real-estate-promo",
@@ -570,7 +580,7 @@ export const projects: Project[] = [
   },
 ];
 
-/** The eight SohoPay films, shown as their own row and on the SohoPay page. */
+/** The SohoPay films, shown as their own row and on the SohoPay page. */
 export type Film = { title: string; kind: string; duration: string; blurb: string; src: string; poster: string };
 
 export const sohopayFilms: Film[] = [
@@ -578,6 +588,10 @@ export const sohopayFilms: Film[] = [
     blurb: "Opens on the problem — agents can do the work but can't pay for it — then shows how SohoPay clears the blocked payment." },
   { title: "How SohoPay Works", kind: "Explainer", duration: "1:20", src: "/assets/sohopay-howitworks.mp4", poster: "/assets/sohopay-howitworks.jpg",
     blurb: "The full product explainer: a step-by-step walk through the flow, built for the website and sales calls." },
+  { title: "Sign Up & Pay", kind: "Explainer", duration: "0:47", src: "/assets/sohopay-signup.mp4", poster: "/assets/sohopay-signup.jpg",
+    blurb: "The onboarding story: sign up with just a phone number, a quick ID check, $100 of starter purchasing power — then agents paying for APIs and paying each other instantly." },
+  { title: "Your Agent's Credit Line", kind: "Explainer", duration: "0:51", src: "/assets/sohopay-credit-line.mp4", poster: "/assets/sohopay-credit-line.jpg",
+    blurb: "A dark, green-lit walkthrough: create an agent with just your phone, add a card, and it gets its own credit line — then behind the scenes every payment goes request, authorize, settle, on-chain." },
   { title: "Presenter Explainer", kind: "Explainer", duration: "1:17", src: "/inovetix-reel/videos/SohoPay_Explainer_Claude_Reference_v11.mp4", poster: "/assets/sohopay-explainer-v11.jpg",
     blurb: "A presenter-led cut of the explainer: a founder on camera, with animated product UI and titles carrying the walkthrough." },
   { title: "Good to Buy", kind: "Launch", duration: "0:30", src: "/inovetix-reel/videos/SohoPay_Film_Link_Reference_v06h.mp4", poster: "/assets/sohopay-link-film.jpg",
@@ -614,7 +628,7 @@ export const getProject = (slug: string) => projects.find((p) => p.slug === slug
 export const homeRows: { title: string; note?: string; slugs: string[] }[] = [
   { title: "Live characters", note: "Interactive Rive — they react", slugs: ["silver-tabby-cat", "countly-character", "zeiziq-bird", "aria-teacher-rig", "koala-sleep-tracker"] },
   { title: "Explainers & product films", slugs: ["sohopay-launch-films", "cuelize-app-launch", "aura-saas-explainer", "gora-blockchain-explainer", "trace-saas-explainer", "ask-rosie-hero"] },
-  { title: "Lottie & UI motion", slugs: ["interactive-lottie-character", "interactive-micro-animations", "app-splash-screens", "jamin-k-hero", "spoon-micro-animation", "ux-interactive-motion", "sports-app-characters", "lottie-character-design"] },
+  { title: "Lottie & UI motion", slugs: ["intraface-globe-hero", "interactive-lottie-character", "interactive-micro-animations", "app-splash-screens", "jamin-k-hero", "spoon-micro-animation", "ux-interactive-motion", "sports-app-characters", "lottie-character-design"] },
   { title: "Logo animation", slugs: ["unicorn-logo-wink", "logo-lottie-app-web", "logos-to-life-lottie", "blender-3d-roll-lottie"] },
 ];
 
