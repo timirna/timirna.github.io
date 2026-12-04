@@ -29,7 +29,12 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: |
+            web/package-lock.json
+            orbis-nft/package-lock.json
+      - name: Build Orbis.Nft (served at /orbis-nft/)
+        working-directory: orbis-nft
+        run: npm ci && npm run build
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
