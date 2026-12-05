@@ -3,49 +3,52 @@ import { site } from "@/data/site";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Start a motion project with Timir — Lottie, Rive, UI motion or explainers.",
+  title: "Start a project",
+  description: "Start a motion project with Timir: Rive mascots, Lottie, UI motion and product films.",
   alternates: { canonical: "/contact/" },
 };
 
 export default function ContactPage() {
   return (
-    <div className="container-page pb-24 pt-28 md:pt-32">
-      <p className="eyebrow mb-6">Contact</p>
-      <h1 className="display max-w-5xl text-[clamp(3rem,8vw,7rem)]">Let&apos;s make it move.</h1>
-      <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_1.4fr]">
-        <div className="space-y-10">
-          <div>
-            <p className="eyebrow mb-3">Email</p>
-            <a href={`mailto:${site.email}`} className="text-2xl font-medium underline decoration-line underline-offset-8 hover:decoration-violet md:text-3xl">
+    <div className="container-page pb-8 pt-8 md:pt-14">
+      <p className="eyebrow mb-5">Start a project</p>
+      <h1 className="h-display max-w-4xl text-[clamp(3rem,7.5vw,6.5rem)]">
+        Let&apos;s make it <span className="text-tomato">move.</span>
+      </h1>
+      <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.5fr]">
+        <div className="space-y-6">
+          <div className="card bg-sun p-7">
+            <p className="font-display text-2xl font-bold tracking-[-0.02em]">What to send</p>
+            <ul className="mt-4 space-y-2 text-[15px]">
+              <li>✦ What the product is and who it&apos;s for</li>
+              <li>✦ Where the motion will live (app, site, ad, social)</li>
+              <li>✦ Any art, Figma files or references</li>
+              <li>✦ Your deadline</li>
+            </ul>
+            <p className="mt-4 text-[15px]">I&apos;ll reply with a plan and a fixed quote.</p>
+          </div>
+          <div className="card p-7">
+            <p className="eyebrow mb-2">Email</p>
+            <a href={`mailto:${site.email}`} className="font-display text-2xl font-bold underline decoration-tomato decoration-2 underline-offset-4">
               {site.email}
             </a>
-          </div>
-          <div>
-            <p className="eyebrow mb-3">Elsewhere</p>
-            <ul className="space-y-2 text-lg">
-              {site.socials.map((s) => (
-                <li key={s.href}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-violet">
-                    {s.label} ↗<span className="sr-only"> (opens in a new tab)</span>
+            <p className="eyebrow mb-2 mt-6">Prefer a platform?</p>
+            <div className="flex flex-wrap gap-2">
+              <a href={site.dribbbleServices} target="_blank" rel="noopener noreferrer" className="chip px-4 py-2 hover:bg-lilac">
+                Rive mascot on Dribbble ↗
+              </a>
+              <a href={site.fiverr} target="_blank" rel="noopener noreferrer" className="chip px-4 py-2 hover:bg-mint">
+                Fiverr · {site.rating}★ ({site.reviews}) ↗
+              </a>
+              {site.socials
+                .filter((s) => s.label === "LinkedIn")
+                .map((s) => (
+                  <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="chip px-4 py-2 hover:bg-sky">
+                    LinkedIn ↗
                   </a>
-                </li>
-              ))}
-            </ul>
+                ))}
+            </div>
           </div>
-          <div>
-            <p className="eyebrow mb-3">Hire on Dribbble</p>
-            <a
-              href={site.dribbbleServices}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-full bg-red px-5 text-sm font-bold tracking-wide text-white hover:bg-[var(--red-hover)]"
-            >
-              Hire me for a Rive mascot — from $300 ↗
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </div>
-          <p className="max-w-sm text-muted">Tell me what you&apos;re making, where the motion will live and your timing. I usually reply within a working day.</p>
         </div>
         <ContactForm />
       </div>

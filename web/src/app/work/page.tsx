@@ -1,41 +1,23 @@
 import type { Metadata } from "next";
-import { WorkGrid } from "@/components/work/WorkGrid";
-import { Reveal } from "@/components/ui/Reveal";
-import { gridProjects, workGroup, workGroups } from "@/data/work";
+import { gridProjects } from "@/data/work";
+import { WorkBrowser } from "@/components/site/WorkBrowser";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Rive characters, Lottie animation, UI motion, 2D explainers and logo animation by Timir.",
+  description: "Rive characters, Lottie animation, product films and web work by Timir Deb Nath.",
   alternates: { canonical: "/work/" },
 };
 
 export default function WorkPage() {
   return (
-    <div className="px-4 pb-24 pt-28 md:px-12 md:pt-36">
-      <Reveal>
-        <p className="kicker">
-          <span className="dot" /> Selected work
-        </p>
-        <h1 className="mt-4 max-w-[14ch] text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
-          Everything I&apos;ve set in motion.
-        </h1>
-        <p className="mt-5 max-w-xl text-lg text-[#a1a1aa]">
-          Live Rive characters, Lottie, explainers and logo animation. Hover a card to preview it, open one for the full story.
-        </p>
-        <div className="facts mt-10 max-w-3xl">
-          <div>
-            <b>{gridProjects.length}</b>projects
-          </div>
-          {workGroups.map((g) => (
-            <div key={g}>
-              <b>{gridProjects.filter((p) => workGroup(p) === g).length}</b>
-              {g}
-            </div>
-          ))}
-        </div>
-      </Reveal>
+    <div className="container-page pb-8 pt-8 md:pt-14">
+      <p className="eyebrow mb-5">Work</p>
+      <h1 className="h-display max-w-4xl text-[clamp(3rem,7vw,6rem)]">
+        Everything I&apos;ve set in <span className="text-tomato">motion.</span>
+      </h1>
+      <p className="mt-6 max-w-xl text-lg text-muted">Live Rive characters, Lottie, product films and web. Cards marked live are real files you can play with.</p>
       <div className="mt-12">
-        <WorkGrid />
+        <WorkBrowser projects={gridProjects} />
       </div>
     </div>
   );

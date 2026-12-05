@@ -66,32 +66,32 @@ export function ContactForm() {
 
   if (status === "sent")
     return (
-      <div role="status" className="rounded-lg bg-lime p-8 md:p-12">
+      <div role="status" className="card bg-mint p-8 md:p-12">
         <h2 className="text-3xl font-semibold tracking-tight">Thanks — message received.</h2>
         <p className="mt-3 text-ink/70">I&apos;ll get back to you soon at the email you gave.</p>
       </div>
     );
 
-  const field = "mt-2 block min-h-12 w-full rounded-sm border bg-surface px-4 py-3 text-base outline-none transition-colors focus:border-violet";
+  const field = "mt-2 block min-h-12 w-full rounded-[14px] border-2 bg-white px-4 py-3 text-base outline-none transition-colors focus:border-ink";
 
   return (
-    <form noValidate onSubmit={onSubmit} className="rounded-lg bg-surface p-6 md:p-10" aria-describedby="privacy">
-      <div className="grid gap-6 sm:grid-cols-2">
+    <form noValidate onSubmit={onSubmit} className="card p-6 md:p-10" aria-describedby="privacy">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <Field label="Name" error={errors.name} id="name">
-          <input id="name" name="name" autoComplete="name" required aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-err" : undefined} className={cn(field, errors.name ? "border-red-600" : "border-line")} />
+          <input id="name" name="name" autoComplete="name" required aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-err" : undefined} className={cn(field, errors.name ? "border-red-600" : "border-ink/20")} />
         </Field>
         <Field label="Email" error={errors.email} id="email">
-          <input id="email" name="email" type="email" autoComplete="email" required aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-err" : undefined} className={cn(field, errors.email ? "border-red-600" : "border-line")} />
+          <input id="email" name="email" type="email" autoComplete="email" required aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-err" : undefined} className={cn(field, errors.email ? "border-red-600" : "border-ink/20")} />
         </Field>
         <Field label="Project type" id="type">
-          <select id="type" name="type" className={cn(field, "border-line")}>
+          <select id="type" name="type" className={cn(field, "border-ink/20")}>
             {types.map((t) => (
               <option key={t}>{t}</option>
             ))}
           </select>
         </Field>
         <Field label="Budget (optional)" id="budget">
-          <select id="budget" name="budget" className={cn(field, "border-line")}>
+          <select id="budget" name="budget" className={cn(field, "border-ink/20")}>
             {budgets.map((b) => (
               <option key={b}>{b}</option>
             ))}
@@ -99,7 +99,7 @@ export function ContactForm() {
         </Field>
         <div className="sm:col-span-2">
           <Field label="Message" error={errors.message} id="message">
-            <textarea id="message" name="message" rows={6} required aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-err" : undefined} className={cn(field, "resize-y", errors.message ? "border-red-600" : "border-line")} />
+            <textarea id="message" name="message" rows={6} required aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-err" : undefined} className={cn(field, "resize-y", errors.message ? "border-red-600" : "border-ink/20")} />
           </Field>
         </div>
         <div aria-hidden className="absolute left-[-9999px] h-px w-px overflow-hidden">
@@ -118,7 +118,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-8 font-medium text-bg transition-colors hover:bg-violet disabled:opacity-60"
+          className="btn btn-primary disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : FORMSPREE_ID ? "Send message" : "Write email"}
         </button>
