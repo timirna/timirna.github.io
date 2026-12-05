@@ -3,19 +3,20 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { site } from "@/data/site";
 
-const inter = localFont({
-  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
-  variable: "--font-inter",
+const roboto = localFont({
+  src: "../../node_modules/@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2",
+  variable: "--font-roboto",
   weight: "100 900",
   display: "swap",
 });
 
-const bricolage = localFont({
-  src: "../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2",
-  variable: "--font-bricolage",
-  weight: "200 800",
+const yeseva = localFont({
+  src: "../../node_modules/@fontsource/yeseva-one/files/yeseva-one-latin-400-normal.woff2",
+  variable: "--font-yeseva",
+  weight: "400",
   display: "swap",
 });
 
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.svg" },
 };
 
-export const viewport: Viewport = { themeColor: "#f5efe6", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#21202e", colorScheme: "dark" };
 
 const personLd = {
   "@context": "https://schema.org",
@@ -49,11 +50,11 @@ const personLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${bricolage.variable}`}>
+    <html lang="en" className={`${roboto.variable} ${yeseva.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-tomato focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <Footer />
+        <RevealOnScroll />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
       </body>
     </html>

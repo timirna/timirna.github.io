@@ -33,6 +33,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const tints = ["var(--lilac)", "var(--mint)", "var(--sun)", "var(--sky)", "var(--peach)"];
 
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <section className="reveal grid gap-6 border-t border-line pt-10 md:grid-cols-[1fr_1.6fr]">
+      <h2 className="text-lg font-bold text-ink">{label}</h2>
+      <div className="prose-body">{children}</div>
+    </section>
+  );
+}
+
 function nextOf(p: Project) {
   const list = gridProjects;
   const i = list.findIndex((o) => o.slug === p.slug);
@@ -58,30 +67,24 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const more = nextOf(p);
 
   return (
-    <article className="container-page pb-8 pt-6 md:pt-10">
-      <nav aria-label="Breadcrumb" className="mb-8 text-sm">
-        <Link href="/work/" className="font-semibold underline decoration-tomato decoration-2 underline-offset-4">
-          ← All work
+    <article className="container-page pb-8 pt-8 md:pt-14">
+      <nav aria-label="Breadcrumb" className="mb-10">
+        <Link href="/work/" className="link-line">
+          All work
         </Link>
       </nav>
 
-      <header className="grid grid-cols-1 gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
-        <div>
-          <p className="flex flex-wrap gap-2">
-            {p.categories.map((c) => (
-              <span key={c} className="pill">
-                {c}
-              </span>
-            ))}
-            {p.status === "in-progress" && <span className="pill bg-sun">Coming soon</span>}
-          </p>
-          <h1 className="h-display mt-5 text-[clamp(2.75rem,6.5vw,5.5rem)]">{p.title}</h1>
-        </div>
-        <p className="text-lg leading-relaxed text-[#3d3832]">{p.summary}</p>
+      <header>
+        <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-tomato">
+          {p.categories.join(" · ")}
+          {p.status === "in-progress" && <span className="ml-3 text-ink">· Coming soon</span>}
+        </p>
+        <h1 className="h-display mt-5 max-w-5xl text-[clamp(3.25rem,8vw,7.5rem)]">{p.title}</h1>
+        <p className="mt-7 max-w-2xl text-lg leading-relaxed text-body">{p.summary}</p>
       </header>
 
       {/* Main stage */}
-      <div className="card mt-10 overflow-hidden" style={{ background: tint }}>
+      <div className="mt-12 overflow-hidden rounded-[6px]" style={{ background: tint }}>
         {p.riveFile ? (
           <div className="p-4 md:p-8">
             <RivePlayer
@@ -97,7 +100,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
         ) : p.lottieFiles?.length ? (
           <div className="p-4 md:p-8">
-            <LottiePlayer files={p.lottieFiles} label={p.coverAlt} showControls stageClassName="aspect-[4/3] md:aspect-[16/9] rounded-[18px] bg-white p-6" />
+            <LottiePlayer files={p.lottieFiles} label={p.coverAlt} showControls stageClassName="aspect-[4/3] md:aspect-[16/9] rounded-[4px] bg-white p-6" />
           </div>
         ) : p.heroVideo ? (
           <div className="aspect-video bg-black">
@@ -110,66 +113,63 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className="grid aspect-video place-items-center text-muted">Media coming soon</div>
         )}
       </div>
-      {(p.riveFile || p.lottieFiles?.length) && <p className="mt-3 text-center text-sm text-muted">Live file: every control above is read from the {p.riveFile ? ".riv" : ".json"} itself.</p>}
+      {(p.riveFile || p.lottieFiles?.length) && <p className="mt-3 text-sm text-muted">Live file: every control above is read from the {p.riveFile ? ".riv" : ".json"} itself.</p>}
+
+      {/* Facts */}
+      <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-4">
+        {facts.slice(0, 4).map(([k, v]) => (
+          <div key={k}>
+            <dt className="text-[12px] font-bold uppercase tracking-[0.14em] text-ink">{k}</dt>
+            <dd className="mt-2 text-[15px] text-muted">{v}</dd>
+          </div>
+        ))}
+      </dl>
 
       {/* Story */}
-      <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-[1.6fr_1fr]">
-        <div className="space-y-12">
-          {brief && (
-            <section>
-              <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em]">The brief</h2>
-              <div className="prose-body mt-4">
-                <p>{brief}</p>
-              </div>
-            </section>
-          )}
-          {p.approach?.length ? (
-            <section>
-              <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em]">What I did</h2>
-              <div className="prose-body mt-4">
-                {p.approach.map((a) => (
-                  <p key={a.slice(0, 32)}>{a}</p>
-                ))}
-              </div>
-            </section>
-          ) : null}
-        </div>
-        <aside>
-          <dl className="card divide-y-2 divide-dashed divide-ink/15 p-6">
-            {facts.map(([k, v]) => (
-              <div key={k} className="py-3 first:pt-0 last:pb-0">
-                <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">{k}</dt>
-                <dd className="mt-1 text-[15px] font-medium">{v}</dd>
-              </div>
+      <div className="mt-16 space-y-14">
+        {brief && (
+          <Row label="The brief">
+            <p>{brief}</p>
+          </Row>
+        )}
+        {p.approach?.length ? (
+          <Row label="What I did">
+            {p.approach.map((a) => (
+              <p key={a.slice(0, 32)}>{a}</p>
             ))}
-          </dl>
+          </Row>
+        ) : null}
+        {facts[4] && (
+          <Row label={facts[4][0]}>
+            <p>{facts[4][1]}</p>
+          </Row>
+        )}
+        <div className="flex flex-wrap gap-3 md:pl-[38.5%]">
           {p.externalDemo && (
-            <a href={p.externalDemo} target="_blank" rel="noopener noreferrer" className="btn btn-dark mt-5 w-full">
+            <a href={p.externalDemo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
               Open live demo ↗
             </a>
           )}
-          <Link href="/contact/" className="btn btn-primary mt-3 w-full">
-            Want one like this? →
+          <Link href="/contact/" className="btn btn-primary">
+            Want one like this?
           </Link>
-        </aside>
+        </div>
       </div>
 
       {p.process?.length ? (
-        <section className="mt-20">
-          <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em]">Process</h2>
-          <ol className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <section className="mt-24">
+          <h2 className="h-section">process</h2>
+          <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
             {p.process.map((step, i) => (
-              <li key={step.title} className="card overflow-hidden">
+              <li key={step.title} className="reveal">
                 {step.image && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={step.image} alt="" loading="lazy" className="aspect-video w-full border-b-2 border-ink object-cover" style={{ background: tints[i % tints.length] }} />
+                  <img src={step.image} alt="" loading="lazy" className="aspect-video w-full rounded-[6px] object-cover" style={{ background: tints[i % tints.length] }} />
                 )}
-                <div className="p-6">
-                  <p className="font-display text-sm font-bold text-tomato">
-                    {String(i + 1).padStart(2, "0")} · {step.title}
-                  </p>
-                  <p className="mt-2 text-[15px] leading-relaxed text-[#3d3832]">{step.text}</p>
-                </div>
+                <p className="mt-5 text-[12px] font-bold uppercase tracking-[0.14em] text-tomato">
+                  {String(i + 1).padStart(2, "0")} · {step.title}
+                </p>
+                <p className="mt-2 text-[15px] leading-relaxed text-body">{step.text}</p>
               </li>
             ))}
           </ol>
@@ -178,8 +178,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {films && (
         <section className="mt-20">
-          <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em]">
-            The films <span className="text-muted">({films.length})</span>
+          <h2 className="h-section">
+            the films <sup className="font-sans text-base font-bold text-tomato">{films.length}</sup>
           </h2>
           <FilmGrid films={films} />
         </section>
@@ -187,14 +187,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {cs?.stills?.length ? (
         <section className="mt-20">
-          <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em]">Stills</h2>
+          <h2 className="h-section">stills</h2>
           <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
             {cs.stills.map((s) => (
               <li key={s.src}>
-                <figure className="card overflow-hidden">
+                <figure className="reveal">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.src} alt={s.caption} loading="lazy" className="aspect-video w-full object-cover" />
-                  <figcaption className="border-t-2 border-ink px-5 py-3 text-sm">{s.caption}</figcaption>
+                  <img src={s.src} alt={s.caption} loading="lazy" className="aspect-video w-full rounded-[6px] object-cover" />
+                  <figcaption className="mt-3 text-sm text-muted">{s.caption}</figcaption>
                 </figure>
               </li>
             ))}
@@ -202,20 +202,20 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </section>
       ) : p.gallery?.length ? (
         <section className="mt-20">
-          <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em]">More frames</h2>
+          <h2 className="h-section">more frames</h2>
           <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
             {p.gallery.map((g, i) => (
               <li key={g.src}>
-                <figure className="card overflow-hidden" style={{ background: tints[(i + 1) % tints.length] }}>
+                <figure className="reveal">
                   {g.type === "video" ? (
-                    <div className="aspect-video">
+                    <div className="aspect-video overflow-hidden rounded-[6px]" style={{ background: tints[(i + 1) % tints.length] }}>
                       <VideoPlayer src={g.src} poster={g.poster} label={g.alt} />
                     </div>
                   ) : (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={g.src} alt={g.alt} loading="lazy" className="aspect-video w-full object-contain" />
+                    <img src={g.src} alt={g.alt} loading="lazy" className="aspect-video w-full rounded-[6px] object-contain" style={{ background: tints[(i + 1) % tints.length] }} />
                   )}
-                  <figcaption className="border-t-2 border-ink bg-surface px-5 py-3 text-sm">{g.alt}</figcaption>
+                  <figcaption className="mt-3 text-sm text-muted">{g.alt}</figcaption>
                 </figure>
               </li>
             ))}
@@ -226,15 +226,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {more.length > 0 && (
         <section className="mt-24">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="h-section">Next up</h2>
-            <Link href="/work/" className="btn btn-ghost">
-              All work →
+            <h2 className="h-section">next up</h2>
+            <Link href="/work/" className="link-line mb-2">
+              All work
             </Link>
           </div>
-          <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <ul className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3">
             {more.map((o, i) => (
-              <li key={o.slug} className="h-[340px]">
-                <ProjectCard project={o} tint={tints[(i + 2) % tints.length]} className="h-full" />
+              <li key={o.slug} className="reveal">
+                <ProjectCard project={o} tint={tints[(i + 2) % tints.length]} />
               </li>
             ))}
           </ul>

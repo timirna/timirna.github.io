@@ -248,7 +248,7 @@ export function RivePlayer({
             <button
               type="button"
               onClick={() => setPaused((p) => !p)}
-              className="chip min-h-11 px-4 hover:border-ink"
+              className="chip min-h-11 px-4 hover:border-line"
               aria-pressed={paused}
             >
               {paused ? "▶ Play" : "❚❚ Pause"}
@@ -301,7 +301,7 @@ export function RivePlayer({
                       type="button"
                       role="radio"
                       aria-checked={c.value === i}
-                      className={cn("chip min-h-11 px-4", c.value === i && "border-ink bg-ink text-bg")}
+                      className={cn("chip min-h-11 px-4", c.value === i && "border-tomato bg-tomato text-white")}
                       onClick={() => setValue(c.name, i)}
                     >
                       {l}

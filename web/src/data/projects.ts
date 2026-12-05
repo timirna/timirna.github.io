@@ -6,7 +6,7 @@ import type { Category, Project } from "@/types/project";
  * its /work/[slug] page is generated automatically.
  * Only write facts you can confirm — leave a field out rather than guess.
  */
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: "koala-sleep-tracker",
     title: "Koala Sleep Tracker Mascot",
@@ -599,6 +599,25 @@ export const projects: Project[] = [
     status: "in-progress",
   },
 ];
+
+/** Only the best work is published. Everything else stays in allProjects, unlisted and unbuilt. */
+const published = [
+  "silver-tabby-cat",
+  "koala-sleep-tracker",
+  "countly-character",
+  "zeiziq-bird",
+  "aria-teacher-rig",
+  "sohopay-launch-films",
+  "cuelize-app-launch",
+  "aura-saas-explainer",
+  "orbis-nft",
+  "gora-blockchain-explainer",
+  "trace-saas-explainer",
+  "intraface-globe-hero",
+  "interactive-lottie-character",
+];
+
+export const projects: Project[] = published.map((s) => allProjects.find((p) => p.slug === s)).filter((p): p is Project => !!p);
 
 /** The SohoPay films, shown as their own row and on the SohoPay page. */
 export type Film = { title: string; kind: string; duration: string; blurb: string; src: string; poster: string };

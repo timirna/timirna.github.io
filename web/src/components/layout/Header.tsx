@@ -41,22 +41,23 @@ export function Header() {
 
   return (
     <header className={cn("sticky top-0 z-50 transition-[background-color,box-shadow] duration-300", scrolled || open ? "bg-bg/90 shadow-[0_1px_0_var(--line)] backdrop-blur-md" : "bg-transparent")}>
-      <div className="container-page flex h-[72px] items-center gap-4 md:h-[84px]">
-        <Link href="/" aria-label={`${site.name}, home`} className="font-display flex items-center gap-2 text-[26px] font-extrabold tracking-[-0.04em]">
-          <span aria-hidden className="h-3 w-3 rounded-full bg-tomato" />
-          {site.wordmark}
+      <div className="container-page flex h-[76px] items-center gap-6 md:h-[92px]">
+        <Link href="/" aria-label={`${site.name}, home`} className="text-[26px] font-black tracking-[-0.03em] text-ink">
+          <span className="text-tomato">t</span>
+          {site.wordmark.slice(1)}
+          <span className="text-tomato">.</span>
         </Link>
 
-        <nav aria-label="Main" className="mx-auto hidden md:block">
-          <ul className="flex items-center gap-1 rounded-full border border-line bg-surface p-1.5">
+        <nav aria-label="Main" className="ml-auto hidden md:block">
+          <ul className="flex items-center gap-8">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "block rounded-full px-4 py-2 text-[15px] font-medium transition-colors",
-                    isActive(item.href) ? "bg-ink text-white" : "text-ink hover:bg-bg",
+                    "relative py-2 text-[13px] font-bold uppercase tracking-[0.14em] transition-colors",
+                    isActive(item.href) ? "text-tomato" : "text-ink hover:text-tomato",
                   )}
                 >
                   {item.label}
@@ -66,34 +67,38 @@ export function Header() {
           </ul>
         </nav>
 
-        <Link href="/contact/" className="btn btn-primary ml-auto hidden min-h-11 px-5 text-[15px] md:ml-0 md:inline-flex">
-          Start a project →
+        <Link href="/contact/" className="btn btn-primary hidden min-h-11 px-5 md:inline-flex">
+          Start a project
         </Link>
         <button
           ref={toggleRef}
           type="button"
-          className="chip ml-auto min-h-11 px-4 md:hidden"
+          className="ml-auto flex min-h-11 items-center gap-3 text-[13px] font-bold uppercase tracking-[0.14em] text-ink md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? "Close" : "Menu"}
+          <span aria-hidden className="flex w-7 flex-col gap-[6px]">
+            <span className={cn("h-[2px] bg-ink transition-transform", open && "translate-y-[4px] rotate-45")} />
+            <span className={cn("h-[2px] bg-ink transition-transform", open && "-translate-y-[4px] -rotate-45")} />
+          </span>
         </button>
       </div>
 
-      <div id="mobile-menu" hidden={!open} className="border-t border-line bg-bg md:hidden">
-        <nav aria-label="Mobile" className="container-page py-4">
+      <div id="mobile-menu" hidden={!open} className="h-[calc(100dvh-76px)] overflow-y-auto border-t border-line bg-bg md:hidden">
+        <nav aria-label="Mobile" className="container-page py-8">
           <ul className="space-y-1">
             {[{ href: "/", label: "Home" }, ...nav, { href: "/resume/", label: "Résumé" }].map((item) => (
               <li key={item.href}>
-                <Link href={item.href} onClick={() => setOpen(false)} className="font-display block py-2.5 text-3xl font-bold tracking-tight">
-                  {item.label}
+                <Link href={item.href} onClick={() => setOpen(false)} className="font-display block py-2 text-[44px] leading-tight text-ink hover:text-tomato">
+                  {item.label.toLowerCase()}
                 </Link>
               </li>
             ))}
           </ul>
-          <Link href="/contact/" onClick={() => setOpen(false)} className="btn btn-primary mt-5 w-full">
-            Start a project →
+          <Link href="/contact/" onClick={() => setOpen(false)} className="btn btn-primary mt-8 w-full">
+            Start a project
           </Link>
         </nav>
       </div>

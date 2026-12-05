@@ -1,16 +1,15 @@
 /** Home page content. Facts only from Fiverr (verified 2026-10-31) and the CV. */
 
-export const selectedWork: { slug: string; tint: string; size: "wide" | "tall" | "third" }[] = [
-  { slug: "sohopay-launch-films", tint: "var(--mint)", size: "wide" },
-  { slug: "silver-tabby-cat", tint: "var(--lilac)", size: "tall" },
-  { slug: "koala-sleep-tracker", tint: "var(--sky)", size: "third" },
-  { slug: "cuelize-app-launch", tint: "var(--peach)", size: "third" },
-  { slug: "countly-character", tint: "var(--sun)", size: "third" },
-  { slug: "aura-saas-explainer", tint: "var(--lilac)", size: "wide" },
-  { slug: "orbis-nft", tint: "var(--sky)", size: "tall" },
-  { slug: "gora-blockchain-explainer", tint: "var(--mint)", size: "third" },
-  { slug: "intraface-globe-hero", tint: "var(--peach)", size: "third" },
-  { slug: "trace-saas-explainer", tint: "var(--sun)", size: "third" },
+/** Best work first: live Rive characters, then the strongest films and web. */
+export const selectedWork: { slug: string; tint: string }[] = [
+  { slug: "silver-tabby-cat", tint: "var(--lilac)" },
+  { slug: "sohopay-launch-films", tint: "var(--mint)" },
+  { slug: "koala-sleep-tracker", tint: "var(--sky)" },
+  { slug: "aura-saas-explainer", tint: "var(--peach)" },
+  { slug: "countly-character", tint: "var(--sun)" },
+  { slug: "cuelize-app-launch", tint: "var(--peach)" },
+  { slug: "orbis-nft", tint: "var(--sky)" },
+  { slug: "gora-blockchain-explainer", tint: "var(--mint)" },
 ];
 
 export const clients = ["SohoPay", "Cuelize", "Aura AI", "Gora Network", "TRACE", "Countly", "Inovetix", "Wicked Reports", "Intraface", "Ask Rosie"];
