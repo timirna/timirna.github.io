@@ -230,13 +230,13 @@ export function RivePlayer({
               <>
                 <span>This animation couldn&apos;t load here.</span>
                 {fallbackHref && (
-                  <a className="underline underline-offset-4 hover:text-violet" href={fallbackHref} target="_blank" rel="noopener noreferrer">
+                  <a className="underline underline-offset-4 hover:text-tomato" href={fallbackHref} target="_blank" rel="noopener noreferrer">
                     Open the standalone demo ↗
                   </a>
                 )}
               </>
             ) : (
-              <span className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-violet" aria-label="Loading animation" />
+              <span className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-tomato" aria-label="Loading animation" />
             )}
           </div>
         )}
@@ -256,7 +256,7 @@ export function RivePlayer({
             {controls
               .filter((c) => c.kind === "trigger")
               .map((c) => (
-                <button key={c.name} type="button" className="chip min-h-11 px-4 hover:border-violet hover:text-violet" onClick={() => fire(c.name)}>
+                <button key={c.name} type="button" className="chip min-h-11 px-4 hover:border-tomato hover:text-tomato" onClick={() => fire(c.name)}>
                   {c.name}
                 </button>
               ))}
@@ -267,7 +267,7 @@ export function RivePlayer({
                   key={c.name}
                   type="button"
                   aria-pressed={c.value}
-                  className={cn("chip min-h-11 px-4", c.value && "border-violet bg-violet text-white")}
+                  className={cn("chip min-h-11 px-4", c.value && "border-tomato bg-tomato text-white")}
                   onClick={() => setValue(c.name, !c.value)}
                 >
                   {c.name}: {c.value ? "on" : "off"}
@@ -320,7 +320,7 @@ export function RivePlayer({
                   step={step}
                   value={c.value}
                   onChange={(e) => setValue(c.name, Number(e.target.value))}
-                  className="h-11 flex-1 accent-violet"
+                  className="h-11 flex-1 accent-tomato"
                 />
                 <output className="w-12 text-right font-mono text-xs">{c.value.toFixed(step < 1 ? 2 : 0)}</output>
               </label>
