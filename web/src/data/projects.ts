@@ -290,6 +290,26 @@ export const projects: Project[] = [
     heroVideo: "/assets/intraface-globe-hero.mp4",
   },
   {
+    slug: "orbis-nft",
+    title: "Orbis.Nft Landing Page",
+    year: 2026,
+    categories: ["UI Motion", "Video"],
+    summary:
+      "A cinematic landing page for a concept NFT collection: full-screen video hero, liquid-glass navigation, collection cards with rarity scores and a looping call to action. Designed and built in React and Tailwind.",
+    role: "Design, front-end build, video",
+    tools: ["React", "Tailwind CSS", "Vite"],
+    deliverables: ["Live responsive site", "Six self-hosted, web-compressed videos"],
+    cover: "/assets/orbis-nft.jpg",
+    coverAlt: "Orbis.Nft hero: an astronaut on an alien planet behind the headline Beyond Earth",
+    previewVideo: "/assets/orbis-nft.mp4",
+    externalDemo: "/orbis-nft/",
+    challenge: "Make a concept NFT drop feel cinematic and premium while still loading fast on a phone.",
+    approach: [
+      "Every section is built around a looping video, with type and glass panels layered on top so the page feels like a film rather than a template.",
+      "The six source videos were 70 MB; re-encoded for the web they are 5.6 MB in total, served from the same site with no external CDN.",
+    ],
+  },
+  {
     slug: "interactive-micro-animations",
     title: "Interactive Micro Animations",
     categories: ["Lottie", "UI Motion"],
