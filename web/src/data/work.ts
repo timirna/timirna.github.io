@@ -22,16 +22,8 @@ export function workGroup(p: Project): WorkGroup {
   return "Lottie";
 }
 
-/** Published projects, in the same order as the homepage rows. */
-export const gridProjects: Project[] = (() => {
-  const order = ["Rive", "Explainers", "Lottie", "Logo"] as const;
-  return projects
-    .filter((p) => p.status !== "in-progress")
-    .filter((p) => p.cover || p.riveFile || p.lottieFiles?.length)
-    .map((p, i) => ({ p, i }))
-    .sort((a, b) => order.indexOf(workGroup(a.p) as (typeof order)[number]) - order.indexOf(workGroup(b.p) as (typeof order)[number]) || a.i - b.i)
-    .map((x) => x.p);
-})();
+/** Published projects, best first. */
+export const gridProjects: Project[] = projects.filter((p) => p.status !== "in-progress").filter((p) => p.cover || p.riveFile || p.lottieFiles?.length);
 
 export const showreel = {
   loop: () => asset("/reel/showreel-loop.mp4"),

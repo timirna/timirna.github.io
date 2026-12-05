@@ -1,0 +1,79 @@
+/* Timir overrides on top of the Oblo template. Fonts are self-hosted. */
+@font-face { font-family: "Yeseva One"; src: url(../fonts/yeseva-one.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Roboto"; src: url(../fonts/roboto.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+.logo a.logo-text { font-family: "Roboto", sans-serif; font-weight: 900; font-size: 30px; letter-spacing: -0.03em; color: #fff; text-decoration: none; line-height: 38px; }
+.logo a.logo-text em { font-style: normal; color: #eb6165; }
+.footer .h-text a.mail { color: #fff; font-size: 22px; text-decoration: underline; text-decoration-color: #eb6165; text-underline-offset: 6px; }
+
+/* Live media inside template image boxes */
+.works-item .image .img video,
+.works-item .image .img .live { display: block; width: 100%; height: auto; }
+.works-item .image .img .live { aspect-ratio: 1 / 1; }
+.works-item .image .img .live.wide { aspect-ratio: 4 / 3; }
+.live canvas, .rive-stage canvas { width: 100% !important; height: 100% !important; display: block; }
+.live-badge { position: absolute; z-index: 3; top: 16px; left: 16px; background: #eb6165; color: #fff; font: 700 11px/1 "Roboto", sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 7px 10px; border-radius: 3px; }
+.works-item .image { position: relative; }
+
+/* Live cat block */
+.m-live .live-cat { position: relative; margin-top: 40px; }
+.m-live .live-cat .stage { position: relative; aspect-ratio: 1 / 1; background: #bab3e2; border-radius: 4px; overflow: hidden; }
+.m-live .live-cat .stage canvas { position: absolute; inset: 6% 6% 14%; width: 88% !important; height: 80% !important; }
+.cat-btns { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; flex-wrap: wrap; gap: 8px; z-index: 3; }
+.cat-btns button, .cat-btns span { border: 0; background: rgba(16,16,23,.85); color: #fff; font: 700 11px/1 "Roboto", sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 10px 12px; border-radius: 3px; cursor: pointer; }
+.cat-btns button:hover { background: #eb6165; }
+
+/* Project stage on case study pages */
+.m-stage { padding-top: 0; }
+.m-stage .stage-box { border-radius: 4px; overflow: hidden; }
+.m-stage .rive-stage { aspect-ratio: 16 / 9; }
+.m-stage .lottie-stage { aspect-ratio: 16 / 9; background: #fff; padding: 4%; }
+.m-stage video { display: block; width: 100%; height: auto; background: #000; }
+.stage-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.stage-controls button { border: 1px solid #3a3950; background: transparent; color: #fff; font: 700 11px/1 "Roboto", sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 11px 14px; border-radius: 3px; cursor: pointer; }
+.stage-controls button:hover, .stage-controls button.active { background: #eb6165; border-color: #eb6165; }
+.stage-note { margin-top: 12px; font-size: 14px; color: #8f8da3; }
+
+/* Film grid */
+.film-item video { display: block; width: 100%; height: auto; border-radius: 4px; background: #000; }
+.film-item .desc { margin-top: 18px; margin-bottom: 50px; }
+.film-item .category { color: #eb6165; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.film-item .name { color: #fff; font-size: 20px; font-weight: 700; margin: 6px 0; }
+.film-item p { font-size: 15px; line-height: 1.6; margin: 0; }
+
+/* Pricing (uses services layout) */
+.services-item .price { font-family: "Yeseva One", serif; font-size: 52px; color: #fff; line-height: 1; margin: 14px 0 6px; }
+.services-item .price small { font-family: "Roboto", sans-serif; font-size: 14px; color: #8f8da3; margin-right: 8px; }
+.services-item.featured { outline: 1px solid #eb6165; outline-offset: 24px; border-radius: 2px; }
+.services-item ul { list-style: none; padding: 0; margin: 18px 0 0; }
+.services-item ul li { position: relative; padding-left: 22px; margin-bottom: 8px; font-size: 15px; }
+.services-item ul li:before { content: ""; position: absolute; left: 0; top: 11px; width: 12px; height: 1px; background: #eb6165; }
+.services-item .btn { margin-top: 26px; }
+.m-services .note { text-align: center; margin-top: 30px; }
+.m-services .note a { color: #fff; text-decoration: underline; text-decoration-color: #eb6165; }
+
+/* Stats under description */
+.stats { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px; padding-top: 30px; border-top: 1px solid #3a3950; }
+.stats strong { display: block; font-family: "Yeseva One", serif; font-weight: 400; font-size: 44px; line-height: 1; color: #fff; }
+.stats span { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8f8da3; }
+
+/* Reviews (awwards layout, text instead of images) */
+.review-item { background: #2a2938; padding: 34px 30px; border-radius: 3px; height: 100%; }
+.review-item .stars { color: #eb6165; letter-spacing: .25em; font-size: 13px; }
+.review-item blockquote { margin: 16px 0 18px; font-size: 16px; line-height: 1.7; color: #c0c0c7; }
+.review-item .who { font-size: 14px; color: #8f8da3; }
+.review-item .who strong { color: #fff; }
+.awwards-items .awwards-col { margin-bottom: 30px; }
+
+/* Clients as text in the partners block */
+.partners-item .client-name { font-family: "Yeseva One", serif; font-size: 30px; color: #fff; opacity: .85; }
+
+/* Contact form status */
+.contacts-form .form-status { margin-top: 20px; color: #fff; }
+.c-list a { color: #fff; }
+.m-newslatter .h-text a.btn { margin-top: 20px; }
+
+@media (max-width: 767px) {
+  .stats { gap: 24px; }
+  .services-item.featured { outline-offset: 12px; }
+}
