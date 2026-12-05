@@ -10,12 +10,9 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="container-page pb-8 pt-8 md:pt-14">
-      <p className="eyebrow mb-5">Work</p>
-      <h1 className="h-display max-w-4xl text-[clamp(3rem,7vw,6rem)]">
-        Everything I&apos;ve set in <span className="text-tomato">motion.</span>
-      </h1>
-      <p className="mt-6 max-w-xl text-lg text-muted">Live Rive characters, Lottie, product films and web. Cards marked live are real files you can play with.</p>
+    <div className="container-page pb-8 pt-10 md:pt-20">
+      <h1 className="h-display text-[clamp(4.5rem,13vw,11rem)]">works</h1>
+      <p className="mt-6 max-w-xl text-lg text-body">Live Rive characters, Lottie, product films and web. Cards marked live are real files you can play with.</p>
       <div className="mt-12">
         <WorkBrowser projects={gridProjects} />
       </div>

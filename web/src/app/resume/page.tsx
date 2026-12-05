@@ -28,7 +28,7 @@ export default function ResumePage() {
       </div>
 
       <article className="mx-auto max-w-5xl card overflow-hidden print:border-0 print:bg-white print:shadow-none">
-        <header className="relative border-b-2 border-ink bg-sun px-6 py-10 md:px-12 print:bg-none">
+        <header className="relative border-b border-line bg-raise px-6 py-10 md:px-12 print:bg-none">
           <p className="flex items-center gap-2 text-xs font-bold tracking-[0.35em] text-ink print:text-black">
             RÉSUMÉ
           </p>
@@ -38,18 +38,18 @@ export default function ResumePage() {
           <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink print:text-black">
             <li>{cv.location}</li>
             <li>
-              <a href={`mailto:${site.email}`} className="underline decoration-tomato underline-offset-4 hover:decoration-ink">
+              <a href={`mailto:${site.email}`} className="underline decoration-tomato underline-offset-4 hover:decoration-tomato">
                 {site.email}
               </a>
             </li>
             <li>
-              <a href={site.url} className="underline decoration-tomato underline-offset-4 hover:decoration-ink">
+              <a href={site.url} className="underline decoration-tomato underline-offset-4 hover:decoration-tomato">
                 timirna.github.io
               </a>
             </li>
             {site.socials.map((s) => (
               <li key={s.href}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="underline decoration-tomato underline-offset-4 hover:decoration-ink">
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="underline decoration-tomato underline-offset-4 hover:decoration-tomato">
                   {s.label}
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
@@ -75,7 +75,7 @@ export default function ResumePage() {
                       <span className="text-sm font-normal text-muted print:text-black">{e.dates}</span>
                     </p>
                     <p className="text-sm text-muted print:text-black">{e.org}</p>
-                    <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] leading-relaxed text-[#3d3832] marker:text-tomato print:text-black">
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] leading-relaxed text-body marker:text-tomato print:text-black">
                       {e.points.map((pt) => (
                         <li key={pt.slice(0, 30)}>{pt}</li>
                       ))}
@@ -87,19 +87,19 @@ export default function ResumePage() {
 
             <section aria-labelledby="cv-projects">
               <h2 id="cv-projects" className="text-xs font-bold tracking-[0.3em] text-tomato">SELECTED PROJECTS</h2>
-              <ul className="mt-4 divide-y divide-ink/10">
+              <ul className="mt-4 divide-y divide-line">
                 {cv.projects.map((p) => (
                   <li key={p.name} className="grid gap-1 py-3 sm:grid-cols-[12rem_1fr]">
                     <span className="font-semibold">
                       {p.href ? (
-                        <Link href={p.href} className="underline decoration-tomato underline-offset-4 hover:decoration-ink">
+                        <Link href={p.href} className="underline decoration-tomato underline-offset-4 hover:decoration-tomato">
                           {p.name}
                         </Link>
                       ) : (
                         p.name
                       )}
                     </span>
-                    <span className="text-[15px] text-[#3d3832] print:text-black">
+                    <span className="text-[15px] text-body print:text-black">
                       {p.what} <span className="text-muted">· {p.tools}</span>
                     </span>
                   </li>

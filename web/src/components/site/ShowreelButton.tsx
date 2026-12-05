@@ -8,7 +8,7 @@ export function ShowreelButton({ className, label = "Watch showreel" }: { classN
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={cn("btn btn-dark", className)}>
+      <button type="button" onClick={() => setOpen(true)} className={cn("btn btn-ghost", className)}>
         <span aria-hidden>▶</span> {label}
       </button>
       <VideoDialog open={open} onClose={() => setOpen(false)} src="/reel/showreel.mp4" poster="/reel/showreel-poster.jpg" title="Showreel" />

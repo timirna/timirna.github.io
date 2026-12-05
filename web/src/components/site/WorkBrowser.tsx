@@ -13,7 +13,7 @@ export function WorkBrowser({ projects }: { projects: Project[] }) {
   const shown = projects.filter((p) => f === "All" || kindOf(p) === f);
   return (
     <>
-      <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-x-7 gap-y-2">
         {filters.map((name) => {
           const n = name === "All" ? projects.length : projects.filter((p) => kindOf(p) === name).length;
           if (!n) return null;
@@ -23,17 +23,17 @@ export function WorkBrowser({ projects }: { projects: Project[] }) {
               type="button"
               aria-pressed={f === name}
               onClick={() => setF(name)}
-              className={cn("chip min-h-11 px-5 text-[15px]", f === name ? "bg-ink text-white" : "hover:bg-sun")}
+              className={cn("min-h-11 text-[15px] font-bold transition-colors", f === name ? "text-ink" : "text-muted hover:text-ink")}
             >
-              {name} <span className={cn("text-xs", f === name ? "text-white/70" : "text-muted")}>{n}</span>
+              {name} <sup className={cn("text-[10px]", f === name ? "text-tomato" : "text-muted")}>{n}</sup>
             </button>
           );
         })}
       </div>
-      <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-12 grid grid-cols-1 gap-x-16 gap-y-16 md:grid-cols-2">
         {shown.map((p, i) => (
-          <li key={p.slug} className="h-[360px]">
-            <ProjectCard project={p} tint={tints[i % tints.length]} className="h-full" />
+          <li key={p.slug} className={cn("reveal", i % 2 === 1 && "md:mt-28")}>
+            <ProjectCard project={p} tint={tints[i % tints.length]} mediaClassName={i % 4 === 0 || i % 4 === 3 ? "aspect-[4/5]" : "aspect-[4/3]"} />
           </li>
         ))}
       </ul>

@@ -83,12 +83,12 @@ export function LottiePlayer({ files, label, className, stageClassName, showCont
       {showControls && (
         <div className="mt-4 space-y-3" role="group" aria-label={`${label} controls`}>
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" className="chip min-h-11 px-4 hover:border-ink" aria-pressed={!playing} onClick={() => setPlaying((p) => !p)}>
+            <button type="button" className="chip min-h-11 px-4 hover:border-line" aria-pressed={!playing} onClick={() => setPlaying((p) => !p)}>
               {playing ? "❚❚ Pause" : "▶ Play"}
             </button>
             <button
               type="button"
-              className="chip min-h-11 px-4 hover:border-ink"
+              className="chip min-h-11 px-4 hover:border-line"
               onClick={() => {
                 anim.current?.goToAndPlay(0, true);
                 setPlaying(true);
@@ -116,7 +116,7 @@ export function LottiePlayer({ files, label, className, stageClassName, showCont
                   role="radio"
                   aria-checked={i === index}
                   onClick={() => setIndex(i)}
-                  className={cn("chip min-h-11 px-4 capitalize", i === index && "border-ink bg-ink text-bg")}
+                  className={cn("chip min-h-11 px-4 capitalize", i === index && "border-tomato bg-tomato text-white")}
                 >
                   {nameOf(f)}
                 </button>

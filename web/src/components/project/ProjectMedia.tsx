@@ -45,7 +45,7 @@ export function MediaPlaceholder({ title, className }: { title: string; classNam
         className,
       )}
     >
-      <span className="w-fit rounded-sm bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-[#bcbcbc]">Coming soon</span>
+      <span className="w-fit rounded-sm bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-muted">Coming soon</span>
       <span aria-hidden className="font-brand select-none text-[clamp(3rem,7vw,5.5rem)] leading-none text-white/10">
         {title
           .split(/\s+/)
