@@ -272,8 +272,8 @@ function write(path, html) {
 function homePage() {
   const slides = [
     { img: "s1", cls: "", label: "Rive & motion designer", sub: "Characters and interfaces that", title: "move<br /><em>&amp;</em> <strong>react.</strong>", author: "- Timir Deb Nath", href: "/work/" },
-    { img: "s2", cls: "right", label: "featured work", sub: "SohoPay · ten launch films", title: "agents<br />can <strong>pay.</strong>", href: "/work/sohopay-launch-films/" },
-    { img: "s3", cls: "center", label: "featured work", sub: "Orbis.Nft · landing page in motion", title: "beyond <em>earth.</em>", href: "/work/orbis-nft/" },
+    { img: "s2", cls: "right", label: "featured work", sub: "A Rive cat that watches", title: "poke<br />the <strong>cat.</strong>", href: "/work/silver-tabby-cat/" },
+    { img: "s3", cls: "", label: "featured work", sub: "Aria · a teacher rig that", title: "talk<br /><em>&amp;</em> <strong>teach.</strong>", href: "/work/aria-teacher-rig/" },
   ];
   const best = selectedWork.map((w) => projects.find((p) => p.slug === w.slug)).filter(Boolean);
   const [quote, ...rest] = reviews;
