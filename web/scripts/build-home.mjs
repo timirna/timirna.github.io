@@ -74,22 +74,23 @@ const num = (n, v, l) => `<button type="button" data-num="${n}:${v}">${l}</butto
 
 // [slug, title, tag, filter, card media, card tint, two-voice heading, buttons for live rigs]
 const list = [
-  ["sohopay-launch-films", "SohoPay", "Launch films", "Films", loop(M("sohopay-brand.mp4"), M("sohopay-brand.jpg")), "", ["Ten films for", "agents that pay."]],
+  ["inovetix-showreel", "Inovetix", "Company showreel", "Films", loop(M("inovetix-showreel.mp4"), M("inovetix-showreel.jpg")), "", ["From an idea", "to a launch."]],
   ["countly-character", "Countly", "Rive mascot", "Rive", rig("countly", "State Machine 1", "Artboard 1"), "#e9edf2", ["The face", "of the app."],
     fire("wave", "Wave") + fire("frustrate", "Annoy him") + fire("flex", "Flex") + fire("water", "Water the plant") + bool("cooking", "Cook")],
+  ["sohopay-launch-films", "SohoPay", "Launch films", "Films", loop(M("sohopay-brand.mp4"), M("sohopay-brand.jpg")), "", ["Ten films for", "agents that pay."]],
   ["cuelize-app-launch", "Cuelize", "App launch", "Films", loop(M("cuelize-every-tool-16x9.mp4"), M("cuelize-every-tool-16x9.jpg")), "", ["Your words,", "in front of you."]],
-  ["aura-saas-explainer", "Aura", "SaaS explainer", "Films", loop(M("aura-explainer.mp4"), "/stills/aura-4.jpg"), "", ["A busy product,", "made clear."]],
   ["koala-sleep-tracker", "Koala Sleep Tracker", "Rive mascot", "Rive", img("/home/img/koala.webp", "The koala mascot on a wall of cards"), "", ["One koala,", "nine moods."]],
   ["zeiziq-bird", "ZEIZIQ Bird", "Rive character", "Rive", rig("bird", "BirdSM", "ZEIZIQ_Bird"), "#dfe7ec", ["One bird,", "free to fly."],
     fire("attention", "Attention") + fire("takeoff", "Take off") + bool("isGliding", "Glide") + fire("land", "Land")],
-  ["gora-blockchain-explainer", "Gora", "Web3 explainer", "Films", loop(M("gora-explainer.mp4"), "/stills/gora-3.jpg"), "", ["A blockchain oracle,", "explained."]],
+  ["aura-saas-explainer", "Aura", "SaaS explainer", "Films", loop(M("aura-explainer.mp4"), "/stills/aura-4.jpg"), "", ["A busy product,", "made clear."]],
   ["aria-teacher-rig", "Aria", "Rive character", "Rive", rig("aria", "Aria"), "#e6ebf1", ["One teacher,", "seven expressions."],
     [0, 1, 2, 3, 4, 5, 6].map((n) => num("Expression", n, `Expression ${n + 1}`)).join("") + bool("Speaking", "Speak")],
+  ["gora-blockchain-explainer", "Gora", "Web3 explainer", "Films", loop(M("gora-explainer.mp4"), "/stills/gora-3.jpg"), "", ["A blockchain oracle,", "explained."]],
   ["trace-saas-explainer", "TRACE", "SaaS explainer", "Films", loop("/assets/trace.mp4", "/assets/trace.jpg"), "", ["From detect", "to act."]],
-  ["intraface-globe-hero", "Intraface Studio", "Lottie hero", "Lottie", loop("/assets/intraface-globe-hero.mp4", "/assets/intraface-globe-hero.jpg"), "", ["Architecture", "in motion."]],
   ["interactive-lottie-character", "Lottie Character", "Lottie set", "Lottie", `<div class="rig" data-lottie="/animations/lottie/hand-wave.json"></div>`, "#eef1f5", ["One character,", "many moves."]],
   ["silver-tabby-cat", "Silver Tabby", "Rive character", "Rive", rig("cat", "Cat_SM", "", "data-follow"), "#161616", ["A cat that", "watches you."],
     fire("Happy", "Happy") + fire("Blink", "Blink") + fire("LickNose", "Lick nose")],
+  ["intraface-globe-hero", "Intraface Studio", "Lottie hero", "Lottie", loop("/assets/intraface-globe-hero.mp4", "/assets/intraface-globe-hero.jpg"), "", ["Architecture", "in motion."]],
 ].map(([slug, t, tag, kind, media, tint, head, keys]) => {
   const p = all.find((x) => x.slug === slug);
   if (!p) throw new Error("Unknown project " + slug);

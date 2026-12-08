@@ -213,6 +213,25 @@ const allProjects: Project[] = [
     ],
   },
   {
+    slug: "inovetix-showreel",
+    title: "Inovetix Showreel",
+    client: "Inovetix",
+    year: 2026,
+    categories: ["2D Motion", "Video"],
+    summary:
+      "A 48-second company showreel for Inovetix: from an idea to a launched product, told through the apps, websites and brands the team has built.",
+    services: ["Company showreel", "Motion design"],
+    cover: "/assets/inovetix-showreel.jpg",
+    coverAlt: "The Inovetix logo on a dark red and violet background",
+    previewVideo: "/assets/inovetix-showreel.mp4",
+    heroVideo: "/assets/inovetix-showreel.mp4",
+    approach: [
+      "It opens on the logo, then pulls the work in around a simple line: you bring an idea, we make it real.",
+      "A fast service wheel runs from AI agents and copilots to mobile apps, branding and DevOps. Each stop brings up a piece of real work.",
+      "Phones and laptops turn in 3D before everything folds into one wall of projects and lands back on the Inovetix logo.",
+    ],
+  },
+  {
     slug: "sohopay-launch-films",
     title: "SohoPay",
     client: "SohoPay",
@@ -607,6 +626,7 @@ const published = [
   "countly-character",
   "zeiziq-bird",
   "aria-teacher-rig",
+  "inovetix-showreel",
   "sohopay-launch-films",
   "cuelize-app-launch",
   "aura-saas-explainer",
