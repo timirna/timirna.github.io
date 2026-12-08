@@ -11,19 +11,11 @@ if (window.Lenis) {
   requestAnimationFrame(tick);
 }
 
-// Page change: the lamp slides across and the page fades before leaving.
-$$(".pill a").forEach((a, i) => a.addEventListener("click", (e) => {
-  if (calm || e.metaKey || e.ctrlKey || e.shiftKey || a.hasAttribute("aria-current")) return;
-  e.preventDefault();
-  a.parentElement.style.setProperty("--i", i);
-  document.body.classList.add("leaving");
-  setTimeout(() => { location.href = a.href; }, 450);
-}));
-addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
-
-// Contact menu closes when you tap elsewhere
-const menu = $(".menu");
-addEventListener("click", (e) => { if (menu?.open && !menu.contains(e.target)) menu.open = false; });
+// Phone menu
+const top_ = $(".top"), burger = $(".burger");
+const menu = (on) => { top_.classList.toggle("open", on); burger.setAttribute("aria-expanded", on); };
+burger.onclick = () => menu(!top_.classList.contains("open"));
+$$("nav a", top_).forEach((a) => a.addEventListener("click", () => menu(false)));
 
 // Entrances
 const rise = new IntersectionObserver((es) => es.forEach((e) => {
@@ -38,30 +30,74 @@ const loops = new IntersectionObserver((es) => es.forEach(({ target: v, isInters
 $$("video[data-loop]").forEach((v) => loops.observe(v));
 
 // Film player
-const dlg = $("#player");
-if (dlg) {
-  const vid = $("video", dlg), keys = $(".keys", dlg);
-  const load = (src) => { vid.src = src; vid.play().catch(() => {}); };
-  $$("[data-films]").forEach((card) => card.addEventListener("click", () => {
-    const films = JSON.parse(card.dataset.films);
-    $(".d-title", dlg).textContent = $("h2", card).textContent;
-    $(".d-text", dlg).textContent = card.dataset.text;
-    keys.replaceChildren();
-    if (films.length > 1) films.forEach(([name, src], i) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.textContent = name; b.setAttribute("aria-pressed", i === 0);
-      b.onclick = () => { $$("button", keys).forEach((k) => k.setAttribute("aria-pressed", k === b)); load(src); };
-      keys.append(b);
-    });
-    dlg.showModal(); lenis?.stop(); load(films[0][1]);
-  }));
-  // Cards are div[role=button], so give them keyboard activation.
-  $$("[data-films]").forEach((c) => c.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.click(); }
-  }));
-  $(".x", dlg).onclick = () => dlg.close();
-  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", () => { lenis?.start(); vid.pause(); vid.removeAttribute("src"); vid.load(); });
+const dlg = $("#player"), vid = $("video", dlg);
+$$("[data-film]").forEach((b) => b.addEventListener("click", () => {
+  $(".d-title", dlg).textContent = b.dataset.title;
+  dlg.showModal(); lenis?.stop(); vid.src = b.dataset.film; vid.play().catch(() => {});
+}));
+$(".x", dlg).onclick = () => dlg.close();
+dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("close", () => { lenis?.start(); vid.pause(); vid.removeAttribute("src"); vid.load(); });
+
+// "View" chip that follows the cursor over project cards
+const chip = $(".chip");
+addEventListener("pointermove", (e) => {
+  chip.style.transform = `translate(${e.clientX + 14}px,${e.clientY + 14}px)`;
+  const over = e.target.closest?.(".card .pic, .film .pic");
+  chip.classList.toggle("on", !!over);
+  if (over) $("span", chip).textContent = over.closest(".film") ? "Play" : "View";
+}, { passive: true });
+
+// Work filters. Cards left showing take the grid slots again from the first.
+const cards = $$(".grid .card");
+$$("[data-filter]").forEach((b) => (b.onclick = () => {
+  $$("[data-filter]").forEach((k) => k.setAttribute("aria-pressed", k === b));
+  let n = 0;
+  cards.forEach((c) => {
+    c.hidden = b.dataset.filter !== "All" && c.dataset.kind !== b.dataset.filter;
+    if (!c.hidden) c.className = `card s${n++ % 6} rise on`;
+  });
+  $(".count").textContent = n;
+  dispatchEvent(new Event("resize"));
+}));
+
+// Approach list
+const ways = $$(".ways li"), stage = $$(".stage > div");
+ways.forEach((li, i) => {
+  const pick = () => ways.forEach((l, j) => {
+    l.classList.toggle("on", i === j); stage[j].classList.toggle("on", i === j);
+    $("button", l).setAttribute("aria-expanded", i === j);
+  });
+  $("button", li).onclick = pick;
+  $("button", li).addEventListener("pointerenter", (e) => e.pointerType === "mouse" && pick());
+});
+
+// Quotes
+const quotes = $$(".slides blockquote");
+let q = 0;
+$$("[data-turn]").forEach((b) => (b.onclick = () => {
+  q = (q + +b.dataset.turn + quotes.length) % quotes.length;
+  quotes.forEach((el, i) => el.classList.toggle("on", i === q));
+  $(".turn b").textContent = "0" + (q + 1);
+}));
+
+// Pictures beside the statements drift a little slower than the page
+const drift = $$("[data-drift]");
+if (drift.length && !calm) {
+  const move = () => drift.forEach((el) => {
+    const b = el.parentElement.getBoundingClientRect();
+    el.style.translate = `0 ${((b.top + b.height / 2 - innerHeight / 2) * 0.12).toFixed(1)}px`;
+  });
+  addEventListener("scroll", move, { passive: true }); move();
+}
+
+// Lottie, loaded only on pages that use it
+const lot = $$("[data-lottie]");
+if (lot.length) {
+  const s = document.createElement("script");
+  s.src = "/oblo/js/lottie.min.js";
+  s.onload = () => lot.forEach((el) => window.lottie.loadAnimation({ container: el, path: el.dataset.lottie, loop: !calm, autoplay: !calm }));
+  document.body.append(s);
 }
 
 // Live Rive characters

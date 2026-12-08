@@ -1,113 +1,185 @@
-// Builds the homepage (/) and /info/ into out/. Runs after build-oblo.mjs.
+// Builds /, /work/, /work/<slug>/, /about/ and /info/ into out/. Runs after build-oblo.mjs.
 // Styles, script and loops live in web/home and are served at /home/.
 // The homepage build-oblo.mjs made (with the pricing section) moves to /previous/.
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+const { projects: all, sohopayFilms, cuelizeFilms } = await import("../src/data/projects.ts");
+const { caseStudyFor } = await import("../src/data/work.ts");
+const { reviews } = await import("../src/data/home.ts");
+
 const out = new URL("../out/", import.meta.url);
 const at = (p) => new URL(p, out);
-mkdirSync(at("previous/"), { recursive: true });
-mkdirSync(at("info/"), { recursive: true });
-writeFileSync(at("previous/index.html"), readFileSync(at("index.html"), "utf8").replace("<head>", '<head><meta name="robots" content="noindex">'));
+const save = (p, html) => { mkdirSync(at(p), { recursive: true }); writeFileSync(at(p + "index.html"), html); };
+const old = readFileSync(at("index.html"), "utf8");
+if (!old.includes("/home/style.css")) save("previous/", old.replace("<head>", '<head><meta name="robots" content="noindex">'));
 cpSync(new URL("../home/", import.meta.url), at("home/"), { recursive: true });
-const ne = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 11 11 1M3 1h8v8"/></svg>`;
-const right = `<svg class="go" viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M1 12h31M22 2l10 10-10 10"/></svg>`;
-const dots = `<i style="--c:#f2665a"></i><i style="--c:#f0b849"></i><i style="--c:#4fbf52"></i>`;
-const LI = "https://www.linkedin.com/in/timir69/", FV = "https://www.fiverr.com/timir69";
-const x = (href, t) => `<a class="ext" href="${href}" target="_blank" rel="noopener">${t} ${ne}</a>`;
 
-const page = (title, desc, i, body) => `<!doctype html>
+const MAIL = "timir690@gmail.com", LI = "https://www.linkedin.com/in/timir69/", FV = "https://www.fiverr.com/timir69";
+const DR = "https://dribbble.com/timir69", BE = "https://www.behance.net/timirna";
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const svg = (d, c = "") => `<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="${d}"/></svg>`;
+const ne = svg("M6 18 18 6M8 6h10v10", "ne"), back = svg("M20 12H4m6-6-6 6 6 6"), fwd = svg("M4 12h16m-6-6 6 6-6 6");
+const mark = `<svg viewBox="0 0 34 34" fill="currentColor" aria-hidden="true"><path d="M2 3h30l-6 8h-7v20l-8-6V11H2z"/><circle cx="28" cy="27" r="4" class="dot"/></svg>`;
+const ext = (h, t) => `<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
+// Two-voice heading: bold sans, then italic serif.
+const duo = (tag, a, b, c = "") => `<${tag} class="duo rise ${c}"><span>${a}</span> <em>${b}</em></${tag}>`;
+const label = (t) => `<p class="label">${t}</p>`;
+
+const socials = [["LinkedIn", LI, `<text x="12" y="17.5" text-anchor="middle">in</text>`], ["Behance", BE, `<text x="12" y="17.5" text-anchor="middle">Bē</text>`],
+  ["Dribbble", DR, `<g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8.5 3.700c3.500 4.500 5.500 9.500 6.500 16.600M3.200 10.800c6.500.2 12-1.300 15.400-5M6 18.600c3-5.500 8-7.600 14.800-6"/></g>`]];
+
+const page = ({ title, desc, path, tab, glow = "", body }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title.replace("&", "&amp;")}</title><meta name="description" content="${desc}">
-<link rel="canonical" href="https://timirna.github.io${i ? "/info/" : "/"}">
-<meta property="og:type" content="website"><meta property="og:title" content="${title.replace("&", "&amp;")}"><meta property="og:description" content="${desc}"><meta property="og:image" content="https://timirna.github.io/og/og.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#101010"><link rel="icon" href="/icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter+Tight:wght@400;500&display=swap">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="https://timirna.github.io${path}">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="https://timirna.github.io/og/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000"><link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap">
 <link rel="stylesheet" href="/home/style.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
-<body>
+<body class="${glow}">
+<div class="glow" aria-hidden="true"></div><div class="lines" aria-hidden="true"></div>
 <header class="top">
-  <a class="id" href="/">Timir Deb Nath<small>Motion Designer</small></a>
-  <nav class="pill" style="--i:${i}" aria-label="Main"><span class="lamp"></span>
-    <a href="/"${i ? "" : ' aria-current="page"'}>Work</a><a href="/info/"${i ? ' aria-current="page"' : ""}>Info</a></nav>
-  <div class="links">${x(LI, "LinkedIn")}${x(FV, "Fiverr")}</div>
-  <details class="menu"><summary aria-label="Contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></summary>
-    <div>${x(LI, "LinkedIn")}${x(FV, "Fiverr")}${x("mailto:timir690@gmail.com", "Email")}</div></details>
+  <a class="logo" href="/" aria-label="Timir Deb Nath, home">${mark}</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i><i></i></button>
+  <nav aria-label="Main">${[["Work", "/work/"], ["About", "/about/"], ["Approach", "/#approach"], ["Contact", "#contact"]].map(([t, h]) => `<a href="${h}"${t === tab ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
+  <a class="btn blue" href="mailto:${MAIL}">Start a project</a>
 </header>
+<aside class="rail" aria-label="Social">${socials.map(([n, h, i]) => `<a href="${h}" target="_blank" rel="noopener" aria-label="${n}"><svg viewBox="0 0 24 24" fill="currentColor">${i}</svg></a>`).join("")}</aside>
 <main>${body}</main>
-<footer class="foot"><div class="wrap">
-  <div class="cols"><nav aria-label="Pages"><small>MAIN</small><a href="/">Work</a><a href="/info/">Info</a><a href="/work/">All projects</a></nav>
-  <nav aria-label="Contact"><small>CONTACT</small>${x("mailto:timir690@gmail.com", "Email")}${x(LI, "LinkedIn")}${x(FV, "Fiverr")}</nav>
-  <nav aria-label="Social"><small>SOCIAL</small>${x("https://dribbble.com/timir69", "Dribbble")}${x("https://www.behance.net/timirna", "Behance")}</nav></div>
-  <div class="base"><p>© 2026 Timir Deb Nath. All Rights Reserved.<span>Made with love and a lot of keyframes.</span></p><p><span>Dhaka, Bangladesh</span></p></div>
+<footer class="foot" id="contact"><div class="wrap">
+  ${label("Contact")}
+  <div class="ask">${duo("h2", "Have something", "in mind?", "big")}<a class="arrow" href="mailto:${MAIL}" aria-label="Email Timir">${ne}</a></div>
+  <a class="mail" href="mailto:${MAIL}">${MAIL}</a>
+  <p class="sign" aria-hidden="true">Timir</p>
+  <div class="base"><p>© 2026 Timir Deb Nath. Dhaka, Bangladesh.</p><nav aria-label="Elsewhere">${ext(LI, "LinkedIn")}${ext(BE, "Behance")}${ext(DR, "Dribbble")}${ext(FV, "Fiverr")}<a href="/resume/">CV</a></nav></div>
 </div></footer>
+<div class="chip" aria-hidden="true">${ne}<span>View</span></div>
+<dialog id="player" aria-label="Film player"><div class="d-head"><span class="d-title"></span><button class="x" type="button" aria-label="Close">${svg("m5 5 14 14M19 5 5 19")}</button></div><video controls playsinline></video></dialog>
 <script src="/oblo/js/rive.js"></script><script src="/home/lenis.js"></script><script src="/home/main.js"></script>
 </body></html>`;
 
-const chrome = `<div class="tabs">${dots}<u></u><b>+</b></div><div class="tools"><svg viewBox="0 0 60 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 6H1m4-4L1 6l4 4M23 6h10m-4-4 4 4-4 4M55 3a4.5 4.5 0 1 0 1 4M56 1v3h-3"/></svg><u></u><svg class="more" viewBox="0 0 4 14" fill="currentColor" aria-hidden="true"><circle cx="2" cy="2" r="1.4"/><circle cx="2" cy="7" r="1.4"/><circle cx="2" cy="12" r="1.4"/></svg></div>`;
-const card = (t, who, line, tint, attrs, inside, arrow) => `
-<article class="shell rise"><div class="inner card" style="--tint:${tint}" ${attrs}>
-<div class="head"><h2>${t}</h2>${arrow ? right : ""}<p><b>${who}</b> — ${line}</p></div>
-<div class="frame">${chrome}${inside}</div><span class="tint"></span></div></article>`;
-const film = ({ t, who, line, clip, films, text, tint }) => card(t, who, line, tint,
-  `role="button" tabindex="0" data-films='${JSON.stringify(films)}' data-text="${text}" aria-label="Watch ${t}"`,
-  `<video data-loop muted loop playsinline preload="none" poster="/home/media/${clip}.jpg" src="/home/media/${clip}.mp4"></video>`, true);
-const rig = ({ t, who, line, attrs, keys, tint }) => card(t, who, line, tint, "", `<div class="rig" ${attrs}></div><div class="keys">${keys}</div>`);
+// ---------- Projects ----------
+const loop = (src, poster) => `<video data-loop muted loop playsinline preload="none" poster="${poster}" src="${src}" aria-hidden="true" tabindex="-1"></video>`;
+const rig = (file, sm, ab = "", more = "") => `<div class="rig" data-rive="/animations/rive/${file}.riv" data-sm="${sm}"${ab ? ` data-artboard="${ab}"` : ""} ${more}></div>`;
+const img = (src, alt = "") => `<img loading="lazy" src="${src}" alt="${esc(alt)}">`;
+const M = (n) => `/home/media/${n}`;
 const fire = (n, l) => `<button type="button" data-fire="${n}">${l}</button>`;
 const bool = (n, l) => `<button type="button" aria-pressed="false" data-bool="${n}">${l}</button>`;
+const num = (n, v, l) => `<button type="button" data-num="${n}:${v}">${l}</button>`;
 
-const work = [
-  film({ tint: "#12a06e80", t: "SohoPay", who: "SohoPay, ’26", line: "Ten films for the payments layer built for AI agents.", clip: "sohopay-brand",
-    films: [["Brand film", "/assets/sohopay-brand.mp4"], ["Launch film", "/assets/sohopay-launch.mp4"], ["How it works", "/assets/sohopay-howitworks.mp4"]],
-    text: "Agents can do the work, but they can’t pay for it. Explainers, launch films, a product film, brand films and a story cut." }),
-  film({ tint: "#7a4dff80", t: "Cuelize", who: "Inovetix, ’26", line: "Launching a teleprompter app.", clip: "cuelize-every-tool-16x9",
-    films: [["Every tool, live", "/assets/cuelize-every-tool-16x9.mp4"], ["Promo film", "/assets/cuelize-promo.mp4"]],
-    text: "Your words, in front of you. A promo film and two App Store launch spots, each in landscape and portrait." }),
-  rig({ tint: "#ffb02060", t: "Countly", who: "Rive mascot, ’26", line: "Nine animations in one small file. It’s live, so press a button.",
-    attrs: `data-rive="/animations/rive/countly.riv" data-sm="State Machine 1" data-artboard="Artboard 1"`,
-    keys: fire("wave", "Wave") + fire("frustrate", "Annoy him") + fire("flex", "Flex") + fire("water", "Water the plant") + bool("cooking", "Cook") }),
-  film({ tint: "#0890fb70", t: "Aura", who: "SaaS explainer", line: "An AI CRM, from storyboard to final UI animation.", clip: "aura-explainer",
-    films: [["Film", "/assets/aura-explainer.mp4"]], text: "Product explainer for Aura, turning the platform’s value into a clear story from script to screen." }),
-].join("");
+// [slug, title, tag, filter, card media, card tint, two-voice heading, buttons for live rigs]
+const list = [
+  ["sohopay-launch-films", "SohoPay", "Launch films", "Films", loop(M("sohopay-brand.mp4"), M("sohopay-brand.jpg")), "", ["Ten films for", "agents that pay."]],
+  ["countly-character", "Countly", "Rive mascot", "Rive", rig("countly", "State Machine 1", "Artboard 1"), "#e9edf2", ["The face", "of the app."],
+    fire("wave", "Wave") + fire("frustrate", "Annoy him") + fire("flex", "Flex") + fire("water", "Water the plant") + bool("cooking", "Cook")],
+  ["cuelize-app-launch", "Cuelize", "App launch", "Films", loop(M("cuelize-every-tool-16x9.mp4"), M("cuelize-every-tool-16x9.jpg")), "", ["Your words,", "in front of you."]],
+  ["aura-saas-explainer", "Aura", "SaaS explainer", "Films", loop(M("aura-explainer.mp4"), "/stills/aura-4.jpg"), "", ["A busy product,", "made clear."]],
+  ["koala-sleep-tracker", "Koala Sleep Tracker", "Rive mascot", "Rive", img("/home/img/koala.webp", "The koala mascot on a wall of cards"), "", ["One koala,", "nine moods."]],
+  ["zeiziq-bird", "ZEIZIQ Bird", "Rive character", "Rive", rig("bird", "BirdSM", "ZEIZIQ_Bird"), "#dfe7ec", ["One bird,", "free to fly."],
+    fire("attention", "Attention") + fire("takeoff", "Take off") + bool("isGliding", "Glide") + fire("land", "Land")],
+  ["gora-blockchain-explainer", "Gora", "Web3 explainer", "Films", loop(M("gora-explainer.mp4"), "/stills/gora-3.jpg"), "", ["A blockchain oracle,", "explained."]],
+  ["aria-teacher-rig", "Aria", "Rive character", "Rive", rig("aria", "Aria"), "#e6ebf1", ["One teacher,", "seven expressions."],
+    [0, 1, 2, 3, 4, 5, 6].map((n) => num("Expression", n, `Expression ${n + 1}`)).join("") + bool("Speaking", "Speak")],
+  ["trace-saas-explainer", "TRACE", "SaaS explainer", "Films", loop("/assets/trace.mp4", "/assets/trace.jpg"), "", ["From detect", "to act."]],
+  ["intraface-globe-hero", "Intraface Studio", "Lottie hero", "Lottie", loop("/assets/intraface-globe-hero.mp4", "/assets/intraface-globe-hero.jpg"), "", ["Architecture", "in motion."]],
+  ["interactive-lottie-character", "Lottie Character", "Lottie set", "Lottie", `<div class="rig" data-lottie="/animations/lottie/hand-wave.json"></div>`, "#eef1f5", ["One character,", "many moves."]],
+  ["silver-tabby-cat", "Silver Tabby", "Rive character", "Rive", rig("cat", "Cat_SM", "", "data-follow"), "#161616", ["A cat that", "watches you."],
+    fire("Happy", "Happy") + fire("Blink", "Blink") + fire("LickNose", "Lick nose")],
+].map(([slug, t, tag, kind, media, tint, head, keys]) => {
+  const p = all.find((x) => x.slug === slug);
+  if (!p) throw new Error("Unknown project " + slug);
+  return { slug, t, tag, kind, media, tint, head, keys, p, cs: caseStudyFor(slug) };
+});
+const card = (w, i) => `<a class="card s${i % 6} rise" href="/work/${w.slug}/" data-kind="${w.kind}">
+<div class="pic"${w.tint ? ` style="background:${w.tint}"` : ""}>${w.media}<span class="tag">${w.tag}</span></div>
+<div class="cap"><h3>${w.t} ${ne}</h3><span>${w.p.year || w.kind}</span></div></a>`;
 
-writeFileSync(at("index.html"), page("Timir Deb Nath — Motion Designer & Rive Specialist",
-  "Motion designer and Rive specialist in Dhaka. Interactive mascots, Lottie and launch films for app and SaaS teams.", 0, `
-<section class="hero"><div class="win wrap"><i class="glare"></i><div class="outline"><i class="glare in"></i><div class="window">
-  <div class="shine"><i></i><i></i></div>
-  <div class="bar">${dots}<svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 0v18M0 9h18"/></svg></div>
-  <div class="hero-body">
-    <p class="kicker">Timir Deb Nath — Motion Designer</p>
-    <h1>I make products move&nbsp;&amp;&nbsp;<em>react.</em></h1>
-    <p class="hero-sub">Motion designer at Inovetix. Based in Dhaka.<span>Formerly at Gora and Wicked Reports.</span></p>
-  </div></div></div></div>
-  <a class="down" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg><span>Selected Work ’26</span></a>
+// ---------- Home ----------
+const home = list.slice(0, 9);
+const clients = ["SohoPay", "Cuelize", "Aura", "Gora Network", "TRACE", "Countly", "Wicked Reports", "Intraface Studio"];
+const say = (a, b, src, alt, side) => `<div class="say ${side}">${duo("h2", a, b, "big")}<figure class="rise" data-drift>${img(src, alt)}</figure></div>`;
+const ways = [
+  ["Rive", "characters", "Mascots that look, react and talk. One small file your app drives, with the inputs named and documented for your developers.", rig("countly", "State Machine 1", "Artboard 1"), "#e9edf2"],
+  ["Launch", "films", "Explainers, product films and App Store spots, from script and storyboard to the final cut, in landscape and portrait.", loop("/assets/cuelize-write-read-record-16x9.mp4", "/assets/cuelize-write-read-record-16x9.jpg"), ""],
+  ["Lottie and", "UI motion", "Hero loops, onboarding and loaders that stay light on iOS, Android and the web.", loop("/assets/intraface-globe-hero.mp4", "/assets/intraface-globe-hero.jpg"), ""],
+];
+const quotes = reviews.slice(0, 4);
+save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", path: "/", tab: "", glow: "is-home",
+  desc: "Motion designer and Rive specialist in Dhaka. Interactive mascots, Lottie and launch films for app and SaaS teams.", body: `
+<section class="hero">
+  <div class="cat"><p class="ledge">Move your cursor. The cat is live.</p>${rig("cat", "Cat_SM", "", "data-follow")}</div>
+  <div class="hero-text"><h1 class="duo"><span>I’m Timir, I make</span> <span>products <em>react.</em></span></h1>
+  <p>Motion designer and Rive specialist in Dhaka, working worldwide. I make mascots, launch films and UI motion.</p>
+  <a class="btn" href="mailto:${MAIL}">Start a project</a></div>
+  <div class="names" aria-label="Clients"><div>${[0, 1].map((n) => `<p${n ? ' aria-hidden="true"' : ""}>${clients.map((c) => `<span>${c}</span>`).join("")}</p>`).join("")}</div></div>
 </section>
-<section class="work wrap" id="work" aria-label="Selected work">${work}</section>
-<dialog id="player" aria-label="Film player"><div class="shell"><div class="inner">
-  <div class="d-head"><span class="d-title"></span><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="2"><path d="m1 1 16 16M17 1 1 17"/></svg></button></div>
-  <video controls playsinline></video><div class="d-foot"><p class="d-text"></p><div class="keys"></div></div></div></div></dialog>`));
+<section class="says wrap" aria-label="How I think">
+  ${say("It starts with", "a drawing.", "/assets/ext/fv-f24c69f0-sh-03-1.webp", "The koala mascot being drawn", "l")}
+  ${say("Then it gets", "a personality.", "/home/img/koala-win.webp", "The koala mascot looking tired", "r")}
+  ${say("Told in", "one clear story.", "/assets/sohopay-link-film.jpg", "Frame from a SohoPay film: green doors opening", "l")}
+  ${say("And shipped in", "one small file.", "/stills/trace-2.jpg", "Frame from the TRACE explainer", "r")}
+</section>
+<section class="work wrap" id="work">
+  <div class="sec-head"><div>${label(`Selected projects / 01 to 0${home.length}`)}${duo("h2", "Selected", "work", "big")}</div><a class="btn" href="/work/">View all work</a></div>
+  <div class="grid">${home.map(card).join("")}</div>
+</section>
+<section class="about wrap"><figure class="rise me"><img loading="lazy" src="/portrait-cutout-hero.png" alt="Timir Deb Nath"></figure>
+  <div>${label("02 / Behind the work")}${duo("h2", "It started with", "computer science.", "big")}
+  <p class="lead rise">I studied code, so I care how motion ships as much as how it looks: file size, runtime support, and how a developer hooks it up. Today I’m at Inovetix, formerly Gora and Wicked Reports.</p>
+  <a class="btn" href="/about/">More about me</a></div></section>
+<section class="ways wrap" id="approach">${label("03 / Approach")}${duo("h2", "What I do.", "How I work.", "big")}
+  <div class="ways-in"><div class="stage">${ways.map(([, , , m, c], i) => `<div class="${i ? "" : "on"}"${c ? ` style="background:${c}"` : ""}>${m}</div>`).join("")}</div>
+  <ol>${ways.map(([a, b, t], i) => `<li class="${i ? "" : "on"}"><button type="button" aria-expanded="${!i}"><small>0${i + 1}</small><span class="duo">${a} <em>${b}</em></span></button><div><p>${t}</p></div></li>`).join("")}</ol></div></section>
+<section class="words wrap">${label("04 / 4.9 stars, 1,031 Fiverr reviews")}<div class="words-in">${duo("h2", "In their", "words.", "big")}
+  <div class="slides">${quotes.map((q, i) => `<blockquote class="${i ? "" : "on"}"><p>“${q.quote}”</p><cite>${q.who}, ${q.where}</cite></blockquote>`).join("")}
+  <div class="turn"><span><b>01</b> / 0${quotes.length}</span><button type="button" data-turn="-1" aria-label="Previous">${back}</button><button type="button" data-turn="1" aria-label="Next">${fwd}</button></div></div></div></section>` }));
 
-const win = (inner) => `<div class="photo rise"><i class="glare"></i><div class="outline"><div class="window">${inner}</div></div></div>`;
-const pic = (src, alt, c = "") => win(`<img class="${c}" loading="lazy" src="${src}" alt="${alt}">`);
-const live = (attrs) => win(`<div class="rig" ${attrs}></div>`);
-const say = (b, t) => `<div class="say rise"><b>${b}</b><p>${t}</p></div>`;
-const duo = (a, ab, at_, bb, bt, b) => `<section class="duo"><div>${a}${say(ab, at_)}</div><div class="off">${say(bb, bt)}${b}</div></section>`;
-const jobs = [["Inovetix", "Video Editor & Motion Graphics Designer", "2026 – Now"], ["FocusOn Global", "Design Executive", "2025 – 2026"],
-  ["Gora Network", "Motion Graphics Designer", "2023 – 2024"], ["Wicked Reports", "Video Editor", "2021 – 2023"],
-  ["G Technologies", "Creative Executive", "2017 – 2022"], ["Freelance", "Fiverr, Upwork and direct clients", "2014 – Now"]];
-const quotes = [["He’s very proactive and always attentive. He has incredible talent, followed our suggestions, and met all deadlines.", "ingridcgarcia, Venezuela"],
-  ["Second time working with Timir, and very happy again! He took my feedback on board and refined the animation until the timing felt right.", "hermermike, Germany"]];
-writeFileSync(at("info/index.html"), page("Info — Timir Deb Nath", "About Timir Deb Nath, motion designer and Rive specialist in Dhaka.", 1, `
-<div class="info wrap">
-  <p class="kicker caps">About me</p>
-  <h1 class="lead">I’m passionate about making small files with a lot of <em>personality.</em></h1>
-  ${duo(pic("/home/img/portrait.jpg", "Timir Deb Nath", "tall"), "My background in computer science.", "I’m Timir, a motion designer and Rive specialist in Dhaka. I studied computer science, so I care how animation ships as much as how it looks: file size, runtime support and how a developer hooks it up.",
-    "This is my story, alongside some characters I’ve made.", "This cat is one of them. Move your cursor and it follows.", live(`data-rive="/animations/rive/cat.riv" data-sm="Cat_SM" data-follow`))}
-  ${duo(pic("/home/img/koala.webp", "The koala mascot inside the sleep tracker app"), "Characters that react.", "Most of my characters are delivered as small, live files your product can drive, not flat video. The koala has nine moods. Aria has seven expressions.",
-    "Working with teams everywhere.", "I’ve worked with app and SaaS teams around the world since 2014, on Fiverr, on Upwork and directly. That’s 1,031 Fiverr reviews so far, at 4.9 stars.", live(`data-rive="/animations/rive/aria.riv" data-sm="Aria"`))}
-</div><div class="info more wrap">
-  <section class="sec"><h2 class="rise">Where I’ve worked</h2><div class="list rise">${jobs.map(([a, b, c]) => `<div class="row"><b style="font-weight:500">${a}</b><span>${b}</span><span>${c}</span></div>`).join("")}</div></section>
-  <section class="sec"><h2 class="rise">4.9 stars from 1,031 reviews on Fiverr</h2><div class="quotes">${quotes.map(([q, c]) => `<div class="shell rise"><blockquote class="inner"><p>“${q}”</p><cite>${c}</cite></blockquote></div>`).join("")}</div></section>
-</div>`));
+// ---------- Work ----------
+save("work/", page({ title: "Work | Timir Deb Nath", path: "/work/", tab: "Work", desc: "Rive characters, launch films, Lottie and UI motion by Timir Deb Nath.", body: `
+<section class="intro wrap">${label("My work")}<div class="two-col">${duo("h1", "A selection", "of my work.", "big")}<p class="lead">Live characters, launch films and interface motion for app and SaaS teams. The characters run right in your browser.</p></div></section>
+<section class="work wrap"><div class="filters"><div role="group" aria-label="Filter">${["All", "Rive", "Films", "Lottie"].map((f, i) => `<button type="button" aria-pressed="${!i}" data-filter="${f}">${f}</button>`).join("")}</div><p class="label" aria-live="polite"><b class="count">${list.length}</b> projects shown</p></div>
+<div class="grid">${list.map(card).join("")}</div></section>` }));
+
+// ---------- Case pages ----------
+const films = { "sohopay-launch-films": sohopayFilms, "cuelize-app-launch": cuelizeFilms };
+const has = (src) => existsSync(at("." + src));
+list.forEach((w, i) => {
+  const { p, cs } = w, next = list[(i + 1) % list.length], reel = (films[w.slug] || []).filter((f) => has(f.src));
+  const stills = cs?.stills || (p.gallery || []).filter((g) => g.type !== "video" && w.slug.startsWith("koala")).map((g) => ({ src: g.src, caption: g.alt }));
+  const text = p.approach?.length ? [p.challenge, ...p.approach].filter(Boolean) : p.process ? p.process.slice(0, 3).map((s) => s.text) : [cs?.brief || p.summary];
+  const main = w.keys ? `<div class="shell show" style="background:${w.tint}">${w.media}<div class="keys">${w.keys}</div></div>`
+    : p.lottieFiles ? `<div class="lotties">${p.lottieFiles.map((f) => `<div class="rig" data-lottie="${f}"></div>`).join("")}</div>`
+    : p.heroVideo ? `<div class="show"><video controls playsinline preload="none" poster="${cs?.stills?.at(-1).src || p.backdrop || p.cover}" src="${p.heroVideo}"></video></div>`
+    : `<div class="show">${w.media}</div>`;
+  const tools = cs?.tools || p.tools;
+  save(`work/${w.slug}/`, page({ title: `${w.t} | Timir Deb Nath`, path: `/work/${w.slug}/`, tab: "Work", desc: p.summary, body: `
+<article class="case wrap"><a class="backlink" href="/work/">${back} All work</a>
+<div class="two-col"><div><h1 class="name rise">${w.t}</h1><p class="lead rise">${p.summary}</p></div>
+<dl class="facts"><div><dt>Type</dt><dd>${w.tag}</dd></div>${p.client ? `<div><dt>Client</dt><dd>${p.client}</dd></div>` : ""}${p.year ? `<div><dt>Year</dt><dd>${p.year}</dd></div>` : ""}${p.role ? `<div><dt>Role</dt><dd>${p.role}</dd></div>` : ""}${tools ? `<div><dt>Tools</dt><dd>${tools.join(", ")}</dd></div>` : ""}</dl></div>
+${main}
+<div class="ctx">${label(`Context / ${w.t}`)}<div>${duo("h2", ...w.head, "big")}${text.map((t) => `<p class="lead rise">${t}</p>`).join("")}</div></div>
+${reel.length ? `<div class="reel">${reel.map((f) => `<button type="button" class="film rise" data-film="${f.src}" data-title="${esc(w.t + ": " + f.title)}"><span class="pic">${img(f.poster)}<span class="tag">${f.duration}</span></span><span class="cap"><b>${f.title}</b><span>${f.kind}</span></span></button>`).join("")}</div>` : ""}
+${stills.length ? `<div class="stills">${stills.map((s) => `<figure class="rise">${img(s.src, s.caption)}<figcaption>${s.caption.replace(/^.*— /, "").replace(/^./, (c) => c.toUpperCase())}</figcaption></figure>`).join("")}</div>` : ""}
+<a class="next" href="/work/${next.slug}/">${label("Next project")}<span class="duo"><span>${next.t}</span> ${ne}</span></a></article>` }));
+});
+
+// ---------- About ----------
+const jobs = [["Inovetix", "Video Editor & Motion Graphics Designer", "2026 to now"], ["FocusOn Global", "Design Executive", "2025 to 2026"],
+  ["Gora Network", "Motion Graphics Designer", "2023 to 2024"], ["Wicked Reports", "Video Editor", "2021 to 2023"],
+  ["G Technologies", "Creative Executive", "2017 to 2022"], ["Freelance", "Fiverr, Upwork and direct clients", "2014 to now"]];
+save("about/", page({ title: "About | Timir Deb Nath", path: "/about/", tab: "About", desc: "About Timir Deb Nath, motion designer and Rive specialist in Dhaka.", body: `
+<section class="intro wrap">${label("About")}<div class="two-col">${duo("h1", "Hi, I’m", "Timir.", "big")}<div><p class="lead">I’m Timir Deb Nath, a motion designer and Rive specialist in Dhaka. I’ve animated for app and SaaS teams around the world since 2014.</p><a class="btn" href="/resume/">See my CV ${ne}</a></div></div></section>
+<section class="wrap"><div class="poster rise"><span class="ghost" aria-hidden="true">Timir</span><img src="/portrait-cutout-hero.png" alt="Timir Deb Nath"></div></section>
+<section class="wrap ctx">${label("Background")}<div>${duo("h2", "Small files,", "big personality.", "big")}
+<p class="lead rise">I studied computer science, so I care how animation ships as much as how it looks: file size, runtime support and how a developer hooks it up.</p>
+<p class="lead rise">Most of my characters are delivered as small, live files your product can drive, not flat video. The koala has nine moods. Aria has seven expressions. The cat follows your cursor.</p></div></section>
+<section class="wrap ctx">${label("Experience")}<div>${duo("h2", "Where I’ve", "worked.", "big")}<div class="jobs">${jobs.map(([a, b, c]) => `<div class="rise"><b>${a}</b><span>${b}</span><span>${c}</span></div>`).join("")}</div></div></section>` }));
+// Old addresses
+const move = (from, to, name) => save(from, `<!doctype html><meta charset="utf-8"><title>${name} | Timir Deb Nath</title><link rel="canonical" href="https://timirna.github.io${to.split("#")[0]}"><meta http-equiv="refresh" content="0;url=${to}"><a href="${to}">${name}</a>`);
+move("info/", "/about/", "About");
+move("contact/", "/#contact", "Contact");

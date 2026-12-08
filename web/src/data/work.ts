@@ -55,7 +55,7 @@ export const caseStudies: CaseStudy[] = [
     scope: "Explainer · Launch film · Product film · Brand film",
     tools: ["After Effects", "Premiere Pro"],
     brief:
-      "Agents can do the work, but they can't pay for it. SohoPay is the payments layer built for AI agents, and it needed one clear story told in several voices: a launch film, a product explainer, a presenter cut, brand films and a short typographic story. Eight films in total, all in 1920×1080.",
+      "Agents can do the work, but they can't pay for it. SohoPay is the payments layer built for AI agents, and it needed one clear story told in several voices: a launch film, a product explainer, a presenter cut, brand films and a short typographic story. Ten films in total, all in 1920×1080.",
     stills: [
       { src: "/stills/sohopay-1.jpg", caption: "Launch film — joining with a phone number" },
       { src: "/stills/sohopay-2.jpg", caption: "How SohoPay works — the product walkthrough" },
