@@ -42,7 +42,7 @@ const menu = [
   ["work", "/work/"],
   ["playground", "/playground/"],
   ["about", "/about/"],
-  ["pricing", "/#pricing"],
+  ["pricing", "/previous/#pricing"],
   ["contact", "/contact/"],
   ["résumé", "/resume/"],
 ];

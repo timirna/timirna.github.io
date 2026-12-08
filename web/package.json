@@ -7,7 +7,7 @@
     "predev": "node scripts/sync-static.mjs",
     "dev": "next dev",
     "prebuild": "node scripts/sync-static.mjs",
-    "build": "next build && node --experimental-strip-types --import ./scripts/alias-register.mjs scripts/build-oblo.mjs",
+    "build": "next build && node --experimental-strip-types --import ./scripts/alias-register.mjs scripts/build-oblo.mjs && node scripts/build-home.mjs",
     "start": "npx serve@14 out",
     "lint": "eslint",
     "typecheck": "tsc --noEmit"
