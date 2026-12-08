@@ -70,8 +70,6 @@ const work = [
     keys: fire("wave", "Wave") + fire("frustrate", "Annoy him") + fire("flex", "Flex") + fire("water", "Water the plant") + bool("cooking", "Cook") }),
   film({ tint: "#0890fb70", t: "Aura", who: "SaaS explainer", line: "An AI CRM, from storyboard to final UI animation.", clip: "aura-explainer",
     films: [["Film", "/assets/aura-explainer.mp4"]], text: "Product explainer for Aura, turning the platform’s value into a clear story from script to screen." }),
-  film({ tint: "#9e05d680", t: "Orbis.Nft", who: "Concept, ’26", line: "A cinematic landing page, designed and built in React.", clip: "orbis-nft",
-    films: [["Walkthrough", "/assets/orbis-nft.mp4"]], text: "Full-screen video hero, glass navigation and collection cards. Design, front-end build and video." }),
 ].join("");
 
 writeFileSync(at("index.html"), page("Timir Deb Nath — Motion Designer & Rive Specialist",
