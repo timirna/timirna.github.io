@@ -3,16 +3,27 @@ const $ = (s, e = document) => e.querySelector(s);
 const $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Cursor-lit surfaces. The hero's title bar highlight follows the cursor too.
-addEventListener("pointermove", (e) => {
-  const card = e.target.closest?.(".inner");
-  if (card) {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--x", e.clientX - r.left + "px");
-    card.style.setProperty("--y", e.clientY - r.top + "px");
-  }
-  $(".bar")?.style.setProperty("--bx", 20 + (e.clientX / innerWidth) * 60 + "%");
-}, { passive: true });
+// Smooth scrolling (touch keeps native scrolling)
+let lenis;
+if (window.Lenis) {
+  lenis = new Lenis({ lerp: 0.1, anchors: { offset: -120 } });
+  const tick = (t) => { lenis.raf(t); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+
+// Page change: the lamp slides across and the page fades before leaving.
+$$(".pill a").forEach((a, i) => a.addEventListener("click", (e) => {
+  if (calm || e.metaKey || e.ctrlKey || e.shiftKey || a.hasAttribute("aria-current")) return;
+  e.preventDefault();
+  a.parentElement.style.setProperty("--i", i);
+  document.body.classList.add("leaving");
+  setTimeout(() => { location.href = a.href; }, 450);
+}));
+addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
+
+// Contact menu closes when you tap elsewhere
+const menu = $(".menu");
+addEventListener("click", (e) => { if (menu?.open && !menu.contains(e.target)) menu.open = false; });
 
 // Entrances
 const rise = new IntersectionObserver((es) => es.forEach((e) => {
@@ -22,7 +33,7 @@ $$(".rise").forEach((el) => rise.observe(el));
 
 // Muted loops only run while on screen
 const loops = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
-  if (isIntersecting && !calm) v.play().catch(() => {}); else v.pause();
+  if (isIntersecting) v.play().catch(() => {}); else v.pause();
 }), { rootMargin: "100px" });
 $$("video[data-loop]").forEach((v) => loops.observe(v));
 
@@ -42,7 +53,7 @@ if (dlg) {
       b.onclick = () => { $$("button", keys).forEach((k) => k.setAttribute("aria-pressed", k === b)); load(src); };
       keys.append(b);
     });
-    dlg.showModal(); load(films[0][1]);
+    dlg.showModal(); lenis?.stop(); load(films[0][1]);
   }));
   // Cards are div[role=button], so give them keyboard activation.
   $$("[data-films]").forEach((c) => c.addEventListener("keydown", (e) => {
@@ -50,7 +61,7 @@ if (dlg) {
   }));
   $(".x", dlg).onclick = () => dlg.close();
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", () => { vid.pause(); vid.removeAttribute("src"); vid.load(); });
+  dlg.addEventListener("close", () => { lenis?.start(); vid.pause(); vid.removeAttribute("src"); vid.load(); });
 }
 
 // Live Rive characters
@@ -89,7 +100,7 @@ if (R) {
           }, { passive: true });
           el.addEventListener("click", () => fire("Happy"));
         }
-        const box = el.closest(".shell");
+        const box = el.closest(".shell") || el;
         $$("[data-fire]", box).forEach((b) => (b.onclick = () => fire(b.dataset.fire)));
         $$("[data-bool]", box).forEach((b) => (b.onclick = () => {
           const on = b.getAttribute("aria-pressed") !== "true";
@@ -106,6 +117,6 @@ if (R) {
   const lazy = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { lazy.unobserve(e.target); start(e.target); }
   }), { rootMargin: "400px" });
-  // The hero character loads at once, the rest as they come near.
+  // The character that follows the cursor loads at once, the rest as they come near.
   $$("[data-rive]").forEach((el) => el.hasAttribute("data-follow") ? start(el) : lazy.observe(el));
 }
