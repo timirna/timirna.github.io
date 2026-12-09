@@ -115,10 +115,9 @@ const quotes = reviews.slice(0, 4);
 save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", path: "/", tab: "", glow: "is-home",
   desc: "Motion designer and Rive specialist in Dhaka. Interactive mascots, Lottie and launch films for app and SaaS teams.", body: `
 <section class="hero">
-  <div class="cat"><p class="ledge">Move your cursor. The cat is live.</p>${rig("cat", "Cat_SM", "", "data-follow")}</div>
   <div class="hero-text"><h1 class="duo"><span>I’m Timir, I make</span> <span>products <em>react.</em></span></h1>
   <p>Motion designer and Rive specialist in Dhaka, working worldwide. I make mascots, launch films and UI motion.</p>
-  <a class="btn" href="mailto:${MAIL}">Start a project</a></div>
+  <div class="perch"><div class="cat" title="Move your cursor. The cat is live.">${rig("cat", "Cat_SM", "", "data-follow")}</div><a class="btn" href="mailto:${MAIL}">Start a project</a></div></div>
   <div class="names" aria-label="Clients"><div>${[0, 1].map((n) => `<p${n ? ' aria-hidden="true"' : ""}>${clients.map((c) => `<span>${c}</span>`).join("")}</p>`).join("")}</div></div>
 </section>
 <section class="says wrap" aria-label="How I think">

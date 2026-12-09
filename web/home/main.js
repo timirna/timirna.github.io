@@ -135,6 +135,8 @@ if (R) {
             set("Look_Y", y); set("Look_X", Math.round(clamp((e.clientX - b.left - b.width / 2) / reach) / step) * step);
           }, { passive: true });
           el.addEventListener("click", () => fire("Happy"));
+          // The hero cat sits on the button: hovering it makes him happy.
+          el.closest(".perch")?.querySelector(".btn")?.addEventListener("pointerenter", () => fire("Happy"));
         }
         const box = el.closest(".shell") || el;
         $$("[data-fire]", box).forEach((b) => (b.onclick = () => fire(b.dataset.fire)));

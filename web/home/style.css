@@ -151,3 +151,12 @@ dialog{width:min(1240px,94vw);padding:0;border:1px solid var(--edge);background:
 
 .pic [data-lottie]{scale:1.7}.lotties .rig{overflow:hidden}.lotties .rig:nth-child(-n+6) svg{scale:1.7}
 @media(max-width:760px){.top nav a{padding:13px 18px;margin:0 -18px;color:#dcdcdc}}
+
+/* cat sits on the hero button */
+.perch{position:relative;display:inline-block;padding-top:235px}
+.perch .btn{position:relative;z-index:1}
+.perch .cat{position:absolute;z-index:2;inset:auto auto calc(100% - 235px - 70px) 50%;translate:-50% 0;right:auto;width:320px;aspect-ratio:1;animation:up 1.4s .25s var(--out) both}
+.hero-text p{margin-bottom:0}
+@media(max-width:760px){.perch{padding-top:200px}.perch .cat{width:270px;right:auto;bottom:calc(100% - 200px - 59px);translate:-50% 0}}
+.perch .btn{padding:20px 44px;font-size:18px}
+@media(max-width:760px){.perch .btn{padding:18px 38px;font-size:17px}}
