@@ -190,3 +190,4 @@ dialog{width:min(1240px,94vw);padding:0;border:1px solid var(--edge);background:
   .perch .btn{padding:22px 52px;font-size:19px}
 }
 .pic .rig[data-fit="cover"]{inset:0}
+.perch .cat{pointer-events:none}
