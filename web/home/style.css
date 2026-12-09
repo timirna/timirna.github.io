@@ -193,4 +193,7 @@ dialog{width:min(1240px,94vw);padding:0;border:1px solid var(--edge);background:
 .perch .cat{pointer-events:none}
 
 .case .live{margin:28px 0 0;display:flex;justify-content:center}
-.pic>video.fit{object-fit:contain}
+.pic>video{object-fit:contain!important;background:#000}
+.pic>video.fit{background:transparent}
+.s1 .pic:has(>video),.s5 .pic:has(>video){aspect-ratio:16/9}
+.s4 .pic:has(>video[src*="intraface"]){aspect-ratio:1.63}
