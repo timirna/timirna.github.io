@@ -54,6 +54,22 @@ const allProjects: Project[] = [
     ],
   },
   {
+    slug: "stretching-cat",
+    title: "Stretching Cat",
+    categories: ["Rive", "Character"],
+    summary:
+      "A hand-drawn pencil cat with a bone rig: it sits and breathes, blinks and flicks its tail, then rises into a full play-bow stretch and settles back down. Press Stretch or tap the cat.",
+    role: "Character rigging, interactive animation",
+    tools: ["Rive"],
+    deliverables: ["Single .riv file", "State machine with idle loop and Stretch trigger"],
+    cover: "",
+    coverAlt: "A hand-drawn cat doing a play-bow stretch",
+    riveFile: "/animations/rive/stretch-cat.riv",
+    riveStateMachine: "V6 State Machine",
+    riveArtboard: "Cat",
+    externalDemo: "/rive-preview/#stretch-cat",
+  },
+  {
     slug: "silver-tabby-cat",
     title: "Silver Tabby Gaze Rig",
     year: 2026,
@@ -671,6 +687,7 @@ const allProjects: Project[] = [
 const published = [
   "silver-tabby-cat",
   "koala-sleep-tracker",
+  "stretching-cat",
   "countly-character",
   "zeiziq-bird",
   "aria-teacher-rig",
