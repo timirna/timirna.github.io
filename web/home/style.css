@@ -191,3 +191,6 @@ dialog{width:min(1240px,94vw);padding:0;border:1px solid var(--edge);background:
 }
 .pic .rig[data-fit="cover"]{inset:0}
 .perch .cat{pointer-events:none}
+
+.case .live{margin:28px 0 0;display:flex;justify-content:center}
+.pic>video.fit{object-fit:contain}
