@@ -75,6 +75,7 @@ const num = (n, v, l) => `<button type="button" data-num="${n}:${v}">${l}</butto
 // [slug, title, tag, filter, card media, card tint, two-voice heading, buttons for live rigs]
 const list = [
   ["inovetix-showreel", "Inovetix", "Company showreel", "Films", loop(M("inovetix-showreel.mp4"), M("inovetix-showreel.jpg")), "", ["From an idea", "to a launch."]],
+  ["3d-desk-setup", "Desk Setup", "3D loop", "3D", loop(M("3d-desk-setup.mp4"), M("3d-desk-setup.jpg")), "", ["The app,", "on the desk."]],
   ["countly-character", "Countly", "Rive mascot", "Rive", rig("countly", "State Machine 1", "Artboard 1"), "#e9edf2", ["The face", "of the app."],
     fire("wave", "Wave") + fire("frustrate", "Annoy him") + fire("flex", "Flex") + fire("water", "Water the plant") + bool("cooking", "Cook")],
   ["sohopay-launch-films", "SohoPay", "Launch films", "Films", loop(M("sohopay-brand.mp4"), M("sohopay-brand.jpg")), "", ["Ten films for", "agents that pay."]],
@@ -87,6 +88,7 @@ const list = [
     [0, 1, 2, 3, 4, 5, 6].map((n) => num("Expression", n, `Expression ${n + 1}`)).join("") + bool("Speaking", "Speak")],
   ["gora-blockchain-explainer", "Gora", "Web3 explainer", "Films", loop(M("gora-explainer.mp4"), "/stills/gora-3.jpg"), "", ["A blockchain oracle,", "explained."]],
   ["trace-saas-explainer", "TRACE", "SaaS explainer", "Films", loop("/assets/trace.mp4", "/assets/trace.jpg"), "", ["From detect", "to act."]],
+  ["3d-low-poly-island", "Low-Poly Island", "3D loop", "3D", loop(M("3d-low-poly-island.mp4"), M("3d-low-poly-island.jpg")), "", ["A small world,", "built by hand."]],
   ["interactive-lottie-character", "Lottie Character", "Lottie set", "Lottie", `<div class="rig" data-lottie="/animations/lottie/hand-wave.json"></div>`, "#eef1f5", ["One character,", "many moves."]],
   ["silver-tabby-cat", "Silver Tabby", "Rive character", "Rive", rig("cat", "Cat_SM", "", "data-follow"), "#161616", ["A cat that", "watches you."],
     fire("Happy", "Happy") + fire("Blink", "Blink") + fire("LickNose", "Lick nose")],
@@ -143,7 +145,7 @@ save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", p
 // ---------- Work ----------
 save("work/", page({ title: "Work | Timir Deb Nath", path: "/work/", tab: "Work", desc: "Rive characters, launch films, Lottie and UI motion by Timir Deb Nath.", body: `
 <section class="intro wrap">${label("My work")}<div class="two-col">${duo("h1", "A selection", "of my work.", "big")}<p class="lead">Live characters, launch films and interface motion for app and SaaS teams. The characters run right in your browser.</p></div></section>
-<section class="work wrap"><div class="filters"><div role="group" aria-label="Filter">${["All", "Rive", "Films", "Lottie"].map((f, i) => `<button type="button" aria-pressed="${!i}" data-filter="${f}">${f}</button>`).join("")}</div><p class="label" aria-live="polite"><b class="count">${list.length}</b> projects shown</p></div>
+<section class="work wrap"><div class="filters"><div role="group" aria-label="Filter">${["All", "Rive", "Films", "3D", "Lottie"].map((f, i) => `<button type="button" aria-pressed="${!i}" data-filter="${f}">${f}</button>`).join("")}</div><p class="label" aria-live="polite"><b class="count">${list.length}</b> projects shown</p></div>
 <div class="grid">${list.map(card).join("")}</div></section>` }));
 
 // ---------- Case pages ----------
@@ -151,7 +153,7 @@ const films = { "sohopay-launch-films": sohopayFilms, "cuelize-app-launch": cuel
 const has = (src) => existsSync(at("." + src));
 list.forEach((w, i) => {
   const { p, cs } = w, next = list[(i + 1) % list.length], reel = (films[w.slug] || []).filter((f) => has(f.src));
-  const stills = cs?.stills || (p.gallery || []).filter((g) => g.type !== "video" && w.slug.startsWith("koala")).map((g) => ({ src: g.src, caption: g.alt }));
+  const stills = cs?.stills || (p.gallery || []).filter((g) => g.type !== "video" && (w.slug.startsWith("koala") || w.kind === "3D")).map((g) => ({ src: g.src, caption: g.alt }));
   const text = p.approach?.length ? [p.challenge, ...p.approach].filter(Boolean) : p.process ? p.process.slice(0, 3).map((s) => s.text) : [cs?.brief || p.summary];
   const main = w.keys ? `<div class="shell show" style="background:${w.tint}">${w.media}<div class="keys">${w.keys}</div></div>`
     : p.lottieFiles ? `<div class="lotties">${p.lottieFiles.map((f) => `<div class="rig" data-lottie="${f}"></div>`).join("")}</div>`

@@ -1,4 +1,4 @@
-export type Category = "Rive" | "Lottie" | "UI Motion" | "2D Motion" | "Video" | "Character";
+export type Category = "Rive" | "Lottie" | "UI Motion" | "2D Motion" | "Video" | "Character" | "3D";
 
 export type GalleryItem =
   | { type?: "image"; src: string; alt: string }
