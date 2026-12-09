@@ -120,7 +120,8 @@ if (R) {
     const fire = (n) => { const i = find(n); if (i) i.fire(); else vm()?.trigger(n)?.trigger(); };
     const r = new R.Rive({
       src: el.dataset.rive, canvas, stateMachines: sm, artboard: el.dataset.artboard, autoplay: true, autoBind: true,
-      layout: new R.Layout({ fit: R.Fit.Contain, alignment: el.dataset.rive.includes("cat") ? R.Alignment.BottomCenter : R.Alignment.Center }),
+      layout: el.dataset.fit === "cover" && el.closest(".pic") ? new R.Layout({ fit: R.Fit.Cover, alignment: R.Alignment.Center })
+        : new R.Layout({ fit: R.Fit.Contain, alignment: el.dataset.rive.includes("cat") ? R.Alignment.BottomCenter : R.Alignment.Center }),
       onLoad() {
         r.resizeDrawingSurfaceToCanvas();
         addEventListener("resize", () => r.resizeDrawingSurfaceToCanvas());

@@ -82,7 +82,7 @@ const list = [
   ["sohopay-launch-films", "SohoPay", "Launch films", "Films", loop(M("sohopay-brand.mp4"), M("sohopay-brand.jpg")), "", ["Ten films for", "agents that pay."]],
   ["cuelize-app-launch", "Cuelize", "App launch", "Films", loop(M("cuelize-every-tool-16x9.mp4"), M("cuelize-every-tool-16x9.jpg")), "", ["Your words,", "in front of you."]],
   ["koala-sleep-tracker", "Koala Sleep Tracker", "Rive mascot", "Rive", img("/home/img/koala.webp", "The koala mascot on a wall of cards"), "", ["One koala,", "nine moods."]],
-  ["stretching-cat", "Stretching Cat", "Rive character", "Rive", rig("stretch-cat", "V6 State Machine", "Cat"), "#f5f2ec", ["One cat,", "one long stretch."],
+  ["stretching-cat", "Stretching Cat", "Rive character", "Rive", rig("stretch-cat", "V6 State Machine", "Cat", 'data-fit="cover"'), "#f5f2ec", ["One cat,", "one long stretch."],
     fire("stretch", "Stretch")],
   ["zeiziq-bird", "ZEIZIQ Bird", "Rive character", "Rive", rig("bird", "BirdSM", "ZEIZIQ_Bird"), "#dfe7ec", ["One bird,", "free to fly."],
     fire("attention", "Attention") + fire("takeoff", "Take off") + bool("isGliding", "Glide") + fire("land", "Land")],
