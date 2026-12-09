@@ -136,7 +136,19 @@ if (R) {
           }, { passive: true });
           el.addEventListener("click", () => fire("Happy"));
           // The hero cat sits on the button: hovering it makes him happy.
-          el.closest(".perch")?.querySelector(".btn")?.addEventListener("pointerenter", () => fire("Happy"));
+          const go = el.closest(".perch")?.querySelector(".btn");
+          go?.addEventListener("pointerenter", () => fire("Happy"));
+          // Click: the cat cheers once more, then we glide to the contact section.
+          go?.addEventListener("click", (e) => {
+            const to = document.getElementById("contact");
+            if (!to) return;
+            e.preventDefault();
+            fire("Happy");
+            setTimeout(() => {
+              if (lenis) lenis.scrollTo(to, { duration: 1.4 }); else to.scrollIntoView({ behavior: "smooth" });
+              history.replaceState(null, "", "#contact");
+            }, 450);
+          });
         }
         const box = el.closest(".shell") || el;
         $$("[data-fire]", box).forEach((b) => (b.onclick = () => fire(b.dataset.fire)));
