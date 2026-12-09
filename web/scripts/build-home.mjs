@@ -47,7 +47,7 @@ const page = ({ title, desc, path, tab, glow = "", body }) => `<!doctype html>
   <a class="logo" href="/" aria-label="Timir Deb Nath, home">${mark}</a>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i><i></i></button>
   <nav aria-label="Main">${[["Work", "/work/"], ["About", "/about/"], ["Approach", "/#approach"], ["Contact", "#contact"]].map(([t, h]) => `<a href="${h}"${t === tab ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
-  <a class="btn blue" href="mailto:${MAIL}">Start a project</a>
+  <a class="btn blue" href="/#contact">Hire me</a>
 </header>
 <aside class="rail" aria-label="Social">${socials.map(([n, h, i]) => `<a href="${h}" target="_blank" rel="noopener" aria-label="${n}"><svg viewBox="0 0 24 24" fill="currentColor">${i}</svg></a>`).join("")}</aside>
 <main>${body}</main>
@@ -55,6 +55,7 @@ const page = ({ title, desc, path, tab, glow = "", body }) => `<!doctype html>
   ${label("Contact")}
   <div class="ask">${duo("h2", "Have something", "in mind?", "big")}<a class="arrow" href="mailto:${MAIL}" aria-label="Email Timir">${ne}</a></div>
   <a class="mail" href="mailto:${MAIL}">${MAIL}</a>
+  <div class="reach"><button type="button" class="btn" data-copy="${MAIL}">Copy email</button><a class="btn" href="https://mail.google.com/mail/?view=cm&amp;to=${MAIL}" target="_blank" rel="noopener">Write in Gmail</a></div>
   <p class="sign" aria-hidden="true">Timir</p>
   <div class="base"><p>© 2026 Timir Deb Nath. Dhaka, Bangladesh.</p><nav aria-label="Elsewhere">${ext(LI, "LinkedIn")}${ext(BE, "Behance")}${ext(DR, "Dribbble")}${ext(FV, "Fiverr")}<a href="/resume/">CV</a></nav></div>
 </div></footer>
@@ -119,8 +120,7 @@ save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", p
 <section class="hero">
   <div class="hero-text"><h1 class="duo"><span>I’m Timir, I make</span> <span>products <em>react.</em></span></h1>
   <p>Motion designer and Rive specialist in Dhaka, working worldwide. I make mascots, launch films and UI motion.</p>
-  <div class="perch"><div class="cat" title="Move your cursor. The cat is live.">${rig("cat", "Cat_SM", "", "data-follow")}</div><a class="btn" href="/#contact" data-start>Start a project</a></div></div>
-  <div class="names" aria-label="Clients"><div>${[0, 1].map((n) => `<p${n ? ' aria-hidden="true"' : ""}>${clients.map((c) => `<span>${c}</span>`).join("")}</p>`).join("")}</div></div>
+  <div class="perch"><div class="cat" title="Move your cursor. The cat is live.">${rig("cat", "Cat_SM", "", "data-follow")}</div><a class="btn" href="/#contact" data-start>Hire me</a></div></div>
 </section>
 <section class="says wrap" aria-label="How I think">
   ${say("It starts with", "a drawing.", "/assets/ext/fv-f24c69f0-sh-03-1.webp", "The koala mascot being drawn", "l")}

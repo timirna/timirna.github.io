@@ -168,3 +168,24 @@ dialog{width:min(1240px,94vw);padding:0;border:1px solid var(--edge);background:
 @media(max-width:760px){.hero h1{font-size:clamp(30px,8.6vw,40px)}.hero-text p{font-size:16px}.perch{padding-top:230px}.perch .cat{width:310px;bottom:calc(100% - 230px - 68px)}.perch .btn{padding:20px 44px;font-size:18px}}
 @media(min-width:761px){.hero{padding:84px 0 70px}.hero-text{padding-bottom:0}}
 @media(min-width:761px){.perch{padding-top:272px}.perch .cat{width:370px;bottom:calc(100% - 272px - 81px)}}
+.reach{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* v4: no client strip; hero fills the first screen, sized by viewport height */
+@media(min-width:761px){
+  .hero{padding:96px 0 36px}
+  .hero h1{font-size:clamp(40px,min(4.6vw,7svh),76px)}
+  .hero-text p{font-size:clamp(17px,2.3svh,21px);margin-top:clamp(16px,2.4svh,26px)}
+  .perch{--cw:clamp(340px,46svh,520px);padding-top:calc(var(--cw)*.735)}
+  .perch .cat{width:var(--cw);bottom:calc(100% - var(--cw)*.735 - var(--cw)*.219)}
+  .perch .btn{padding:clamp(20px,3svh,28px) clamp(52px,7svh,72px);font-size:clamp(18px,2.6svh,23px)}
+}
+@media(min-width:761px){
+  .hero h1{font-size:clamp(40px,min(5vw,8svh),84px)}
+  .perch{--cw:clamp(340px,54svh,600px)}
+}
+@media(max-width:760px){
+  .hero{align-items:center;padding:76px 0 24px}
+  .hero h1{font-size:clamp(32px,9.4vw,44px)}.hero-text p{font-size:17px}
+  .perch{--cw:min(88vw,46svh);padding-top:calc(var(--cw)*.735)}
+  .perch .cat{width:var(--cw);bottom:calc(100% - var(--cw)*.735 - var(--cw)*.219)}
+  .perch .btn{padding:22px 52px;font-size:19px}
+}

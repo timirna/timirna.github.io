@@ -170,3 +170,17 @@ if (R) {
   // The character that follows the cursor loads at once, the rest as they come near.
   $$("[data-rive]").forEach((el) => el.hasAttribute("data-follow") ? start(el) : lazy.observe(el));
 }
+
+// Contact: copy the email address (works even with no mail app installed).
+document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+  const t = b.textContent;
+  let ok = false;
+  try { await navigator.clipboard.writeText(b.dataset.copy); ok = true; } catch {}
+  if (!ok) { // older browsers / no clipboard permission
+    const ta = Object.assign(document.createElement("textarea"), { value: b.dataset.copy });
+    ta.style.cssText = "position:fixed;opacity:0"; document.body.append(ta); ta.select();
+    ok = document.execCommand("copy"); ta.remove();
+  }
+  b.textContent = ok ? "Copied!" : b.dataset.copy;
+  setTimeout(() => (b.textContent = t), 1800);
+}));
