@@ -76,10 +76,10 @@ const num = (n, v, l) => `<button type="button" data-num="${n}:${v}">${l}</butto
 // [slug, title, tag, filter, card media, card tint, two-voice heading, buttons for live rigs]
 const list = [
   ["inovetix-showreel", "Inovetix", "Company showreel", "Films", loop(M("inovetix-showreel.mp4"), M("inovetix-showreel.jpg")), "", ["From an idea", "to a launch."]],
-  ["3d-desk-setup", "Desk Setup", "3D loop", "3D", loop(M("3d-desk-setup.mp4"), M("3d-desk-setup.jpg")), "", ["The app,", "on the desk."]],
+  ["sohopay-launch-films", "SohoPay", "Launch films", "Films", loop(M("sohopay-brand.mp4"), M("sohopay-brand.jpg")), "", ["Ten films for", "agents that pay."]],
   ["countly-character", "Countly", "Rive mascot", "Rive", rig("countly", "State Machine 1", "Artboard 1"), "#e9edf2", ["The face", "of the app."],
     fire("wave", "Wave") + fire("frustrate", "Annoy him") + fire("flex", "Flex") + fire("water", "Water the plant") + bool("cooking", "Cook")],
-  ["sohopay-launch-films", "SohoPay", "Launch films", "Films", loop(M("sohopay-brand.mp4"), M("sohopay-brand.jpg")), "", ["Ten films for", "agents that pay."]],
+  ["3d-desk-setup", "Desk Setup", "3D loop", "3D", loop(M("3d-desk-setup.mp4"), M("3d-desk-setup.jpg")), "", ["The app,", "on the desk."]],
   ["cuelize-app-launch", "Cuelize", "App launch", "Films", loop(M("cuelize-every-tool-16x9.mp4"), M("cuelize-every-tool-16x9.jpg")), "", ["Your words,", "in front of you."]],
   ["koala-sleep-tracker", "Koala Sleep Tracker", "Rive mascot", "Rive", img("/home/img/koala.webp", "The koala mascot on a wall of cards"), "", ["One koala,", "nine moods."]],
   ["stretching-cat", "Stretching Cat", "Rive character", "Rive", rig("stretch-cat", "V6 State Machine", "Cat", 'data-fit="cover"'), "#f5f2ec", ["One cat,", "one long stretch."],
