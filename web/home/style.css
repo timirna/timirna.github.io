@@ -159,22 +159,21 @@ dialog{width:min(1240px,94vw);padding:0;border:1px solid var(--edge);background:
 .s4 .pic:has(>video[src*="intraface"]){aspect-ratio:1.63}
 .show:has(>video[src*="fighter-select"]){width:min(100%,820px);margin-inline:auto}
 
-/* Rain portrait */
+/* Skull portrait over the shared page grid */
 .is-home .rail,.is-home .burger{display:none}
 .is-home .top{inset:0 0 auto;grid-template-columns:auto 1fr auto;justify-items:start;gap:2.2vw;padding:3vh 3.6vw;background:none;border:none;backdrop-filter:none}
-.is-home .top:not(.past),.hero{--hi:#101317;color:var(--hi)}
+
 .is-home .top nav{display:flex;grid-column:auto;flex-direction:row;padding:3px;border-radius:99px}
 .is-home .top nav a{font-size:clamp(13px,1.2vw,22px);padding:.5em 1.25em;margin:0}
 .is-home .top:not(.past) nav,.is-home .top:not(.past) .btn{
-  border:1px solid #ffffff85;background:#ffffff45;backdrop-filter:blur(13px);
-  box-shadow:inset 0 1px 5px #fff9,0 6px 18px #1a2c4226;color:inherit
+  border:1px solid #ffffff38;background:#101218a8;backdrop-filter:blur(13px);
+  color:inherit
 }
 .is-home .top:not(.past) nav a{color:inherit}
-.is-home .top:not(.past) nav a:hover,.is-home .top:not(.past) .btn:hover{background:#ffffffaa}
+.is-home .top:not(.past) nav a:hover,.is-home .top:not(.past) .btn:hover{background:#ffffff24}
 .is-home .top .btn,.play-reel{display:inline-flex;align-items:center;border-radius:99px;font-size:clamp(14px,1.2vw,22px);padding:.65em 1.5em;min-height:0;gap:.4em}
 .hero{position:relative;isolation:isolate;overflow:hidden;height:100svh;min-height:390px;
-  background:radial-gradient(ellipse at 8% 45%,#edf1f6 0%,transparent 51%),radial-gradient(ellipse at 90% 90%,#dce7f3,transparent 50%),linear-gradient(115deg,#dce3eb,#94a4b5 65%,#b4c2ce)}
-.hero::before{content:"";position:absolute;inset:0;opacity:.44;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='960'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .005' numOctaves='5'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2 0 0 0 -.7'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0H1600V960H0z'/%3E%3C/svg%3E") center/cover}
+  background:transparent}
 .perch,.skull,.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .skull img{position:absolute;height:min(145svh,80vw);width:auto;max-width:none;left:67%;top:calc(26.5% - min(38.5svh,21.2vw));transform:translateX(-50%)}
 .skull.ready img,.skull:not(.ready) canvas{visibility:hidden}
@@ -182,8 +181,8 @@ dialog{width:min(1240px,94vw);padding:0;border:1px solid var(--edge);background:
 .hero h1{width:min(30.8vw,56svh);margin:4svh 0}
 .hero h1 svg{display:block;width:100%;height:auto}
 .signature{font-size:.75em;letter-spacing:.5em;text-transform:uppercase}
-.play-reel{margin-top:4svh;background:#101113;color:white}
-.play-reel:hover{background:#323943}
+.play-reel{margin-top:4svh;background:#f5f5f5;color:#101113}
+.play-reel:hover{background:#d6d6d6}
 @media(max-aspect-ratio: 5/4){
   .hero-text{top:29%;font-size:clamp(14px,2.6vw,23px)}
   .hero h1{width:min(53vw,36svh);margin:2.6svh 0}

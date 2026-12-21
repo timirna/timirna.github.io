@@ -38,7 +38,7 @@ const page = ({ title, desc, path, tab, glow = "", body }) => `<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap">
-<link rel="stylesheet" href="/home/style.css?v=rain2">
+<link rel="stylesheet" href="/home/style.css?v=grid3">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="${glow}">
@@ -119,8 +119,7 @@ const quotes = reviews.slice(0, 4);
 save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", path: "/", tab: "", glow: "is-home",
   desc: "Motion designer and Rive specialist in Dhaka. Interactive mascots, Lottie and launch films for app and SaaS teams.", body: `
 <section class="hero">
-  <div class="perch"><div class="skull" role="img" aria-label="Chrome robot that follows your pointer"><img src="/home/skull/front.png?v=rain2" alt="" width="1260" height="990" fetchpriority="high"><canvas aria-hidden="true"></canvas></div></div>
-  <canvas class="rain" aria-hidden="true"></canvas>
+  <div class="perch"><div class="skull" role="img" aria-label="Chrome robot that follows your pointer"><img src="/home/skull/front.png?v=grid3" alt="" width="1260" height="990" fetchpriority="high"><canvas aria-hidden="true"></canvas></div></div>
   <div class="hero-text">
     <p class="signature">Timir Debnath</p>
     <h1 aria-label="I make products react.">
@@ -139,7 +138,7 @@ save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", p
     <p>Motion designer &amp; Rive specialist</p>
     <button class="play-reel" data-title="Timir Deb Nath — Showreel" data-film="/reel/showreel.mp4">▶ &nbsp; Watch showreel</button>
   </div>
-  <script type="module" src="/home/skull/track.js?v=rain2"></script>
+  <script type="module" src="/home/skull/track.js?v=grid3"></script>
 </section>
 <section class="says wrap" aria-label="How I think">
   ${say("It starts with", "a drawing.", "/assets/ext/fv-f24c69f0-sh-03-1.webp", "The koala mascot being drawn", "l")}
