@@ -121,7 +121,7 @@ save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", p
 <section class="hero">
   <div class="hero-text"><h1 class="duo"><span>I’m Timir, I make</span> <span>products <em>react.</em></span></h1>
   <p>Motion designer and Rive specialist in Dhaka, working worldwide. I make mascots, launch films and UI motion.</p>
-  <div class="perch"><div class="cat" title="Move your cursor. The cat is live.">${rig("cat", "Cat_SM", "", "data-follow")}</div><a class="btn" href="/#contact" data-start>Hire me</a></div></div>
+  <div class="perch"><div class="skull" role="img" aria-label="Chrome skull that follows your pointer"><img src="/home/skull/front.png" alt="" width="700" height="760" fetchpriority="high"><canvas aria-hidden="true"></canvas></div><script type="module" src="/home/skull/track.js"></script><a class="btn" href="/#contact" data-start>Hire me</a></div></div>
 </section>
 <section class="says wrap" aria-label="How I think">
   ${say("It starts with", "a drawing.", "/assets/ext/fv-f24c69f0-sh-03-1.webp", "The koala mascot being drawn", "l")}

@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     "public/**",
     // Vendor + generated Oblo template files
     "oblo/**",
+    "home/skull/three.min.js",
   ]),
 ]);
 
