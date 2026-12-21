@@ -169,7 +169,7 @@ dialog{width:min(1240px,94vw);padding:0;border:1px solid var(--edge);background:
 .hero .perch::after{content:"";background:linear-gradient(0deg,#0009,transparent 19%,transparent 82%,#0004)}
 .perch .skull{
   position:absolute;left:50%;top:-2%;transform:translateX(-50%);
-  height:116%;aspect-ratio:7/5;
+  height:110%;aspect-ratio:14/11;
 }
 .skull img,.skull canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain}
 .skull canvas,.skull.ready img{opacity:0}
@@ -205,7 +205,7 @@ dialog{width:min(1240px,94vw);padding:0;border:1px solid var(--edge);background:
 }
 @media(max-width:760px) and (orientation:portrait){
   .is-home .top{border-radius:30px}
-  .perch .skull{height:103%;top:3%}
+  .perch .skull{height:105%;top:4%}
   .hero .perch::after{background:linear-gradient(0deg,#000c,#000b 25%,transparent 43%)}
   .hero-text{bottom:clamp(85px,12dvh,130px)}
   .hero h1{font-size:min(9vw,5.1dvh)}

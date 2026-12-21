@@ -5,14 +5,14 @@ const canvas = holder.querySelector("canvas");
 async function start() {
   const T = await import("./three.min.js");
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  const { scene } = await new T.GLTFLoader().loadAsync("/home/skull/head.glb?v=armor2");
+  const { scene } = await new T.GLTFLoader().loadAsync("/home/skull/head.glb?v=alloy3");
   const head = scene.getObjectByName("Skull");
   const eyes = [];
   scene.traverse(part => {
     if (/^(Lens|Spark|Ruby)_/.test(part.name)) eyes.push([part, part.position.clone()]);
   });
-  const h = 6, w = 8.4;
-  const camera = new T.OrthographicCamera(-w/2, w/2, h/2-1.25, -h/2-1.25, .05, 40);
+  const h = 6.6, w = 8.4;
+  const camera = new T.OrthographicCamera(-w/2, w/2, h/2-1.55, -h/2-1.55, .05, 40);
   camera.position.z = 11;
   const pmrem = new T.PMREMGenerator(renderer);
   const room = new T.RoomEnvironment();
@@ -52,7 +52,7 @@ async function start() {
     if (pointer) {
       const b = holder.getBoundingClientRect();
       x = Math.tanh((pointer.x - b.left - b.width*.5) / (Math.min(innerWidth*.34, b.width*.52)));
-      y = Math.tanh((pointer.y - b.top - b.height*(1.75/6)) / (innerHeight*.34));
+      y = Math.tanh((pointer.y - b.top - b.height*(1.75/6.6)) / (innerHeight*.34));
     }
     const turn = reduced.matches ? 1 : 1 - Math.exp(-6*dt);
     const gaze = reduced.matches ? 1 : 1 - Math.exp(-23*dt);
