@@ -38,7 +38,7 @@ const page = ({ title, desc, path, tab, glow = "", body }) => `<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap">
-<link rel="stylesheet" href="/home/style.css">
+<link rel="stylesheet" href="/home/style.css?v=portrait1">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="${glow}">
@@ -119,9 +119,12 @@ const quotes = reviews.slice(0, 4);
 save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", path: "/", tab: "", glow: "is-home",
   desc: "Motion designer and Rive specialist in Dhaka. Interactive mascots, Lottie and launch films for app and SaaS teams.", body: `
 <section class="hero">
-  <div class="hero-text"><h1 class="duo"><span>I’m Timir, I make</span> <span>products <em>react.</em></span></h1>
-  <p>Motion designer and Rive specialist in Dhaka, working worldwide. I make mascots, launch films and UI motion.</p>
-  <div class="perch"><div class="skull" role="img" aria-label="Chrome skull that follows your pointer"><img src="/home/skull/front.png" alt="" width="700" height="760" fetchpriority="high"><canvas aria-hidden="true"></canvas></div><script type="module" src="/home/skull/track.js"></script><a class="btn" href="/#contact" data-start>Hire me</a></div></div>
+  <div class="perch"><div class="skull" role="img" aria-label="Chrome skull that follows your pointer"><img src="/home/skull/front.png" alt="" width="700" height="760" fetchpriority="high"><canvas aria-hidden="true"></canvas></div><script type="module" src="/home/skull/track.js?v=portrait1"></script></div>
+  <div class="hero-text">
+    <h1 class="duo"><span>I’m Timir,</span> <span>I make products</span> <em>react.</em></h1>
+    <p>Motion designer and Rive specialist in Dhaka, working worldwide. I make mascots, launch films and UI motion.</p>
+  </div>
+  <a class="btn hero-contact" href="#contact" data-start>Hire me ${ne}</a>
 </section>
 <section class="says wrap" aria-label="How I think">
   ${say("It starts with", "a drawing.", "/assets/ext/fv-f24c69f0-sh-03-1.webp", "The koala mascot being drawn", "l")}

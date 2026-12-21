@@ -27,7 +27,7 @@ async function start() {
   scene.add(key, rim);
   head.rotation.order = "YXZ";
   function resize() {
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2, 1800 / Math.max(1, holder.clientHeight)));
     renderer.setSize(holder.clientWidth, holder.clientHeight, false);
     if (reduced.matches) renderer.render(scene, camera);
   }
@@ -49,8 +49,8 @@ async function start() {
     if (reduced.matches) x = y = 0;
     if (pointer) {
       const b = holder.getBoundingClientRect();
-      x = Math.tanh((pointer.x - b.left - b.width*.5) / (b.width*.7));
-      y = Math.tanh((pointer.y - b.top - b.height*.35) / (b.height*.7));
+      x = Math.tanh((pointer.x - b.left - b.width*.5) / (Math.min(innerWidth*.34, b.width*.52)));
+      y = Math.tanh((pointer.y - b.top - b.height*.35) / (innerHeight*.34));
     }
     const turn = reduced.matches ? 1 : 1 - Math.exp(-6*dt);
     const gaze = reduced.matches ? 1 : 1 - Math.exp(-23*dt);

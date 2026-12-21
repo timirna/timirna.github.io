@@ -38,10 +38,6 @@ img,video,canvas{display:block;max-width:100%}svg{width:1em;height:1em;flex:none
 .lead{font-size:20px;line-height:1.55;color:#cfcfcf;max-width:38em;text-wrap:pretty}
 .js .rise{opacity:0;transform:translateY(40px);transition:opacity .9s,transform 1.1s var(--out)}.js .rise.on{opacity:1;transform:none}
 
-/* Hero */
-.hero{position:relative;height:100svh;min-height:680px;display:grid;place-items:center;overflow:hidden}
-.hero-text{position:relative;z-index:2;text-align:center;max-width:720px;padding-bottom:40px;animation:up 1.2s var(--out) both}
-.hero h1{font-size:clamp(44px,4.6vw,68px);line-height:1.05}.hero h1>span{display:block}.hero-text p{margin:26px auto 34px;max-width:29em;font-size:20px}
 @keyframes up{from{opacity:0;transform:translateY(40px)}}
 
 
@@ -137,7 +133,7 @@ dialog{width:min(1240px,94vw);padding:0;border:1px solid var(--edge);background:
 .top{inset:12px var(--pad) auto;padding:0 20px;min-height:60px;grid-template-columns:1fr auto;border:1px solid var(--edge);background:#0a0a0aa6;backdrop-filter:blur(14px)}.top>.btn{display:none}.logo{font-size:30px}
 .burger{display:grid;grid-template-columns:10px 10px;gap:5px;padding:12px 0 12px 12px}.burger i{width:10px;height:10px;background:#fff;transition:.3s}.open .burger i{transform:rotate(45deg)}
 .top nav{display:none;grid-column:1/-1;flex-direction:column;border:0;background:none;backdrop-filter:none;padding-bottom:14px}.top.open{background:#0a0a0af5}.top.open nav{display:flex}.top nav a{color:#9a9a9a;padding:13px 0;font-size:22px}
-.hero{align-items:start;padding-top:19svh}.hero h1{font-size:clamp(36px,10.4vw,46px)}.hero-text{padding:0 var(--pad)}.hero-text p{margin:20px auto 26px}.ledge{font-size:0}.names{width:auto;right:var(--pad);bottom:18px}.names span{font-size:18px;padding-right:36px}
+.ledge{font-size:0}.names{width:auto;right:var(--pad);bottom:18px}.names span{font-size:18px;padding-right:36px}
 .says{padding:90px 0 40px;gap:80px}.say,.about,.ways-in,.words-in,.two-col,.ctx{display:grid;grid-template-columns:1fr;gap:30px}.say>*,.about>*,.ways-in>*,.words-in>*,.two-col>*,.ctx>*{grid-column:1/-1!important;grid-row:auto!important}.say.r figure{width:66%;margin-left:auto}
 .sec-head{flex-direction:column;align-items:start;gap:20px;margin-bottom:50px}.grid{row-gap:60px}.grid .card{grid-column:1/-1;margin-top:0}.grid .s1,.grid .s5{grid-column:3/11}
 .filters{flex-direction:column;align-items:start;margin-bottom:40px}.filters button{padding:0 16px}
@@ -152,45 +148,7 @@ dialog{width:min(1240px,94vw);padding:0;border:1px solid var(--edge);background:
 .pic [data-lottie]{scale:1.7}.lotties .rig{overflow:hidden}.lotties .rig:nth-child(-n+6) svg{scale:1.7}
 @media(max-width:760px){.top nav a{padding:13px 18px;margin:0 -18px;color:#dcdcdc}}
 
-/* Hero model and contact button */
-.perch .skull{position:absolute;left:50%;top:0;transform:translateX(-50%);height:calc(var(--cw)*.735);aspect-ratio:700/760;pointer-events:none}
-.skull img,.skull canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain}
-.skull canvas,.skull.ready img{opacity:0}
-.skull.ready canvas{opacity:1}
-.perch{position:relative;display:inline-block;padding-top:235px}
-.perch .btn{position:relative;z-index:1}
-
-.hero-text p{margin-bottom:0}
-@media(max-width:760px){.perch{padding-top:200px}}
-.perch .btn{padding:20px 44px;font-size:18px}
-@media(max-width:760px){.perch .btn{padding:18px 38px;font-size:17px}}
-
-/* v3: bigger model + button, quieter hero text */
-.hero h1{font-size:clamp(34px,3.5vw,52px)}.hero-text p{font-size:17px;margin-top:20px}
-.perch{padding-top:294px}
-.perch .btn{padding:24px 60px;font-size:20px}
-@media(max-width:760px){.hero h1{font-size:clamp(30px,8.6vw,40px)}.hero-text p{font-size:16px}.perch{padding-top:230px}.perch .btn{padding:20px 44px;font-size:18px}}
-@media(min-width:761px){.hero{padding:84px 0 70px}.hero-text{padding-bottom:0}}
-@media(min-width:761px){.perch{padding-top:272px}}
 .reach{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-/* v4: no client strip; hero fills the first screen, sized by viewport height */
-@media(min-width:761px){
-  .hero{padding:96px 0 36px}
-  .hero h1{font-size:clamp(40px,min(4.6vw,7svh),76px)}
-  .hero-text p{font-size:clamp(17px,2.3svh,21px);margin-top:clamp(16px,2.4svh,26px)}
-  .perch{--cw:clamp(340px,46svh,520px);padding-top:calc(var(--cw)*.735)}
-  .perch .btn{padding:clamp(20px,3svh,28px) clamp(52px,7svh,72px);font-size:clamp(18px,2.6svh,23px)}
-}
-@media(min-width:761px){
-  .hero h1{font-size:clamp(40px,min(5vw,8svh),84px)}
-  .perch{--cw:clamp(340px,54svh,600px)}
-}
-@media(max-width:760px){
-  .hero{align-items:center;padding:76px 0 24px}
-  .hero h1{font-size:clamp(32px,9.4vw,44px)}.hero-text p{font-size:17px}
-  .perch{--cw:min(88vw,46svh);padding-top:calc(var(--cw)*.735)}
-  .perch .btn{padding:22px 52px;font-size:19px}
-}
 .pic .rig[data-fit="cover"]{inset:0}
 
 
@@ -200,3 +158,64 @@ dialog{width:min(1240px,94vw);padding:0;border:1px solid var(--edge);background:
 .s1 .pic:has(>video),.s5 .pic:has(>video){aspect-ratio:16/9}
 .s4 .pic:has(>video[src*="intraface"]){aspect-ratio:1.63}
 .show:has(>video[src*="fighter-select"]){width:min(100%,820px);margin-inline:auto}
+
+/* Full-viewport portrait, with the eye line above the optical center. */
+.is-home .hero{
+  --gutter:clamp(26px,4vw,90px);
+  position:relative;isolation:isolate;overflow:hidden;height:100vh;height:100dvh;
+  background:radial-gradient(ellipse at 50% 46%,#46505a 0%,#1a1e23 40%,#08090b 80%);
+}
+.hero .perch,.hero .perch::after{position:absolute;inset:0;pointer-events:none}
+.hero .perch::after{content:"";background:linear-gradient(0deg,#0009,transparent 19%,transparent 82%,#0004)}
+.perch .skull{
+  position:absolute;left:50%;top:-10%;transform:translateX(-50%);
+  height:136%;aspect-ratio:700/760;
+}
+.skull img,.skull canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain}
+.skull canvas,.skull.ready img{opacity:0}
+.skull.ready canvas{opacity:1}
+.hero-text{
+  position:absolute;inset:0 var(--gutter);display:flex;justify-content:space-between;
+  align-items:center;pointer-events:none;animation:up 1s var(--out) both;
+  text-shadow:0 2px 18px #0008;
+}
+.hero h1{font-size:min(3.55vw,8vh);font-weight:500;line-height:1.04}
+.hero h1 span{display:block}
+.hero h1 em{display:inline-block;margin-top:.08em}
+.hero-text p{max-width:min(23vw,32ch);font-size:clamp(16px,1.25vw,25px);line-height:1.45;color:#e5e7eb}
+.hero-contact{position:absolute;right:var(--gutter);bottom:5%;font-size:20px;padding:14px 24px;gap:28px}
+.hero-contact,.is-home .top .btn,.is-home .rail a{border-radius:99px}
+.hero-contact,.is-home .rail a{border:1px solid #fff5;background:#10121885;backdrop-filter:blur(14px)}
+.hero-contact:hover{background:white}
+.is-home .rail{position:absolute;left:clamp(26px,4vw,90px);top:95dvh;transform:translateY(-100%);grid-auto-flow:column;gap:12px}
+@media(min-width:761px){
+  .is-home .top{grid-template-columns:auto 1fr auto;justify-items:start;gap:2vw;padding:3vh 4vw}
+  .is-home .top nav{background:#101218a8;border-color:#ffffff38}
+  .is-home .top nav a{padding:10px 1.25vw}
+}
+@media(max-aspect-ratio:3/2),(max-width:760px) and (orientation:portrait){
+  .perch .skull{height:107%;top:-4%}
+  .hero .perch::after{background:linear-gradient(0deg,#000 0%,#000c 17%,transparent 49%)}
+  .hero-text{inset:auto var(--gutter) 6%;display:block}
+  .hero h1{font-size:clamp(32px,min(6vw,6vh),72px)}
+  .hero h1 span{display:inline}
+  .hero h1 span:first-child{display:block}
+  .hero-text p{margin:18px 0 0;max-width:56%;font-size:clamp(15px,1.7vw,21px)}
+  .is-home .rail{display:none}
+}
+@media(max-width:760px) and (orientation:portrait){
+  .is-home .top{border-radius:30px}
+  .perch .skull{height:min(104%,215vw);top:1%}
+  .hero-text{bottom:clamp(85px,12dvh,130px)}
+  .hero h1{font-size:min(9vw,5.1dvh)}
+  .hero-text p{max-width:37ch;margin-top:14px;font-size:clamp(14px,1.95dvh,17px)}
+  .hero-contact{left:var(--gutter);right:auto;bottom:3%;padding:10px 20px;font-size:16px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .is-home .top{min-height:44px;padding-block:6px}
+  .perch .skull{height:130%;top:-5%}
+  .hero-text{display:flex;inset:8% var(--gutter) 0}
+  .hero h1{font-size:3.5vw;max-width:30vw}
+  .hero-text p{font-size:clamp(12px,1.8vw,16px);max-width:24vw;margin:0}
+  .hero-contact{font-size:15px;padding:8px 16px;min-height:38px}
+}
