@@ -159,64 +159,46 @@ dialog{width:min(1240px,94vw);padding:0;border:1px solid var(--edge);background:
 .s4 .pic:has(>video[src*="intraface"]){aspect-ratio:1.63}
 .show:has(>video[src*="fighter-select"]){width:min(100%,820px);margin-inline:auto}
 
-/* Full-viewport portrait, with the eye line above the optical center. */
-.is-home .hero{
-  --gutter:clamp(26px,4vw,90px);
-  position:relative;isolation:isolate;overflow:hidden;height:100vh;height:100dvh;
-  background:transparent; /* Keep the shared page grid visible behind the portrait. */
+/* Rain portrait */
+.is-home .rail,.is-home .burger{display:none}
+.is-home .top{inset:0 0 auto;grid-template-columns:auto 1fr auto;justify-items:start;gap:2.2vw;padding:3vh 3.6vw;background:none;border:none;backdrop-filter:none}
+.is-home .top:not(.past),.hero{--hi:#101317;color:var(--hi)}
+.is-home .top nav{display:flex;grid-column:auto;flex-direction:row;padding:3px;border-radius:99px}
+.is-home .top nav a{font-size:clamp(13px,1.2vw,22px);padding:.5em 1.25em;margin:0}
+.is-home .top:not(.past) nav,.is-home .top:not(.past) .btn{
+  border:1px solid #ffffff85;background:#ffffff45;backdrop-filter:blur(13px);
+  box-shadow:inset 0 1px 5px #fff9,0 6px 18px #1a2c4226;color:inherit
 }
-.hero .perch,.hero .perch::after{position:absolute;inset:0;pointer-events:none}
-.hero .perch::after{content:"";background:linear-gradient(0deg,#0009,transparent 19%,transparent 82%,#0004)}
-.perch .skull{
-  position:absolute;left:50%;top:-2%;transform:translateX(-50%);
-  height:110%;aspect-ratio:14/11;
+.is-home .top:not(.past) nav a{color:inherit}
+.is-home .top:not(.past) nav a:hover,.is-home .top:not(.past) .btn:hover{background:#ffffffaa}
+.is-home .top .btn,.play-reel{display:inline-flex;align-items:center;border-radius:99px;font-size:clamp(14px,1.2vw,22px);padding:.65em 1.5em;min-height:0;gap:.4em}
+.hero{position:relative;isolation:isolate;overflow:hidden;height:100svh;min-height:390px;
+  background:radial-gradient(ellipse at 8% 45%,#edf1f6 0%,transparent 51%),radial-gradient(ellipse at 90% 90%,#dce7f3,transparent 50%),linear-gradient(115deg,#dce3eb,#94a4b5 65%,#b4c2ce)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.44;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='960'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .005' numOctaves='5'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2 0 0 0 -.7'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0H1600V960H0z'/%3E%3C/svg%3E") center/cover}
+.perch,.skull,.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.skull img{position:absolute;height:min(145svh,80vw);width:auto;max-width:none;left:67%;top:calc(26.5% - min(38.5svh,21.2vw));transform:translateX(-50%)}
+.skull.ready img,.skull:not(.ready) canvas{visibility:hidden}
+.hero-text{position:absolute;left:5.4%;top:50%;transform:translateY(-50%);font-size:clamp(14px,min(1.6vw,3vh),32px)}
+.hero h1{width:min(30.8vw,56svh);margin:4svh 0}
+.hero h1 svg{display:block;width:100%;height:auto}
+.signature{font-size:.75em;letter-spacing:.5em;text-transform:uppercase}
+.play-reel{margin-top:4svh;background:#101113;color:white}
+.play-reel:hover{background:#323943}
+@media(max-aspect-ratio: 5/4){
+  .hero-text{top:29%;font-size:clamp(14px,2.6vw,23px)}
+  .hero h1{width:min(53vw,36svh);margin:2.6svh 0}
+  .play-reel{margin-top:2svh}
+  .skull img{top:42%;height:91%;left:63%}
 }
-.skull img,.skull canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain}
-.skull canvas,.skull.ready img{opacity:0}
-.skull.ready canvas{opacity:1}
-.hero-text{
-  position:absolute;inset:0 var(--gutter);display:flex;justify-content:space-between;
-  align-items:center;pointer-events:none;animation:up 1s var(--out) both;
-  text-shadow:0 2px 18px #0008;
+@media(max-width:760px){
+  .is-home .top{padding:12px 3vw;gap:1vw}
+  .is-home .logo{font-size:25px}
+  .is-home .top nav a,.is-home .top .btn{font-size:12px;padding:9px 2vw}
+  .is-home .top.past nav{background:#17191c}
+  .play-reel{font-size:13px;padding:10px 16px}
 }
-.hero h1{font-size:min(3.55vw,8vh);font-weight:500;line-height:1.04}
-.hero h1 span{display:block}
-.hero h1 em{display:inline-block;margin-top:.08em}
-.hero-text p{max-width:min(23vw,32ch);font-size:clamp(16px,1.25vw,25px);line-height:1.45;color:#e5e7eb}
-.hero-contact{position:absolute;right:var(--gutter);bottom:5%;font-size:20px;padding:14px 24px;gap:28px}
-.hero-contact,.is-home .top .btn,.is-home .rail a{border-radius:99px}
-.hero-contact,.is-home .rail a{border:1px solid #fff5;background:#10121885;backdrop-filter:blur(14px)}
-.hero-contact:hover{background:white}
-.is-home .rail{position:absolute;left:clamp(26px,4vw,90px);top:95dvh;transform:translateY(-100%);grid-auto-flow:column;gap:12px}
-@media(min-width:761px){
-  .is-home .top{grid-template-columns:auto 1fr auto;justify-items:start;gap:2vw;padding:3vh 4vw}
-  .is-home .top nav{background:#101218a8;border-color:#ffffff38}
-  .is-home .top nav a{padding:10px 1.25vw}
-}
-@media(max-aspect-ratio:3/2),(max-width:760px) and (orientation:portrait){
-  .perch .skull{height:108%;top:-1%}
-  .hero .perch::after{background:linear-gradient(0deg,#0009,transparent 33%),linear-gradient(55deg,#000e,transparent 56%)}
-  .hero-text{inset:auto var(--gutter) 6%;display:block}
-  .hero h1{font-size:clamp(32px,min(6vw,6vh),72px)}
-  .hero h1 span{display:inline}
-  .hero h1 span:first-child{display:block}
-  .hero-text p{margin:18px 0 0;max-width:56%;font-size:clamp(15px,1.7vw,21px)}
-  .is-home .rail{display:none}
-}
-@media(max-width:760px) and (orientation:portrait){
-  .is-home .top{border-radius:30px}
-  .perch .skull{height:105%;top:4%}
-  .hero .perch::after{background:linear-gradient(0deg,#000c,#000b 25%,transparent 43%)}
-  .hero-text{bottom:clamp(85px,12dvh,130px)}
-  .hero h1{font-size:min(9vw,5.1dvh)}
-  .hero-text p{max-width:37ch;margin-top:14px;font-size:clamp(14px,1.95dvh,17px)}
-  .hero-contact{left:var(--gutter);right:auto;bottom:3%;padding:10px 20px;font-size:16px}
-}
-@media(max-height:540px) and (orientation:landscape){
-  .is-home .top{min-height:44px;padding-block:6px}
-  .perch .skull{height:116%;top:-1%}
-  .hero-text{display:flex;inset:8% var(--gutter) 0}
-  .hero h1{font-size:3.5vw;max-width:30vw}
-  .hero-text p{font-size:clamp(12px,1.8vw,16px);max-width:24vw;margin:0}
-  .hero-contact{font-size:15px;padding:8px 16px;min-height:38px}
+@media(max-height:520px){
+  .hero-text{top:55%;font-size:13px}
+  .hero h1{width:min(32vw,43svh);margin:2vh 0}
+  .play-reel{margin-top:2vh}
 }

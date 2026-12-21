@@ -38,7 +38,7 @@ const page = ({ title, desc, path, tab, glow = "", body }) => `<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap">
-<link rel="stylesheet" href="/home/style.css?v=portrait-alloy3">
+<link rel="stylesheet" href="/home/style.css?v=rain2">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="${glow}">
@@ -46,8 +46,8 @@ const page = ({ title, desc, path, tab, glow = "", body }) => `<!doctype html>
 <header class="top">
   <a class="logo" href="/" aria-label="Timir Deb Nath, home">${mark}</a>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i><i></i></button>
-  <nav aria-label="Main">${[["Work", "/work/"], ["About", "/about/"], ["Approach", "/#approach"], ["Contact", "#contact"]].map(([t, h]) => `<a href="${h}"${t === tab ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
-  <a class="btn blue" href="/#contact">Hire me</a>
+  <nav aria-label="Main">${[["Work", "/work/"], ["About", "/about/"], ["Approach", "/#approach"], ["Contact", "#contact"]].filter(([t]) => glow !== "is-home" || t !== "Approach").map(([t, h]) => `<a href="${h}"${t === tab ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
+  <a class="btn blue" href="/#contact">Hire me${glow === "is-home" ? ne : ""}</a>
 </header>
 <aside class="rail" aria-label="Social">${socials.map(([n, h, i]) => `<a href="${h}" target="_blank" rel="noopener" aria-label="${n}"><svg viewBox="0 0 24 24" fill="currentColor">${i}</svg></a>`).join("")}</aside>
 <main>${body}</main>
@@ -119,12 +119,27 @@ const quotes = reviews.slice(0, 4);
 save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", path: "/", tab: "", glow: "is-home",
   desc: "Motion designer and Rive specialist in Dhaka. Interactive mascots, Lottie and launch films for app and SaaS teams.", body: `
 <section class="hero">
-  <div class="perch"><div class="skull" role="img" aria-label="Chrome skull that follows your pointer"><img src="/home/skull/front.png?v=atlasb1" alt="" width="1260" height="990" fetchpriority="high"><canvas aria-hidden="true"></canvas></div><script type="module" src="/home/skull/track.js?v=atlasb1"></script></div>
+  <div class="perch"><div class="skull" role="img" aria-label="Chrome robot that follows your pointer"><img src="/home/skull/front.png?v=rain2" alt="" width="1260" height="990" fetchpriority="high"><canvas aria-hidden="true"></canvas></div></div>
+  <canvas class="rain" aria-hidden="true"></canvas>
   <div class="hero-text">
-    <h1 class="duo"><span>I’m Timir,</span> <span>I make products</span> <em>react.</em></h1>
-    <p>Motion designer and Rive specialist in Dhaka, working worldwide. I make mascots, launch films and UI motion.</p>
+    <p class="signature">Timir Debnath</p>
+    <h1 aria-label="I make products react.">
+      <svg viewBox="0 0 514 321" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4">
+        <path d="M7 4V87 M55 87V27 M55 48C61 18 120 15 120 50V87 M120 50C129 18 185 15 185 50V87 M269 27V87 M291 1V87 M292 65L353 27 M318 49L356 87 M368 56H440C439 15 368 15 368 56S429 92 438 73"/>
+        <ellipse cx="233" cy="57" rx="36" ry="31"/>
+        <g transform="scale(.89 1)"><path d="M7 133V220 M93 133V194 M93 161Q97 130 130 133 M287 108V194 M311 133V171C311 204 379 204 379 165 M379 133V194 M456 144A36 31 0 1 0 456 183 M486 110V175Q486 198 511 192 M466 134H511"/>
+        <ellipse cx="42" cy="164" rx="35" ry="31"/><ellipse cx="169" cy="164" rx="34" ry="31"/><ellipse cx="252" cy="164" rx="35" ry="31"/>
+        <path d="M572 143C568 128 519 128 519 146S573 155 573 178S521 199 516 184"/></g>
+        <g stroke-width="3.6">
+          <path d="M7 317V243H47C84 243 84 280 47 280H7 M43 280L77 317 M171 243H100V317H171 M100 279H161 M190 318L238 242L286 318 M205 294H271 M384 255C357 229 303 242 303 280S357 331 384 305 M399 243H484 M441 243V317"/>
+          <circle cx="504" cy="313" r="4.6" fill="currentColor" stroke="none"/>
+        </g>
+      </svg>
+    </h1>
+    <p>Motion designer &amp; Rive specialist</p>
+    <button class="play-reel" data-title="Timir Deb Nath — Showreel" data-film="/reel/showreel.mp4">▶ &nbsp; Watch showreel</button>
   </div>
-  <a class="btn hero-contact" href="#contact" data-start>Hire me ${ne}</a>
+  <script type="module" src="/home/skull/track.js?v=rain2"></script>
 </section>
 <section class="says wrap" aria-label="How I think">
   ${say("It starts with", "a drawing.", "/assets/ext/fv-f24c69f0-sh-03-1.webp", "The koala mascot being drawn", "l")}
