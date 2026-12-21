@@ -120,6 +120,7 @@ save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", p
   desc: "Motion designer and Rive specialist in Dhaka. Interactive mascots, Lottie and launch films for app and SaaS teams.", body: `
 <section class="hero">
   <div class="perch"><div class="skull" role="img" aria-label="Chrome robot that follows your pointer"><img src="/home/skull/front.png?v=grid3" alt="" width="1260" height="990" fetchpriority="high"><canvas aria-hidden="true"></canvas></div></div>
+  <canvas class="rain" aria-hidden="true"></canvas>
   <div class="hero-text">
     <p class="signature">Timir Debnath</p>
     <h1 aria-label="I make products react.">
@@ -138,7 +139,7 @@ save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", p
     <p>Motion designer &amp; Rive specialist</p>
     <button class="play-reel" data-title="Timir Deb Nath — Showreel" data-film="/reel/showreel.mp4">▶ &nbsp; Watch showreel</button>
   </div>
-  <script type="module" src="/home/skull/track.js?v=grid3"></script>
+  <script type="module" src="/home/skull/track.js?v=gridrain4"></script>
 </section>
 <section class="says wrap" aria-label="How I think">
   ${say("It starts with", "a drawing.", "/assets/ext/fv-f24c69f0-sh-03-1.webp", "The koala mascot being drawn", "l")}

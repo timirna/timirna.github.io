@@ -9,6 +9,31 @@ function header() { bar.classList.toggle("past", hero.getBoundingClientRect().bo
 addEventListener("scroll", header, {passive:true});
 header();
 
+const rain = hero.querySelector(".rain"), ctx = rain.getContext("2d");
+const drops = Array.from({length:850}, () => [Math.random(),Math.random(),Math.random()]);
+let raining = false, raf;
+function draw(ms) {
+  const w = rain.clientWidth, h = rain.clientHeight;
+  if (rain.width !== w || rain.height !== h) { rain.width=w; rain.height=h; }
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle = "#d8e6ff";
+  for (let i=0; i<Math.min(w*.28,drops.length); i++) {
+    const [u,v,d] = drops[i], length = 7+32*d*d;
+    const y = (v*(h+70)+ms*(.37+d*.68))%(h+70);
+    const x = (u*(w+Math.ceil(h*.24)+80)+w+Math.ceil(h*.24)+80-y*.24)%(w+Math.ceil(h*.24)+80);
+    ctx.globalAlpha = (.045+.145*d*d) * (narrow.matches
+      ? .28+.72*Math.min(1,Math.max(0,(y/h-.36)*6))
+      : .28+.72*Math.min(1,Math.max(0,(x/w-.32)*6)));
+    ctx.lineWidth = .45+.65*d*d;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+.24*length,y-length); ctx.stroke();
+  }
+  if (raining && !reduced.matches) raf=requestAnimationFrame(draw);
+}
+function resetRain() { cancelAnimationFrame(raf); if (raining) draw(0); }
+new IntersectionObserver(([e]) => { raining=e.isIntersecting; resetRain(); }).observe(hero);
+reduced.addEventListener("change",resetRain);
+addEventListener("resize",resetRain);
+
 async function start() {
   const T = await import("./three.min.js");
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
