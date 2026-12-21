@@ -17,14 +17,14 @@ function draw(ms) {
   if (rain.width !== w || rain.height !== h) { rain.width=w; rain.height=h; }
   ctx.clearRect(0,0,w,h);
   ctx.strokeStyle = "#d8e6ff";
-  for (let i=0; i<Math.min(w*.28,drops.length); i++) {
-    const [u,v,d] = drops[i], length = 7+32*d*d;
+  for (let i=0; i<Math.min(w*(narrow.matches ? .56 : .32),drops.length); i++) {
+    const [u,v,d] = drops[i], length = 9+37*d*d;
     const y = (v*(h+70)+ms*(.37+d*.68))%(h+70);
     const x = (u*(w+Math.ceil(h*.24)+80)+w+Math.ceil(h*.24)+80-y*.24)%(w+Math.ceil(h*.24)+80);
-    ctx.globalAlpha = (.045+.145*d*d) * (narrow.matches
-      ? .28+.72*Math.min(1,Math.max(0,(y/h-.36)*6))
-      : .28+.72*Math.min(1,Math.max(0,(x/w-.32)*6)));
-    ctx.lineWidth = .45+.65*d*d;
+    ctx.globalAlpha = (.11+.29*d*d) * (narrow.matches
+      ? .62+.38*Math.min(1,Math.max(0,(y/h-.36)*6))
+      : .48+.52*Math.min(1,Math.max(0,(x/w-.32)*6)));
+    ctx.lineWidth = .65+.7*d*d;
     ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+.24*length,y-length); ctx.stroke();
   }
   if (raining && !reduced.matches) raf=requestAnimationFrame(draw);

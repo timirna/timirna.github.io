@@ -139,7 +139,7 @@ save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", p
     <p>Motion designer &amp; Rive specialist</p>
     <button class="play-reel" data-title="Timir Deb Nath — Showreel" data-film="/reel/showreel.mp4">▶ &nbsp; Watch showreel</button>
   </div>
-  <script type="module" src="/home/skull/track.js?v=gridrain4"></script>
+  <script type="module" src="/home/skull/track.js?v=gridrain5"></script>
 </section>
 <section class="says wrap" aria-label="How I think">
   ${say("It starts with", "a drawing.", "/assets/ext/fv-f24c69f0-sh-03-1.webp", "The koala mascot being drawn", "l")}
