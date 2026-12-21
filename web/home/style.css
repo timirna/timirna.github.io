@@ -163,7 +163,7 @@ dialog{width:min(1240px,94vw);padding:0;border:1px solid var(--edge);background:
 .is-home .hero{
   --gutter:clamp(26px,4vw,90px);
   position:relative;isolation:isolate;overflow:hidden;height:100vh;height:100dvh;
-  background:radial-gradient(ellipse at 50% 46%,#46505a 0%,#1a1e23 40%,#08090b 80%);
+  background:transparent; /* Keep the shared page grid visible behind the portrait. */
 }
 .hero .perch,.hero .perch::after{position:absolute;inset:0;pointer-events:none}
 .hero .perch::after{content:"";background:linear-gradient(0deg,#0009,transparent 19%,transparent 82%,#0004)}

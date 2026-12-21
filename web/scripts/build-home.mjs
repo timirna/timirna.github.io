@@ -38,7 +38,7 @@ const page = ({ title, desc, path, tab, glow = "", body }) => `<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap">
-<link rel="stylesheet" href="/home/style.css?v=portrait1">
+<link rel="stylesheet" href="/home/style.css?v=portrait-grid1">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="${glow}">
