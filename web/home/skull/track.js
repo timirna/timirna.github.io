@@ -29,12 +29,13 @@ async function start() {
   function resize() {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(holder.clientWidth, holder.clientHeight, false);
+    if (reduced.matches) renderer.render(scene, camera);
   }
   resize();
   new ResizeObserver(resize).observe(holder);
   let pointer, last = 0, frameId, visible = false;
-  function aim(e) { pointer = { x: e.clientX, y: e.clientY }; }
-  function release() { pointer = null; }
+  function aim(e) { pointer = { x: e.clientX, y: e.clientY }; if (reduced.matches) sync(); }
+  function release() { pointer = null; if (reduced.matches) sync(); }
   window.addEventListener("pointermove", aim, { passive: true });
   window.addEventListener("pointerdown", aim, { passive: true });
   window.addEventListener("pointerout", e => { if (!e.relatedTarget) release(); });
@@ -45,12 +46,14 @@ async function start() {
     const t = ms / 1000, dt = Math.min(.05, t - last);
     last = t;
     let x = .18 * Math.sin(.79*t), y = .12 * Math.cos(.84*t);
+    if (reduced.matches) x = y = 0;
     if (pointer) {
       const b = holder.getBoundingClientRect();
       x = Math.tanh((pointer.x - b.left - b.width*.5) / (b.width*.7));
       y = Math.tanh((pointer.y - b.top - b.height*.35) / (b.height*.7));
     }
-    const turn = 1 - Math.exp(-6*dt), gaze = 1 - Math.exp(-23*dt);
+    const turn = reduced.matches ? 1 : 1 - Math.exp(-6*dt);
+    const gaze = reduced.matches ? 1 : 1 - Math.exp(-23*dt);
     head.rotation.y += (x*.33 - head.rotation.y) * turn;
     head.rotation.x += (y*(y < 0 ? .385 : .29) - head.rotation.x) * turn;
     head.rotation.z = -head.rotation.y*.08;
@@ -60,11 +63,11 @@ async function start() {
     }
     renderer.render(scene, camera);
     holder.classList.add("ready");
-    frameId = requestAnimationFrame(frame);
+    if (!reduced.matches) frameId = requestAnimationFrame(frame);
   }
   function sync() {
     cancelAnimationFrame(frameId);
-    if (visible && !document.hidden && !reduced.matches && !renderer.getContext().isContextLost()) {
+    if (visible && !document.hidden  && !renderer.getContext().isContextLost()) {
       frameId = requestAnimationFrame(frame);
     } else holder.classList.remove("ready");
   }
@@ -75,4 +78,4 @@ async function start() {
   canvas.addEventListener("webglcontextrestored", sync);
 }
 
-if (!reduced.matches) start().catch(() => holder.classList.remove("ready"));
+start().catch(() => holder.classList.remove("ready"));
