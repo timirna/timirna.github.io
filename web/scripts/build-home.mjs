@@ -119,7 +119,7 @@ const quotes = reviews.slice(0, 4);
 save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", path: "/", tab: "", glow: "is-home",
   desc: "Motion designer and Rive specialist in Dhaka. Interactive mascots, Lottie and launch films for app and SaaS teams.", body: `
 <section class="hero">
-  <div class="perch"><div class="skull" role="img" aria-label="Chrome skull that follows your pointer"><img src="/home/skull/front.png?v=alloy3" alt="" width="1260" height="990" fetchpriority="high"><canvas aria-hidden="true"></canvas></div><script type="module" src="/home/skull/track.js?v=alloy3"></script></div>
+  <div class="perch"><div class="skull" role="img" aria-label="Chrome skull that follows your pointer"><img src="/home/skull/front.png?v=atlasb1" alt="" width="1260" height="990" fetchpriority="high"><canvas aria-hidden="true"></canvas></div><script type="module" src="/home/skull/track.js?v=atlasb1"></script></div>
   <div class="hero-text">
     <h1 class="duo"><span>I’m Timir,</span> <span>I make products</span> <em>react.</em></h1>
     <p>Motion designer and Rive specialist in Dhaka, working worldwide. I make mascots, launch films and UI motion.</p>

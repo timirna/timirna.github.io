@@ -5,7 +5,7 @@ const canvas = holder.querySelector("canvas");
 async function start() {
   const T = await import("./three.min.js");
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  const { scene } = await new T.GLTFLoader().loadAsync("/home/skull/head.glb?v=alloy3");
+  const { scene } = await new T.GLTFLoader().loadAsync("/home/skull/head.glb?v=atlasb1");
   const head = scene.getObjectByName("Skull");
   const eyes = [];
   scene.traverse(part => {
