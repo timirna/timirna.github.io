@@ -81,6 +81,7 @@ const list = [
     fire("wave", "Wave") + fire("frustrate", "Annoy him") + fire("flex", "Flex") + fire("water", "Water the plant") + bool("cooking", "Cook")],
   ["fighter-select", "FighterLab", "Rive game UI", "Rive", loop("/assets/fighter-select-card.mp4", "/assets/fighter-select-cover.jpg").replace("<video", "<video class=\"fit\""), "#01052a", ["Pick a fighter.", "It reacts."]],
   ["3d-desk-setup", "Desk Setup", "3D loop", "3D", loop(M("3d-desk-setup.mp4"), M("3d-desk-setup.jpg")), "", ["The app,", "on the desk."]],
+  ["taskmint-card-packs", "TaskMint", "Rive card game", "Rive", loop(M("taskmint-film.mp4"), M("taskmint-film.jpg")), "", ["Making a reward", "feel like a reward."]],
   ["cuelize-app-launch", "Cuelize", "App launch", "Films", loop(M("cuelize-every-tool-16x9.mp4"), M("cuelize-every-tool-16x9.jpg")), "", ["Your words,", "in front of you."]],
   ["koala-sleep-tracker", "Koala Sleep Tracker", "Rive mascot", "Rive", img("/home/img/koala.webp", "The koala mascot on a wall of cards"), "", ["One koala,", "nine moods."]],
   ["stretching-cat", "Stretching Cat", "Rive character", "Rive", rig("stretch-cat", "V6 State Machine", "Cat", 'data-fit="cover"'), "#f5f2ec", ["One cat,", "one long stretch."],
@@ -173,7 +174,7 @@ const films = { "sohopay-launch-films": sohopayFilms, "cuelize-app-launch": cuel
 const has = (src) => existsSync(at("." + src));
 list.forEach((w, i) => {
   const { p, cs } = w, next = list[(i + 1) % list.length], reel = (films[w.slug] || []).filter((f) => has(f.src));
-  const stills = cs?.stills || (p.gallery || []).filter((g) => g.type !== "video" && (w.slug.startsWith("koala") || w.slug === "fighter-select" || w.kind === "3D")).map((g) => ({ src: g.src, caption: g.alt }));
+  const stills = cs?.stills || (p.gallery || []).filter((g) => g.type !== "video" && (w.slug.startsWith("koala") || w.slug === "fighter-select" || w.slug === "taskmint-card-packs" || w.kind === "3D")).map((g) => ({ src: g.src, caption: g.alt }));
   const text = p.approach?.length ? [p.challenge, ...p.approach].filter(Boolean) : p.process ? p.process.slice(0, 3).map((s) => s.text) : [cs?.brief || p.summary];
   const main = w.keys ? `<div class="shell show" style="background:${w.tint}">${w.media}<div class="keys">${w.keys}</div></div>`
     : p.lottieFiles ? `<div class="lotties">${p.lottieFiles.map((f) => `<div class="rig" data-lottie="${f}"></div>`).join("")}</div>`
