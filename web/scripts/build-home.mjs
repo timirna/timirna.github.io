@@ -110,7 +110,7 @@ const card = (w, i) => `<a class="card s${i % 6} rise" href="/work/${w.slug}/" d
 // ---------- Home ----------
 const home = list.slice(0, 9);
 const clients = ["SohoPay", "Cuelize", "Aura", "Gora Network", "TRACE", "Countly", "Wicked Reports", "Intraface Studio"];
-const say = (a, b, src, alt, side) => `<div class="say ${side}">${duo("h2", a, b, "big")}<figure class="rise" data-drift>${img(src, alt)}</figure></div>`;
+const say = (a, b, media, side) => `<div class="say ${side}">${duo("h2", a, b, "big")}<figure class="rise" data-drift>${media}</figure></div>`;
 const ways = [
   ["Rive", "characters", "Mascots that look, react and talk. One small file your app drives, with the inputs named and documented for your developers.", rig("countly", "State Machine 1", "Artboard 1"), "#e9edf2"],
   ["Launch", "films", "Explainers, product films and App Store spots, from script and storyboard to the final cut, in landscape and portrait.", loop("/assets/cuelize-write-read-record-16x9.mp4", "/assets/cuelize-write-read-record-16x9.jpg"), ""],
@@ -143,10 +143,10 @@ save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", p
   <script type="module" src="/home/skull/track.js?v=gridrain5"></script>
 </section>
 <section class="says wrap" aria-label="How I think">
-  ${say("It starts with", "a drawing.", "/assets/ext/fv-f24c69f0-sh-03-1.webp", "The koala mascot being drawn", "l")}
-  ${say("Then it gets", "a personality.", "/home/img/koala-win.webp", "The koala mascot looking tired", "r")}
-  ${say("Told in", "one clear story.", "/assets/sohopay-link-film.jpg", "Frame from a SohoPay film: green doors opening", "l")}
-  ${say("And shipped in", "one small file.", "/stills/trace-2.jpg", "Frame from the TRACE explainer", "r")}
+  ${say("It starts with", "a drawing.", img("/assets/ext/fv-f24c69f0-sh-03-1.webp", "The koala mascot being drawn"), "l")}
+  ${say("Then it gets", "a personality.", img("/home/img/koala-win.webp", "The koala mascot looking tired"), "r")}
+  ${say("Told in", "one clear story.", img("/assets/sohopay-link-film.jpg", "Frame from a SohoPay film: green doors opening"), "l")}
+  ${say("And shipped in", "one small file.", `<div class="live" role="img" aria-label="The ZEIZIQ bird, a live Rive character">${rig("bird", "BirdSM", "ZEIZIQ_Bird")}</div>`, "r")}
 </section>
 <section class="work wrap" id="work">
   <div class="sec-head"><div>${label(`Selected projects / 01 to 0${home.length}`)}${duo("h2", "Selected", "work", "big")}</div><a class="btn" href="/work/">View all work</a></div>

@@ -51,7 +51,7 @@ img,video,canvas{display:block;max-width:100%}svg{width:1em;height:1em;flex:none
 .say{display:grid;grid-template-columns:repeat(10,1fr);align-items:center}
 .say .duo{grid-column:1/6;grid-row:1;font-size:clamp(42px,5vw,76px)}.say figure{grid-column:7/11;grid-row:1}
 .say.r .duo{grid-column:6/11}.say.r figure{grid-column:2/5}
-.say img{width:100%;aspect-ratio:16/10;object-fit:cover}.say.r img{aspect-ratio:1}
+.say img{width:100%;aspect-ratio:16/10;object-fit:cover}.say.r img{aspect-ratio:1}.say .live{aspect-ratio:1;background:#dfe7ec;overflow:hidden}
 
 /* Work grid */
 .work{padding:80px 0 60px}
