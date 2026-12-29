@@ -30,6 +30,8 @@ export type Project = {
   /** One or more Lottie JSON files played live. */
   lottieFiles?: string[];
   externalDemo?: string;
+  /** Published external portfolio case study, not a live demo. */
+  caseStudyUrl?: string;
   challenge?: string;
   approach?: string[];
   /** Short process steps (Sketch → Rig → State machine → Result). */

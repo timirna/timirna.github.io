@@ -38,7 +38,7 @@ const page = ({ title, desc, path, tab, glow = "", body }) => `<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap">
-<link rel="stylesheet" href="/home/style.css?v=grid3">
+<link rel="stylesheet" href="/home/style.css?v=3d1">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="${glow}">
@@ -46,7 +46,7 @@ const page = ({ title, desc, path, tab, glow = "", body }) => `<!doctype html>
 <header class="top">
   <a class="logo" href="/" aria-label="Timir Deb Nath, home">${mark}</a>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i><i></i></button>
-  <nav aria-label="Main">${[["Work", "/work/"], ["About", "/about/"], ["Approach", "/#approach"], ["Contact", "#contact"]].filter(([t]) => glow !== "is-home" || t !== "Approach").map(([t, h]) => `<a href="${h}"${t === tab ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
+  <nav aria-label="Main">${[["Work", "/work/"], ["3D", "/3d/"], ["About", "/about/"], ["Approach", "/#approach"], ["Contact", "#contact"]].filter(([t]) => glow !== "is-home" || t !== "Approach").map(([t, h]) => `<a href="${h}"${t === tab ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
   <a class="btn blue" href="/#contact">Hire me${glow === "is-home" ? ne : ""}</a>
 </header>
 <aside class="rail" aria-label="Social">${socials.map(([n, h, i]) => `<a href="${h}" target="_blank" rel="noopener" aria-label="${n}"><svg viewBox="0 0 24 24" fill="currentColor">${i}</svg></a>`).join("")}</aside>
@@ -98,6 +98,12 @@ const list = [
   ["silver-tabby-cat", "Silver Tabby", "Rive character", "Rive", rig("cat", "Cat_SM", "", "data-follow"), "#161616", ["A cat that", "watches you."],
     fire("Happy", "Happy") + fire("Blink", "Blink") + fire("LickNose", "Lick nose")],
   ["intraface-globe-hero", "Intraface Studio", "Lottie hero", "Lottie", loop("/assets/intraface-globe-hero.mp4", "/assets/intraface-globe-hero.jpg"), "", ["Architecture", "in motion."]],
+  ["rickshaw-rush", "Rickshaw Rush", "3D animation", "3D", loop("/three-d/rickshaw-rush.mp4", "/three-d/rickshaw-rush.jpg"), "", ["Dhaka,", "in motion."]],
+  ["aphelia-3d-landing", "Aphelia", "3D web hero", "3D", loop("/three-d/aphelia.mp4", "/three-d/aphelia.jpg"), "", ["A planet,", "in motion."]],
+  ["inward-3d-landing", "Inward", "WebGL motion", "3D", loop("/three-d/inward.mp4", "/three-d/inward.jpg"), "", ["A vortex,", "given form."]],
+  ["forma-winter", "Forma Winter", "3D web hero", "3D", loop("/three-d/forma-winter.mp4", "/three-d/forma-winter.jpg"), "", ["A season,", "in miniature."]],
+  ["sajek-valley-miniature", "Sajek Valley", "3D environment", "3D", loop("/three-d/sajek-valley.mp4", "/three-d/sajek-valley.jpg"), "", ["A valley,", "in miniature."]],
+  ["supercharged-v8", "Supercharged V8", "3D product rendering", "3D", img("/three-d/supercharged-v8.png", "Supercharged V8 exterior modelling review sheet"), "", ["Mechanical forms,", "in light."]],
 ].map(([slug, t, tag, kind, media, tint, head, keys]) => {
   const p = all.find((x) => x.slug === slug);
   if (!p) throw new Error("Unknown project " + slug);
@@ -109,6 +115,9 @@ const card = (w, i) => `<a class="card s${i % 6} rise" href="/work/${w.slug}/" d
 
 // ---------- Home ----------
 const home = list.slice(0, 9);
+const threeOrder = ["rickshaw-rush", "aphelia-3d-landing", "inward-3d-landing", "forma-winter", "sajek-valley-miniature", "supercharged-v8", "3d-desk-setup", "3d-low-poly-island"];
+const three = threeOrder.map((slug) => list.find((w) => w.slug === slug));
+if (three.some((w) => !w)) throw new Error("Missing 3D portfolio project");
 const clients = ["SohoPay", "Cuelize", "Aura", "Gora Network", "TRACE", "Countly", "Wicked Reports", "Intraface Studio"];
 const say = (a, b, media, side) => `<div class="say ${side}">${duo("h2", a, b, "big")}<figure class="rise" data-drift>${media}</figure></div>`;
 const ways = [
@@ -152,6 +161,10 @@ save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", p
   <div class="sec-head"><div>${label(`Selected projects / 01 to 0${home.length}`)}${duo("h2", "Selected", "work", "big")}</div><a class="btn" href="/work/">View all work</a></div>
   <div class="grid">${home.map(card).join("")}</div>
 </section>
+<section class="work wrap three-home" id="three-d">
+  <div class="sec-head"><div>${label("3D motion & CGI")}${duo("h2", "Worlds", "in motion.", "big")}</div><a class="btn" href="/3d/">Explore 3D work ${ne}</a></div>
+  <div class="three-grid">${three.slice(0, 2).map(card).join("")}</div>
+</section>
 <section class="about wrap"><figure class="rise me"><img loading="lazy" src="/portrait-cutout-hero.png" alt="Timir Deb Nath"></figure>
   <div>${label("02 / Behind the work")}${duo("h2", "It started with", "computer science.", "big")}
   <p class="lead rise">I studied code, so I care how motion ships as much as how it looks: file size, runtime support, and how a developer hooks it up. Today I’m at Inovetix, formerly Gora and Wicked Reports.</p>
@@ -164,10 +177,15 @@ save("./", page({ title: "Timir Deb Nath | Motion Designer & Rive Specialist", p
   <div class="turn"><span><b>01</b> / 0${quotes.length}</span><button type="button" data-turn="-1" aria-label="Previous">${back}</button><button type="button" data-turn="1" aria-label="Next">${fwd}</button></div></div></div></section>` }));
 
 // ---------- Work ----------
-save("work/", page({ title: "Work | Timir Deb Nath", path: "/work/", tab: "Work", desc: "Rive characters, launch films, Lottie and UI motion by Timir Deb Nath.", body: `
-<section class="intro wrap">${label("My work")}<div class="two-col">${duo("h1", "A selection", "of my work.", "big")}<p class="lead">Live characters, launch films and interface motion for app and SaaS teams. The characters run right in your browser.</p></div></section>
+save("work/", page({ title: "Work | Timir Deb Nath", path: "/work/", tab: "Work", desc: "Rive characters, launch films, 3D motion, Lottie and UI motion by Timir Deb Nath.", body: `
+<section class="intro wrap">${label("My work")}<div class="two-col">${duo("h1", "A selection", "of my work.", "big")}<p class="lead">Live characters, launch films, 3D motion and interface studies. The characters run right in your browser.</p></div></section>
 <section class="work wrap"><div class="filters"><div role="group" aria-label="Filter">${["All", "Rive", "Films", "3D", "Lottie"].map((f, i) => `<button type="button" aria-pressed="${!i}" data-filter="${f}">${f}</button>`).join("")}</div><p class="label" aria-live="polite"><b class="count">${list.length}</b> projects shown</p></div>
 <div class="grid">${list.map(card).join("")}</div></section>` }));
+
+// ---------- Dedicated 3D gallery ----------
+save("3d/", page({ title: "3D Motion & CGI | Timir Deb Nath", path: "/3d/", tab: "3D", desc: "Selected 3D motion, product visualization, environments and WebGL landing-page concepts by Timir Deb Nath.", body: `
+<section class="intro wrap">${label("3D portfolio / " + String(three.length).padStart(2, "0") + " selected projects")}<div class="two-col">${duo("h1", "Worlds", "in motion.", "big")}<div><p class="lead">3D animation, CGI environments, hard-surface product studies and animated landing pages. Explore my Blender and WebGL work, from miniature worlds to motion-led web experiences.</p><a class="btn" href="/work/">All work ${ne}</a></div></div></section>
+<section class="work wrap"><div class="three-grid">${three.map(card).join("")}</div></section>` }));
 
 // ---------- Case pages ----------
 const films = { "sohopay-launch-films": sohopayFilms, "cuelize-app-launch": cuelizeFilms };
@@ -181,11 +199,12 @@ list.forEach((w, i) => {
     : p.heroVideo ? `<div class="show"><video controls playsinline preload="none" poster="${cs?.stills?.at(-1).src || p.backdrop || p.cover}" src="${p.heroVideo}"></video></div>`
     : `<div class="show">${w.media}</div>`;
   const tools = cs?.tools || p.tools;
-  save(`work/${w.slug}/`, page({ title: `${w.t} | Timir Deb Nath`, path: `/work/${w.slug}/`, tab: "Work", desc: p.summary, body: `
-<article class="case wrap"><a class="backlink" href="/work/">${back} All work</a>
+  save(`work/${w.slug}/`, page({ title: `${w.t} | Timir Deb Nath`, path: `/work/${w.slug}/`, tab: w.kind === "3D" ? "3D" : "Work", desc: p.summary, body: `
+<article class="case wrap"><a class="backlink" href="${w.kind === "3D" ? "/3d/" : "/work/"}">${back} ${w.kind === "3D" ? "3D work" : "All work"}</a>
 <div class="two-col"><div><h1 class="name rise">${w.t}</h1><p class="lead rise">${p.summary}</p></div>
 <dl class="facts"><div><dt>Type</dt><dd>${w.tag}</dd></div>${p.client ? `<div><dt>Client</dt><dd>${p.client}</dd></div>` : ""}${p.year ? `<div><dt>Year</dt><dd>${p.year}</dd></div>` : ""}${p.role ? `<div><dt>Role</dt><dd>${p.role}</dd></div>` : ""}${tools ? `<div><dt>Tools</dt><dd>${tools.join(", ")}</dd></div>` : ""}</dl></div>
 ${main}
+${p.caseStudyUrl ? `<p class="live rise"><a class="btn" href="${esc(p.caseStudyUrl)}" target="_blank" rel="noopener">View published case study ${ne}</a></p>` : ""}
 ${p.externalDemo?.startsWith("http") ? `<p class="live rise"><a class="btn" href="${p.externalDemo}" target="_blank" rel="noopener">Play it live ${ne}</a></p>` : ""}
 <div class="ctx">${label(`Context / ${w.t}`)}<div>${duo("h2", ...w.head, "big")}${text.map((t) => `<p class="lead rise">${t}</p>`).join("")}</div></div>
 ${reel.length ? `<div class="reel">${reel.map((f) => `<button type="button" class="film rise" data-film="${f.src}" data-title="${esc(w.t + ": " + f.title)}"><span class="pic">${img(f.poster)}<span class="tag">${f.duration}</span></span><span class="cap"><b>${f.title}</b><span>${f.kind}</span></span></button>`).join("")}</div>` : ""}

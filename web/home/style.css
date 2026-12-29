@@ -201,3 +201,12 @@ dialog{width:min(1240px,94vw);padding:0;border:1px solid var(--edge);background:
   .hero h1{width:min(32vw,43svh);margin:2vh 0}
   .play-reel{margin-top:2vh}
 }
+
+/* Dedicated 3D gallery: generous consistent 16:9 frames and full-image product sheets. */
+.three-home{padding-top:110px}
+.three-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 5%;align-items:start}
+.three-grid .card{min-width:0;margin:0!important;grid-column:auto!important}
+.three-grid .pic{aspect-ratio:16/9!important}
+.pic:has(>img[src*="/three-d/supercharged-v8"])>img{object-fit:contain;background:#101010}
+@media(max-width:760px){.three-home{padding-top:80px}.three-grid{grid-template-columns:1fr;gap:44px}}
+@media(max-width:410px){.is-home .top nav a{padding:9px 1.35vw}.is-home .top .btn{padding:9px 1.6vw;font-size:11px}}
