@@ -102,7 +102,7 @@ const list = [
   ["aphelia-3d-landing", "Aphelia", "3D web hero", "3D", loop("/three-d/aphelia.mp4", "/three-d/aphelia.jpg"), "", ["A planet,", "in motion."]],
   ["inward-3d-landing", "Inward", "WebGL motion", "3D", loop("/three-d/inward.mp4", "/three-d/inward.jpg"), "", ["A vortex,", "given form."]],
   ["forma-winter", "Forma Winter", "3D web hero", "3D", loop("/three-d/forma-winter.mp4", "/three-d/forma-winter.jpg"), "", ["A season,", "in miniature."]],
-  ["sajek-valley-miniature", "Sajek Valley", "3D environment", "3D", loop("/three-d/sajek-valley.mp4", "/three-d/sajek-valley.jpg"), "", ["A valley,", "in miniature."]],
+  ["sajek-valley-miniature", "Sajek Valley", "3D environment", "3D", loop("/three-d/sajek-valley-highlands.mp4", "/three-d/sajek-valley-highlands.jpg"), "", ["A valley,", "in miniature."]],
   ["supercharged-v8", "Supercharged V8", "3D product rendering", "3D", img("/three-d/supercharged-v8.png", "Supercharged V8 exterior modelling review sheet"), "", ["Mechanical forms,", "in light."]],
 ].map(([slug, t, tag, kind, media, tint, head, keys]) => {
   const p = all.find((x) => x.slug === slug);
